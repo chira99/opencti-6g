@@ -40,7 +40,8 @@ testCreatedCounter.infrastructure = 1;
 // Counts for:
 // - 2 created and deleted by enrichment-liveness-test
 testCreatedCounter['intrusion-set'] = 8;
-testCreatedCounter['ipv4-addr'] = 1;
+// 1 created and deleted by stixCyberObservable-test (network traffic deduplication)
+testCreatedCounter['ipv4-addr'] = 2;
 testCreatedCounter['kill-chain-phase'] = 3;
 testCreatedCounter.label = 15;
 testCreatedCounter.language = 1;
@@ -50,7 +51,8 @@ testCreatedCounter.malware = 63;
 testCreatedCounter['malware-analysis'] = 3;
 testCreatedCounter['marking-definition'] = 24;
 testCreatedCounter.narrative = 1;
-testCreatedCounter['network-traffic'] = 1;
+// 1 created and deleted by stixCyberObservable-test (network traffic deduplication)
+testCreatedCounter['network-traffic'] = 2;
 testCreatedCounter.note = 6;
 // 1 in the dataset + 2 created by observedData-domain-test
 testCreatedCounter['observed-data'] = 3;
@@ -105,7 +107,10 @@ testUpdatedCounter.event = 1;
 testUpdatedCounter.persona = 1;
 testUpdatedCounter['ssh-key'] = 1;
 testUpdatedCounter['case-rfi'] = 5;
-testUpdatedCounter['ipv4-addr'] = 4;
+// 1 updated by stixCyberObservable-test (network traffic deduplication)
+testUpdatedCounter['ipv4-addr'] = 5;
+// 3 updated by stixCyberObservable-test (2 upserts and 1 contributing field update in network traffic deduplication)
+testUpdatedCounter['network-traffic'] = 3;
 testUpdatedCounter.tool = 10;
 testUpdatedCounter.sighting = 5;
 testUpdatedCounter['threat-actor'] = 18;
@@ -149,7 +154,8 @@ testDeletedCounter.infrastructure = 1;
 // Counts for:
 // - 2 created and deleted by enrichment-liveness-test
 testDeletedCounter['intrusion-set'] = 7;
-testDeletedCounter['ipv4-addr'] = 1;
+// 1 created and deleted by stixCyberObservable-test (network traffic deduplication)
+testDeletedCounter['ipv4-addr'] = 2;
 testDeletedCounter.label = 2;
 testDeletedCounter.language = 1;
 testDeletedCounter.location = 16;
@@ -158,7 +164,8 @@ testDeletedCounter.malware = 36;
 testDeletedCounter['malware-analysis'] = 2;
 testDeletedCounter['marking-definition'] = 13;
 testDeletedCounter.narrative = 1;
-testDeletedCounter['network-traffic'] = 1;
+// 1 created and deleted by stixCyberObservable-test (network traffic deduplication)
+testDeletedCounter['network-traffic'] = 2;
 testDeletedCounter.note = 5;
 testDeletedCounter['observed-data'] = 2; // created and deleted by observedData-domain-test
 testDeletedCounter.opinion = 4;
