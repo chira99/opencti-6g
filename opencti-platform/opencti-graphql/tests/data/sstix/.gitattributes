@@ -1,0 +1,2 @@
+# Byte-for-byte copies of SSTIX package files; their SHA-256 is recorded in SOURCE.json.
+*.json -text

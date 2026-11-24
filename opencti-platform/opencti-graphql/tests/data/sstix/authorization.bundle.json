@@ -1,0 +1,611 @@
+{
+  "type": "bundle",
+  "id": "bundle--90ee9d0d-6613-4e52-9a38-4d7f410aaea1",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-11T00:00:00.000Z",
+      "modified": "2026-11-23T00:00:00.000Z",
+      "name": "SSTIX research draft producer",
+      "identity_class": "organization"
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E01: Evidence and assessments",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e01.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e01.schema.json; ID urn:sstix:0.1.1:e01; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "property-extension"
+      ]
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E02: Scoped resource identifiers",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e02.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e02.schema.json; ID urn:sstix:0.1.1:e02; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "property-extension"
+      ]
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E03: Source-recorded non-native observations",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e03.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e03.schema.json; ID urn:sstix:0.1.1:e03; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "new-sco"
+      ]
+    },
+    {
+      "type": "artifact",
+      "spec_version": "2.1",
+      "id": "artifact--b4881bb0-8f85-4efe-b1bb-313a686a1352",
+      "mime_type": "application/json",
+      "payload_bin": "eyJlZGl0aW9uIjoiY29uc3RydWN0ZWQtcjIiLCJmaXh0dXJlIjoiYXV0aG9yaXphdGlvbiIsInByb2ZpbGVfZGVmaW5pdGlvbnMiOnsidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpjb2xsZWN0b3IiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2Fzc2V0X2tpbmQiXSwiY2F0ZWdvcnkiOiJhc3NldF9raW5kIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6Y29sbGVjdG9yIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJpbmZyYXN0cnVjdHVyZSJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6Y29sbGVjdG9yIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgYXNzZXRfa2luZCB0ZXJtIGNvbGxlY3Rvcjsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6Y29sbGVjdG9yIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6aG9zdCI6eyJhbGxvd2VkX3BhdGhzIjpbIiovYXNzZXRfa2luZCJdLCJjYXRlZ29yeSI6ImFzc2V0X2tpbmQiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpob3N0IiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJpbmZyYXN0cnVjdHVyZSJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6aG9zdCIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGFzc2V0X2tpbmQgdGVybSBob3N0OyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpob3N0Il0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6cnVubmluZy1pbnN0YW5jZSI6eyJhbGxvd2VkX3BhdGhzIjpbIiovYXNzZXRfa2luZCJdLCJjYXRlZ29yeSI6ImFzc2V0X2tpbmQiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpydW5uaW5nLWluc3RhbmNlIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJpbmZyYXN0cnVjdHVyZSJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6cnVubmluZy1pbnN0YW5jZSIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGFzc2V0X2tpbmQgdGVybSBydW5uaW5nLWluc3RhbmNlOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpydW5uaW5nLWluc3RhbmNlIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6c2VydmljZSI6eyJhbGxvd2VkX3BhdGhzIjpbIiovYXNzZXRfa2luZCJdLCJjYXRlZ29yeSI6ImFzc2V0X2tpbmQiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpzZXJ2aWNlIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJpbmZyYXN0cnVjdHVyZSJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6c2VydmljZSIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGFzc2V0X2tpbmQgdGVybSBzZXJ2aWNlOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpzZXJ2aWNlIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6dWUiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2Fzc2V0X2tpbmQiXSwiY2F0ZWdvcnkiOiJhc3NldF9raW5kIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6dWUiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbImluZnJhc3RydWN0dXJlIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDp1ZSIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGFzc2V0X2tpbmQgdGVybSB1ZTsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6dWUiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6Y2F0ZWdvcnk6ZGlhZ25vc3RpYy1yZWNvcmQiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2NhdGVnb3J5Il0sImNhdGVnb3J5IjoiY2F0ZWdvcnkiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6Y2F0ZWdvcnk6ZGlhZ25vc3RpYy1yZWNvcmQiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjYXRlZ29yeTpkaWFnbm9zdGljLXJlY29yZCIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGNhdGVnb3J5IHRlcm0gZGlhZ25vc3RpYy1yZWNvcmQ7IG5vIHByb3RvY29sLXN0YW5kYXJkIGVxdWl2YWxlbmNlIGlzIGFzc2VydGVkLiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjYXRlZ29yeTpkaWFnbm9zdGljLXJlY29yZCJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjaGVja19jb2RlOnBvc3QtbWl0aWdhdGlvbi1jb3VudCI6eyJhbGxvd2VkX3BhdGhzIjpbIiovY2hlY2tfY29kZSJdLCJjYXRlZ29yeSI6ImNoZWNrX2NvZGUiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6Y2hlY2tfY29kZTpwb3N0LW1pdGlnYXRpb24tY291bnQiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjaGVja19jb2RlOnBvc3QtbWl0aWdhdGlvbi1jb3VudCIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGNoZWNrX2NvZGUgdGVybSBwb3N0LW1pdGlnYXRpb24tY291bnQ7IG5vIHByb3RvY29sLXN0YW5kYXJkIGVxdWl2YWxlbmNlIGlzIGFzc2VydGVkLiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjaGVja19jb2RlOnBvc3QtbWl0aWdhdGlvbi1jb3VudCJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6YWxhcm0tbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6YWxhcm0tbG9jYWwiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6YWxhcm0tbG9jYWwiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBpZGVudGlmaWVyX2tpbmQgdGVybSBhbGFybS1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDphbGFybS1sb2NhbCJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6Y2VsbC1sb2NhbCI6eyJhbGxvd2VkX3BhdGhzIjpbIiovaWRlbnRpZmllcl9raW5kIl0sImNhdGVnb3J5IjoiaWRlbnRpZmllcl9raW5kIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpjZWxsLWxvY2FsIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOmNlbGwtbG9jYWwiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBpZGVudGlmaWVyX2tpbmQgdGVybSBjZWxsLWxvY2FsOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOmNlbGwtbG9jYWwiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOmVwaXNvZGUtbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6ZXBpc29kZS1sb2NhbCIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDplcGlzb2RlLWxvY2FsIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgaWRlbnRpZmllcl9raW5kIHRlcm0gZXBpc29kZS1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDplcGlzb2RlLWxvY2FsIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpwcm9jZWR1cmUtbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6cHJvY2VkdXJlLWxvY2FsIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOnByb2NlZHVyZS1sb2NhbCIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGlkZW50aWZpZXJfa2luZCB0ZXJtIHByb2NlZHVyZS1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpwcm9jZWR1cmUtbG9jYWwiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOnNlc3Npb24tbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6c2Vzc2lvbi1sb2NhbCIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpzZXNzaW9uLWxvY2FsIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgaWRlbnRpZmllcl9raW5kIHRlcm0gc2Vzc2lvbi1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpzZXNzaW9uLWxvY2FsIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnF1ZXVlLWl0ZW1zIjp7ImFsbG93ZWRfcGF0aHMiOlsiKi9tZXRyaWNfY29kZSJdLCJjYXRlZ29yeSI6Im1ldHJpY19jb2RlIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnF1ZXVlLWl0ZW1zIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6bWV0cmljX2NvZGU6cXVldWUtaXRlbXMiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ291bnQgb2Ygc291cmNlLXJlY29yZGVkIGRvY3VtZW50LWFycml2YWwgZXZlbnRzIGluIHRoZSBzdGF0ZWQgY29uc3RydWN0ZWQgcXVldWUgd2luZG93LiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTptZXRyaWNfY29kZTpxdWV1ZS1pdGVtcyJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTptZXRyaWNfY29kZTpyYXctbG9hZCI6eyJhbGxvd2VkX3BhdGhzIjpbIiovbWV0cmljX2NvZGUiXSwiY2F0ZWdvcnkiOiJtZXRyaWNfY29kZSIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTptZXRyaWNfY29kZTpyYXctbG9hZCIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnJhdy1sb2FkIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgbWV0cmljX2NvZGUgdGVybSByYXctbG9hZDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnJhdy1sb2FkIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnNlcnZpY2UtbGF0ZW5jeSI6eyJhbGxvd2VkX3BhdGhzIjpbIiovbWV0cmljX2NvZGUiXSwiY2F0ZWdvcnkiOiJtZXRyaWNfY29kZSIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTptZXRyaWNfY29kZTpzZXJ2aWNlLWxhdGVuY3kiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTptZXRyaWNfY29kZTpzZXJ2aWNlLWxhdGVuY3kiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiU291cmNlLXJlcG9ydGVkIG1lYW4gcmVzcG9uc2UgZHVyYXRpb24gZm9yIHRlbiBzeW50aGV0aWMgc2VydmljZSByZXNwb25zZXM7IHRoaXMgaXMgbm90IGFuIGluZmVycmVkIGRldGVjdG9yIG91dGNvbWUuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnNlcnZpY2UtbGF0ZW5jeSJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfY29kZTpycmMtc2V0dXAiOnsiYWxsb3dlZF9wYXRocyI6WyIqL3Byb2NlZHVyZV9jb2RlIl0sImNhdGVnb3J5IjoicHJvY2VkdXJlX2NvZGUiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cHJvY2VkdXJlX2NvZGU6cnJjLXNldHVwIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cHJvY2VkdXJlX2NvZGU6cnJjLXNldHVwIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgcHJvY2VkdXJlX2NvZGUgdGVybSBycmMtc2V0dXA7IG5vIHByb3RvY29sLXN0YW5kYXJkIGVxdWl2YWxlbmNlIGlzIGFzc2VydGVkLiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfY29kZTpycmMtc2V0dXAiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cHJvY2VkdXJlX3BoYXNlOmNvbXBsZXRpb24iOnsiYWxsb3dlZF9wYXRocyI6WyIqL3Byb2NlZHVyZV9waGFzZSJdLCJjYXRlZ29yeSI6InByb2NlZHVyZV9waGFzZSIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfcGhhc2U6Y29tcGxldGlvbiIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9waGFzZTpjb21wbGV0aW9uIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgcHJvY2VkdXJlX3BoYXNlIHRlcm0gY29tcGxldGlvbjsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9waGFzZTpjb21wbGV0aW9uIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9waGFzZTpyZXF1ZXN0Ijp7ImFsbG93ZWRfcGF0aHMiOlsiKi9wcm9jZWR1cmVfcGhhc2UiXSwiY2F0ZWdvcnkiOiJwcm9jZWR1cmVfcGhhc2UiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cHJvY2VkdXJlX3BoYXNlOnJlcXVlc3QiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfcGhhc2U6cmVxdWVzdCIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIHByb2NlZHVyZV9waGFzZSB0ZXJtIHJlcXVlc3Q7IG5vIHByb3RvY29sLXN0YW5kYXJkIGVxdWl2YWxlbmNlIGlzIGFzc2VydGVkLiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfcGhhc2U6cmVxdWVzdCJdLCJzeW50aGV0aWMiOnRydWV9fSwicmVjb3JkcyI6eyJkZWNpc2lvbiI6eyJkZWNpc2lvbiI6ImdyYW50ZWQiLCJleGVjdXRpb24iOiJ1bmtub3duIiwicmVjZWlwdCI6InVua25vd24iLCJyZXF1ZXN0IjoicmVxdWVzdCJ9LCJkZWZpbml0aW9ucyI6eyJhbGFybXMiOnsiY2xlYXIiOiJjbGVhcmVkIGxpZmVjeWNsZTsgc2V2ZXJpdHkgY2xlYXIgbWVhbnMgbm8gY3VycmVudCBzZXZlcml0eSIsImNyaXRpY2FsIjoic291cmNlIHNjYWxlIGhpZ2ggcHJpb3JpdHk7IG5vdCBzZXJ2aWNlLWltcGFjdCBtZWFzdXJlbWVudCIsImxvYWQiOiJzb3VyY2UgcHJvYmFibGUgY2F1c2Ugb25seSIsIm1ham9yIjoic291cmNlIHNjYWxlIG1lZGl1bSBwcmlvcml0eTsgbm90IHNlcnZpY2UtaW1wYWN0IG1lYXN1cmVtZW50IiwicmFpc2UiOiJyYWlzZWQiLCJ1cGRhdGUiOiJjaGFuZ2VkIn0sImNvbnRleHQiOnsiUlJDIHNpZ25hbGxpbmciOiJzb3VyY2UgbmV0d29yayBsYXllciIsImNvbnRyb2wiOiJzb3VyY2UgbmV0d29yayBwbGFuZSIsImZpeHR1cmUtcnJjIjoibG9jYWwgc3ludGhldGljIHByb2NlZHVyZSBwcm90b2NvbCBuYW1lIiwicmFkaW8iOiJzb3VyY2UgbmV0d29yayBkb21haW4iLCJzeW50aGV0aWMgY29udHJvbCBpbnRlcmZhY2UiOiJzb3VyY2UgaW50ZXJmYWNlIGNsYXNzLCBub3QgYSBwaHlzaWNhbCBlbmRwb2ludCJ9LCJleHBlY3RlZF9xdWV1ZV9saW1pdCI6eyJhdXRob3JpdHkiOiJDb25zdHJ1Y3RlZCBwb2xpY3ksIG5vdCByZXZpZXdlZCBmb3IgcmVhbCBkZXBsb3ltZW50IiwiZWZmZWN0aXZlX2VuZCI6IjIwMjYtMTEtMTdUMTQ6MDA6MDBaIiwiZWZmZWN0aXZlX3N0YXJ0IjoiMjAyNi0xMS0xN1QxMjowMDowMFoiLCJ2YWx1ZSI6NX0sInByaW9yaXR5X3J1bGUiOiJDb25zdHJ1Y3RlZCBzb3VyY2Ugc2F5cyBhZG1pbmlzdHJhdG9yIHJ1bGUgdGFrZXMgcHJpb3JpdHk7IHRoaXMgaXMgZXhwbGFuYXRvcnkgc3ludGF4LCBub3QgYW4gZXhlY3V0YWJsZSBwb2xpY3kgbGFuZ3VhZ2UuIiwicHJvY2VkdXJlIjp7ImNvbXBsZXRpb24iOiJleHBsaWNpdCBjb21wbGV0aW9uIHJlcG9ydGVkIGJ5IHNvdXJjZSIsInJlcXVlc3QiOiJhdHRlbXB0ZWQifSwicXVhbGl0eSI6eyJmYWxzZSI6InNvdXJjZSBmbGFncyBzYW1wbGUgYXMgc3VzcGVjdDsgdGhpcyBkb2VzIG5vdCBlbmNvZGUgYW5hbHlzdCBjb25maWRlbmNlIn0sInNjb3BlIjoiQWxsIGV4YW1wbGUgbWVhbmluZ3MgYXJlIGxvY2FsIHN5bnRoZXRpYyBkZWZpbml0aW9ucywgbm90IGluZmVycmVkIHByb3RvY29sIGNsYWltcy4iLCJ0aW1lIjoiU3ludGhldGljIFVUQyBjbG9jayBmb3IgWiB0aW1lczsgbG9jYWwgdmFsdWVzIHdpdGhvdXQgWiBoYXZlIHVua25vd24gdGltZXpvbmUuIiwidW5pdHMiOnsiY291bnQiOiJjb3VudCBvZiBzb3VyY2UgZXZlbnRzIiwic2Vjb25kIjoiZHVyYXRpb24gaW4gc2Vjb25kcyJ9fSwiaW52ZW50b3J5LXN0b3JlIjp7ImFzc2V0X2tpbmQiOiJkaWFnbm9zdGljLXN0b3JlIiwiaWRlbnRpZmllciI6InN0b3JlIiwiaW5zdGFuY2Vfc3BlY2lmaWMiOiJ5ZXMiLCJyZXNvdXJjZSI6IlN5bnRoZXRpYyBkaWFnbm9zdGljIHN0b3JlIiwic2NvcGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpydW46Y29uc3RydWN0ZWQtcjI6YXV0aG9yaXphdGlvbiIsInRlbXBvcmFyeSI6Im5vIn0sInBvbGljeSI6eyJlZmZlY3RpdmUiOlsiMjAyNi0xMS0xN1QwOTowMDowMFoiLCIyMDI2LTExLTE3VDExOjAwOjAwWiJdLCJvcGVyYXRpb24iOiJyZWFkLWRpYWdub3N0aWMiLCJwcmluY2lwYWwiOiJpZGVudGl0eS0tOGRjYWViNzItNWJhZi00MzdkLTlkMDAtN2E1ZTM1OGRiZWI2IiwicmVzb3VyY2UiOiJpbmZyYXN0cnVjdHVyZS0tMjIyMGQ0YjQtYTM3OS00Y2ZlLTllM2UtYmE2MjYwMjI5OWQ3IiwicnVsZSI6ImRlbnkgZGlhZ25vc3RpYyByZWFkcyJ9LCJyZXF1ZXN0Ijp7Im9wZXJhdGlvbiI6InJlYWQtZGlhZ25vc3RpYyIsInByaW5jaXBhbCI6ImlkZW50aXR5LS04ZGNhZWI3Mi01YmFmLTQzN2QtOWQwMC03YTVlMzU4ZGJlYjYiLCJyZXNvdXJjZSI6ImluZnJhc3RydWN0dXJlLS0yMjIwZDRiNC1hMzc5LTRjZmUtOWUzZS1iYTYyNjAyMjk5ZDciLCJ0aW1lIjoiMjAyNi0xMS0xN1QxMDowMDowMFoifX0sIndhcm5pbmciOiJTeW50aGV0aWMgZGVtb25zdHJhdGlvbiBvbmx5LiBObyByZWFsIGF0dGFjaywgZGVwbG95bWVudCwgYXR0cmlidXRpb24gb3IgZGV0ZWN0b3IgcmVzdWx0LiJ9",
+      "hashes": {
+        "SHA-256": "a6ea7c01645ec909107b08cd00d9727cb061000525a6fe5230224622be1e6d9f"
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--450a1ff7-4d56-4758-9951-94504ea15a47",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record definitions. {\"scope\":\"All example meanings are local synthetic definitions, not inferred protocol claims.\",\"quality\":{\"false\":\"source flags sample as suspect; this does not encode analyst confidence\"},\"procedure\":{\"request\":\"attempted\",\"completion\":\"explicit completion reported by source\"},\"alarms\":{\"raise\":\"raised\",\"update\":\"changed\",\"clear\":\"cleared lifecycle; severity clear means no current severity\",\"critical\":\"source scale high priority; not service-impact measurement\",\"major\":\"source scale medium priority; not service-impact measurement\",\"load\":\"source probable cause only\"},\"units\":{\"count\":\"count of source events\",\"second\":\"duration in seconds\"},\"context\":{\"radio\":\"source network domain\",\"RRC signalling\":\"source network layer\",\"synthetic control interface\":\"source interface class, not a physical endpoint\",\"control\":\"source network plane\",\"fixture-rrc\":\"local synthetic procedure protocol name\"},\"expected_queue_limit\":{\"value\":5,\"authority\":\"Constructed policy, not reviewed for real deployment\",\"effective_start\":\"2026-11-17T12:00:00Z\",\"effective_end\":\"2026-11-17T14:00:00Z\"},\"priority_rule\":\"Constructed source says administrator rule takes priority; this is explanatory syntax, not an executable policy language.\",\"time\":\"Synthetic UTC clock for Z times; local values without Z have unknown timezone.\"}",
+      "object_refs": [
+        "artifact--b4881bb0-8f85-4efe-b1bb-313a686a1352",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/definitions"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "authorization-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/definitions"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--4d256d5f-b52d-40cd-a193-b8ea29f0c0f5",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record inventory-store. {\"resource\":\"Synthetic diagnostic store\",\"identifier\":\"store\",\"asset_kind\":\"diagnostic-store\",\"scope\":\"urn:sstix:example:0.1.1:run:constructed-r2:authorization\",\"temporary\":\"no\",\"instance_specific\":\"yes\"}",
+      "object_refs": [
+        "artifact--b4881bb0-8f85-4efe-b1bb-313a686a1352",
+        "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/inventory-store"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "authorization-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/inventory-store"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic diagnostic store",
+      "description": "Constructed resource, not a measured deployment.",
+      "extensions": {
+        "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+          "extension_type": "property-extension",
+          "asset_kind": "diagnostic-store",
+          "scoped_identifiers": [
+            {
+              "identifier_kind": "resource-local",
+              "identifier_value": "store",
+              "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+              "scope_type": "run",
+              "scope_contexts": [
+                {
+                  "kind": "run",
+                  "key": "urn:sstix:example:0.1.1:run:constructed-r2:authorization"
+                }
+              ],
+              "temporary": "no",
+              "instance_specific": "yes",
+              "validity_status": "unknown",
+              "evidence_ref": "note--4d256d5f-b52d-40cd-a193-b8ea29f0c0f5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic requester",
+      "identity_class": "individual"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--11a547a1-b2d9-4aab-b183-4f2c0bae7898",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record policy. {\"rule\":\"deny diagnostic reads\",\"principal\":\"identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6\",\"resource\":\"infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7\",\"operation\":\"read-diagnostic\",\"effective\":[\"2026-11-17T09:00:00Z\",\"2026-11-17T11:00:00Z\"]}",
+      "object_refs": [
+        "artifact--b4881bb0-8f85-4efe-b1bb-313a686a1352",
+        "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6",
+        "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/policy"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "authorization-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T09:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T11:00:00Z",
+                "utc_start": "2026-11-17T09:00:00Z",
+                "utc_end": "2026-11-17T11:00:00Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/policy"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--f6fb5357-cf33-4aa2-99a1-0f886952f1c2",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. policy-rule assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+        "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6",
+        "note--11a547a1-b2d9-4aab-b183-4f2c0bae7898"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "policy-rule",
+            "subject_refs": [
+              "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+            ],
+            "body": {
+              "operation_code": "read-diagnostic",
+              "principal_refs": [
+                "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6"
+              ],
+              "resource_refs": [
+                "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+              ],
+              "effect": "deny",
+              "effective_time": {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T09:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T11:00:00Z",
+                "utc_start": "2026-11-17T09:00:00Z",
+                "utc_end": "2026-11-17T11:00:00Z"
+              }
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--11a547a1-b2d9-4aab-b183-4f2c0bae7898",
+                "role": "source"
+              }
+            ],
+            "scope_refs": [
+              "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--27faad30-9b23-40b7-b728-2c7880baed85",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record request. {\"operation\":\"read-diagnostic\",\"principal\":\"identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6\",\"resource\":\"infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7\",\"time\":\"2026-11-17T10:00:00Z\"}",
+      "object_refs": [
+        "artifact--b4881bb0-8f85-4efe-b1bb-313a686a1352",
+        "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6",
+        "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/request"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "authorization-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:00:00Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/request"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/request"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:authorization:request",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--27faad30-9b23-40b7-b728-2c7880baed85",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:00:00Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:00:00Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "requester",
+          "resource_ref": "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6"
+        },
+        {
+          "role": "target",
+          "resource_ref": "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+        }
+      ],
+      "occurrence": {
+        "event_kind": "request",
+        "occurrence_detail": {
+          "operation_code": "read-diagnostic"
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--eaa12306-b4dd-40a8-9bf1-3d8ce0cecd6b",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record decision. {\"request\":\"request\",\"decision\":\"granted\",\"execution\":\"unknown\",\"receipt\":\"unknown\"}",
+      "object_refs": [
+        "artifact--b4881bb0-8f85-4efe-b1bb-313a686a1352",
+        "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+        "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/decision"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "authorization-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:00:01Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:00:01Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/decision"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--cd528f58-0f9b-5553-a222-af9e8e42404c",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:authorization",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/decision"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:authorization:decision",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--eaa12306-b4dd-40a8-9bf1-3d8ce0cecd6b",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:00:01Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:00:01Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "decision-point",
+          "resource_ref": "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+        }
+      ],
+      "occurrence": {
+        "event_kind": "decision",
+        "occurrence_detail": {
+          "request_ref": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+          "decision": "granted"
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--e33dbf6b-4524-47bf-8fb9-fea5b4f88414",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. permission assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+        "note--f6fb5357-cf33-4aa2-99a1-0f886952f1c2",
+        "note--11a547a1-b2d9-4aab-b183-4f2c0bae7898",
+        "note--27faad30-9b23-40b7-b728-2c7880baed85",
+        "sstix-observation--cd528f58-0f9b-5553-a222-af9e8e42404c",
+        "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "permission",
+            "subject_refs": [
+              "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba"
+            ],
+            "body": {
+              "action_ref": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+              "policy_refs": [
+                "note--f6fb5357-cf33-4aa2-99a1-0f886952f1c2"
+              ],
+              "result": "prohibited"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--f6fb5357-cf33-4aa2-99a1-0f886952f1c2",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "note--11a547a1-b2d9-4aab-b183-4f2c0bae7898",
+                "role": "source"
+              },
+              {
+                "evidence_ref": "note--27faad30-9b23-40b7-b728-2c7880baed85",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "sstix-observation--cd528f58-0f9b-5553-a222-af9e8e42404c",
+                "role": "context"
+              }
+            ],
+            "scope_refs": [
+              "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+            ],
+            "limitations": [
+              "Fixture governing rule denies the operation; system grant is separate. Execution and acquisition remain unknown."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--5aa033e4-f3a5-47ee-b63e-2c02dcef906e",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. disclosure assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+        "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6",
+        "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "disclosure",
+            "subject_refs": [
+              "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7"
+            ],
+            "body": {
+              "items": [
+                {
+                  "category": "urn:sstix:example:0.1.1:category:diagnostic-record",
+                  "visibility": "unknown"
+                }
+              ],
+              "recipient_selector": {
+                "resource_ref": "identity--8dcaeb72-5baf-437d-9d00-7a5e358dbeb6"
+              },
+              "receipt": "unknown",
+              "exposure": "unknown"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+                "role": "context"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

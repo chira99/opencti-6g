@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSTIX 0.1.1 E02 scoped resource identifiers",
+  "description": "Nested property-extension payload for a known Infrastructure or Identity resource. Apply within extensions[the registered E02 Extension Definition ID]. The native carrier retains its required STIX properties. Asset-kind compatibility with the carrier and evidence-reference resolution require package-level validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "extension_type",
+    "asset_kind",
+    "scoped_identifiers"
+  ],
+  "properties": {
+    "extension_type": {
+      "const": "property-extension",
+      "description": "E02 is a nested property extension.",
+      "x-sstix-field-groups": [
+        "F34"
+      ]
+    },
+    "asset_kind": {
+      "$ref": "urn:sstix:0.1.1:common#/$defs/code",
+      "description": "Registered resource or identity kind, compatible with the native STIX carrier. The code's meaning is resolved by the package vocabulary.",
+      "x-sstix-field-groups": [
+        "F34"
+      ]
+    },
+    "scoped_identifiers": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Known resource identifiers. Scope and assigning authority form part of identifier meaning. Each E02 identifier has its own evidence record reference.",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+          },
+          {
+            "type": "object",
+            "required": [
+              "evidence_ref"
+            ]
+          }
+        ]
+      },
+      "x-sstix-field-groups": [
+        "F34",
+        "F35"
+      ]
+    }
+  },
+  "x-sstix-field-groups": [
+    "F34",
+    "F35"
+  ],
+  "x-sstix-rules": [
+    "V01",
+    "V03",
+    "V10"
+  ],
+  "x-sstix-workbook": {
+    "revision": "r06",
+    "sheet": "SSTIX 0.1.1 Model",
+    "range": "A58:I59"
+  },
+  "$id": "urn:sstix:0.1.1:e02"
+}

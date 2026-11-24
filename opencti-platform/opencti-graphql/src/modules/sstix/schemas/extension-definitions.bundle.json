@@ -1,0 +1,60 @@
+{
+  "type": "bundle",
+  "id": "bundle--58f035b1-9716-4af5-8355-d38b9bfe3693",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-11T00:00:00.000Z",
+      "modified": "2026-11-23T00:00:00.000Z",
+      "name": "SSTIX research draft producer",
+      "identity_class": "organization"
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E01: Evidence and assessments",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e01.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e01.schema.json; ID urn:sstix:0.1.1:e01; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "property-extension"
+      ]
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E02: Scoped resource identifiers",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e02.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e02.schema.json; ID urn:sstix:0.1.1:e02; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "property-extension"
+      ]
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E03: Source-recorded non-native observations",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e03.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e03.schema.json; ID urn:sstix:0.1.1:e03; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "new-sco"
+      ]
+    }
+  ]
+}

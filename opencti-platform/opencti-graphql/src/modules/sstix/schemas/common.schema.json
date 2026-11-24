@@ -1,0 +1,2431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSTIX 0.1.1 shared contracts",
+  "$defs": {
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:"
+    },
+    "code": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 250,
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        {
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:",
+          "format": "uri"
+        }
+      ],
+      "description": "Core short code or absolute profile URI; registration, version and allowed-path/carrier checks are separate. Native relationship_type retains native syntax.",
+      "x-sstix-field-groups": [
+        "F50"
+      ]
+    },
+    "stix_ref": {
+      "type": "string",
+      "pattern": "^(?:[a-z][a-z0-9]*(?:-[a-z0-9]+)*)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "note_ref": {
+      "type": "string",
+      "pattern": "^(?:note)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "record_ref": {
+      "type": "string",
+      "pattern": "^(?:note)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "identity_ref": {
+      "type": "string",
+      "pattern": "^(?:identity)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "infrastructure_ref": {
+      "type": "string",
+      "pattern": "^(?:infrastructure)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "software_ref": {
+      "type": "string",
+      "pattern": "^(?:software)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "relationship_ref": {
+      "type": "string",
+      "pattern": "^(?:relationship)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "coa_ref": {
+      "type": "string",
+      "pattern": "^(?:course-of-action)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "ref_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stix_ref"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?Z$"
+    },
+    "quantity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/code"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "record_key": {
+      "title": "Exact versioned source record key",
+      "x-sstix-field-groups": [
+        "F03"
+      ],
+      "type": "object",
+      "properties": {
+        "source_namespace": {
+          "$ref": "#/$defs/uri"
+        },
+        "source_revision": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "locator_scheme": {
+          "$ref": "#/$defs/code"
+        },
+        "record_locator": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "required": [
+        "source_namespace",
+        "source_revision",
+        "locator_scheme",
+        "record_locator"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_link": {
+      "title": "Evidence role and optional pinned version",
+      "x-sstix-field-groups": [
+        "F07"
+      ],
+      "type": "object",
+      "properties": {
+        "evidence_ref": {
+          "$ref": "#/$defs/stix_ref"
+        },
+        "role": {
+          "enum": [
+            "supports",
+            "contradicts",
+            "context",
+            "source"
+          ]
+        },
+        "version_time": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "evidence_ref",
+        "role"
+      ],
+      "additionalProperties": false
+    },
+    "scoped_identifier": {
+      "type": "object",
+      "properties": {
+        "identifier_kind": {
+          "$ref": "#/$defs/code"
+        },
+        "identifier_value": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "namespace": {
+          "$ref": "#/$defs/uri"
+        },
+        "authority_ref": {
+          "$ref": "#/$defs/identity_ref"
+        },
+        "valid_time": {
+          "$ref": "#/$defs/source_time"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/record_ref"
+        },
+        "scope_type": {
+          "enum": [
+            "global",
+            "source-local",
+            "network",
+            "system",
+            "site",
+            "run",
+            "other",
+            "unknown"
+          ]
+        },
+        "scope_contexts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+              },
+              "key": {
+                "$ref": "urn:sstix:0.1.1:common#/$defs/uri"
+              }
+            },
+            "required": [
+              "kind",
+              "key"
+            ],
+            "additionalProperties": false
+          },
+          "uniqueItems": true
+        },
+        "scope_definition_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "temporary": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "instance_specific": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "validity_status": {
+          "enum": [
+            "known",
+            "partial",
+            "unknown",
+            "not-applicable"
+          ]
+        }
+      },
+      "required": [
+        "identifier_kind",
+        "identifier_value",
+        "namespace",
+        "scope_type",
+        "temporary",
+        "instance_specific",
+        "validity_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "scope_type"
+            ],
+            "properties": {
+              "scope_type": {
+                "enum": [
+                  "global",
+                  "other"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope_definition_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "validity_status"
+            ],
+            "properties": {
+              "validity_status": {
+                "enum": [
+                  "known",
+                  "partial"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "valid_time"
+            ],
+            "properties": {
+              "valid_time": {
+                "allOf": [
+                  {
+                    "$ref": "urn:sstix:0.1.1:common#/$defs/source_time"
+                  },
+                  {
+                    "properties": {
+                      "extent": {
+                        "const": "interval"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "valid_time"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "validity_status"
+            ],
+            "properties": {
+              "validity_status": {
+                "const": "not-applicable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope_definition_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "scope_type"
+            ],
+            "properties": {
+              "scope_type": {
+                "const": "network"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope_contexts"
+            ],
+            "properties": {
+              "scope_contexts": {
+                "contains": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "network"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "scope_type"
+            ],
+            "properties": {
+              "scope_type": {
+                "const": "system"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope_contexts"
+            ],
+            "properties": {
+              "scope_contexts": {
+                "contains": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "system"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "scope_type"
+            ],
+            "properties": {
+              "scope_type": {
+                "const": "site"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope_contexts"
+            ],
+            "properties": {
+              "scope_contexts": {
+                "contains": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "site"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "scope_type"
+            ],
+            "properties": {
+              "scope_type": {
+                "const": "run"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "scope_contexts"
+            ],
+            "properties": {
+              "scope_contexts": {
+                "contains": {
+                  "required": [
+                    "kind"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "run"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F35"
+      ]
+    },
+    "scalar_value": {
+      "type": "object",
+      "properties": {
+        "value_kind": {
+          "const": "scalar"
+        },
+        "scalar_type": {
+          "enum": [
+            "string",
+            "boolean",
+            "integer",
+            "number"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "boolean",
+            "number"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/code"
+        }
+      },
+      "required": [
+        "value_kind",
+        "scalar_type",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scalar_type": {
+                "const": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            },
+            "not": {
+              "required": [
+                "unit"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scalar_type": {
+                "const": "boolean"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              }
+            },
+            "not": {
+              "required": [
+                "unit"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scalar_type": {
+                "const": "integer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scalar_type": {
+                "const": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "range_value": {
+      "type": "object",
+      "properties": {
+        "value_kind": {
+          "const": "range"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "lower_inclusive": {
+          "type": "boolean"
+        },
+        "upper_inclusive": {
+          "type": "boolean"
+        },
+        "unit": {
+          "$ref": "#/$defs/code"
+        }
+      },
+      "required": [
+        "value_kind"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "lower"
+          ]
+        },
+        {
+          "required": [
+            "upper"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "lower": [
+          "lower_inclusive"
+        ],
+        "upper": [
+          "upper_inclusive"
+        ],
+        "lower_inclusive": [
+          "lower"
+        ],
+        "upper_inclusive": [
+          "upper"
+        ]
+      }
+    },
+    "condition_value": {
+      "type": "object",
+      "properties": {
+        "value_kind": {
+          "const": "condition"
+        },
+        "condition_code": {
+          "$ref": "#/$defs/code"
+        },
+        "expression_text": {
+          "$ref": "#/$defs/nonempty"
+        }
+      },
+      "required": [
+        "value_kind",
+        "condition_code",
+        "expression_text"
+      ],
+      "additionalProperties": false
+    },
+    "typed_value": {
+      "title": "Tagged scalar, range or condition",
+      "x-sstix-field-groups": [
+        "F36"
+      ],
+      "oneOf": [
+        {
+          "$ref": "#/$defs/scalar_value"
+        },
+        {
+          "$ref": "#/$defs/range_value"
+        },
+        {
+          "$ref": "#/$defs/condition_value"
+        }
+      ]
+    },
+    "source_time": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "event",
+            "measurement-window",
+            "collection",
+            "receipt",
+            "publication",
+            "effective",
+            "check"
+          ]
+        },
+        "raw_start": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "raw_end": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "format": {
+          "$ref": "#/$defs/code"
+        },
+        "basis": {
+          "enum": [
+            "utc",
+            "offset",
+            "local-unknown",
+            "relative",
+            "unknown"
+          ]
+        },
+        "source_unit": {
+          "$ref": "#/$defs/code"
+        },
+        "timezone": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "precision": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "properties": {
+                "value": {
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "clock_ref": {
+          "$ref": "#/$defs/stix_ref"
+        },
+        "utc_start": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "utc_end": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "conversion_evidence_ref": {
+          "$ref": "#/$defs/record_ref"
+        },
+        "extent": {
+          "enum": [
+            "instant",
+            "interval",
+            "unknown"
+          ]
+        },
+        "anchor": {
+          "enum": [
+            "instant",
+            "start",
+            "end",
+            "unknown"
+          ]
+        },
+        "start_status": {
+          "enum": [
+            "known",
+            "unknown",
+            "unbounded"
+          ]
+        },
+        "end_status": {
+          "enum": [
+            "known",
+            "unknown",
+            "unbounded"
+          ]
+        },
+        "source_unit_status": {
+          "enum": [
+            "known",
+            "unknown",
+            "not-applicable"
+          ]
+        },
+        "raw_value": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "utc_value": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/timestamp"
+        },
+        "definition_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "unknown_reason": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        }
+      },
+      "required": [
+        "role",
+        "extent",
+        "anchor"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "extent"
+            ],
+            "properties": {
+              "extent": {
+                "const": "instant"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "start_status",
+              "raw_start"
+            ],
+            "properties": {
+              "start_status": {
+                "const": "known"
+              },
+              "anchor": {
+                "const": "instant"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raw_end"
+                  ]
+                },
+                {
+                  "required": [
+                    "utc_end"
+                  ]
+                },
+                {
+                  "required": [
+                    "end_status"
+                  ]
+                },
+                {
+                  "required": [
+                    "raw_value"
+                  ]
+                },
+                {
+                  "required": [
+                    "utc_value"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "extent"
+            ],
+            "properties": {
+              "extent": {
+                "const": "interval"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "start_status",
+              "end_status"
+            ],
+            "properties": {
+              "anchor": {
+                "enum": [
+                  "start",
+                  "end",
+                  "unknown"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raw_value"
+                  ]
+                },
+                {
+                  "required": [
+                    "utc_value"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "extent"
+            ],
+            "properties": {
+              "extent": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "anchor": {
+                "const": "unknown"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "start_status"
+                  ]
+                },
+                {
+                  "required": [
+                    "end_status"
+                  ]
+                },
+                {
+                  "required": [
+                    "raw_start"
+                  ]
+                },
+                {
+                  "required": [
+                    "raw_end"
+                  ]
+                },
+                {
+                  "required": [
+                    "utc_start"
+                  ]
+                },
+                {
+                  "required": [
+                    "utc_end"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "start_status"
+            ],
+            "properties": {
+              "start_status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "raw_start"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "end_status"
+            ],
+            "properties": {
+              "end_status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "raw_end"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "start_status"
+            ],
+            "properties": {
+              "start_status": {
+                "enum": [
+                  "unknown",
+                  "unbounded"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raw_start"
+                  ]
+                },
+                {
+                  "required": [
+                    "utc_start"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "end_status"
+            ],
+            "properties": {
+              "end_status": {
+                "enum": [
+                  "unknown",
+                  "unbounded"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raw_end"
+                  ]
+                },
+                {
+                  "required": [
+                    "utc_end"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "raw_start"
+                ]
+              },
+              {
+                "required": [
+                  "raw_end"
+                ]
+              },
+              {
+                "required": [
+                  "raw_value"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "format",
+              "basis"
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "raw_start"
+                ],
+                "properties": {
+                  "raw_start": {
+                    "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "raw_end"
+                ],
+                "properties": {
+                  "raw_end": {
+                    "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "raw_value"
+                ],
+                "properties": {
+                  "raw_value": {
+                    "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "source_unit_status"
+            ],
+            "properties": {
+              "source_unit_status": {
+                "enum": [
+                  "known",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "source_unit_status"
+            ],
+            "properties": {
+              "source_unit_status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source_unit"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "source_unit_status"
+            ],
+            "properties": {
+              "source_unit_status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "source_unit"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "start_status"
+                ],
+                "properties": {
+                  "start_status": {
+                    "const": "unbounded"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "end_status"
+                ],
+                "properties": {
+                  "end_status": {
+                    "const": "unbounded"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "definition_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "extent",
+              "start_status",
+              "end_status"
+            ],
+            "properties": {
+              "extent": {
+                "const": "interval"
+              },
+              "start_status": {
+                "const": "unknown"
+              },
+              "end_status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unknown_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "extent"
+            ],
+            "properties": {
+              "extent": {
+                "const": "unknown"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raw_value"
+                  ]
+                }
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "unknown_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "basis"
+            ],
+            "properties": {
+              "basis": {
+                "enum": [
+                  "local-unknown",
+                  "relative",
+                  "unknown"
+                ]
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "utc_start"
+                ]
+              },
+              {
+                "required": [
+                  "utc_end"
+                ]
+              },
+              {
+                "required": [
+                  "utc_value"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "conversion_evidence_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "utc_start"
+            ]
+          },
+          "then": {
+            "required": [
+              "raw_start"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "utc_end"
+            ]
+          },
+          "then": {
+            "required": [
+              "raw_end"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "utc_value"
+            ]
+          },
+          "then": {
+            "required": [
+              "raw_value"
+            ]
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F37"
+      ]
+    },
+    "participant": {
+      "type": "object",
+      "properties": {
+        "resource_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/resource_ref"
+        },
+        "identifier": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+        },
+        "unknown_reason": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "resource_kind": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "role": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "source_role": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "evidence_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "participant_key": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "resource_ref"
+              ]
+            },
+            {
+              "required": [
+                "identifier"
+              ]
+            },
+            {
+              "required": [
+                "unknown_reason"
+              ]
+            }
+          ]
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F38"
+      ]
+    },
+    "metric": {
+      "type": "object",
+      "properties": {
+        "metric_code": {
+          "$ref": "#/$defs/code"
+        },
+        "availability": {
+          "enum": [
+            "available",
+            "unavailable",
+            "not-applicable"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "$ref": "#/$defs/code"
+        },
+        "statistic": {
+          "$ref": "#/$defs/code"
+        },
+        "count_basis": {
+          "$ref": "#/$defs/code"
+        },
+        "population": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "unit_status": {
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
+        "raw_unit": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "unit_definition_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "quality": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "production_interval": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/interval_quantity"
+        },
+        "reporting_interval": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/interval_quantity"
+        },
+        "context": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/observation_context"
+        }
+      },
+      "required": [
+        "metric_code",
+        "availability"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "availability"
+            ],
+            "properties": {
+              "availability": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value",
+              "unit_status"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit_status"
+            ],
+            "properties": {
+              "unit_status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unit"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit_status"
+            ],
+            "properties": {
+              "unit_status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "unit"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "const": "count"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "count_basis"
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "production_interval"
+                ]
+              },
+              {
+                "required": [
+                  "reporting_interval"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "production_interval",
+              "reporting_interval"
+            ]
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F40"
+      ]
+    },
+    "resource_ref": {
+      "type": "string",
+      "pattern": "^(?:infrastructure|identity|software|process|user-account|ipv4-addr|ipv6-addr|mac-addr|domain-name|email-addr|url|location)--[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "source_attribute": {
+      "type": "object",
+      "properties": {
+        "presence": {
+          "enum": [
+            "present",
+            "absent",
+            "unknown"
+          ]
+        },
+        "raw_value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "raw_is_null": {
+          "const": true
+        },
+        "meaning_status": {
+          "enum": [
+            "documented",
+            "unresolved"
+          ]
+        },
+        "definition_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "code_system": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/uri"
+        },
+        "code_version": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "canonical_code": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "evidence_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "unknown_reason": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        }
+      },
+      "required": [
+        "presence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "presence"
+            ],
+            "properties": {
+              "presence": {
+                "const": "present"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "meaning_status"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "raw_value"
+                ]
+              },
+              {
+                "required": [
+                  "raw_is_null"
+                ]
+              }
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raw_value"
+                  ]
+                },
+                {
+                  "required": [
+                    "raw_is_null"
+                  ]
+                },
+                {
+                  "required": [
+                    "meaning_status"
+                  ]
+                },
+                {
+                  "required": [
+                    "canonical_code"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "presence"
+            ],
+            "properties": {
+              "presence": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unknown_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "meaning_status"
+            ],
+            "properties": {
+              "meaning_status": {
+                "const": "documented"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "definition_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "canonical_code"
+            ]
+          },
+          "then": {
+            "required": [
+              "code_system",
+              "code_version",
+              "definition_ref"
+            ],
+            "properties": {
+              "presence": {
+                "const": "present"
+              },
+              "meaning_status": {
+                "const": "documented"
+              }
+            }
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F45"
+      ]
+    },
+    "interval_quantity": {
+      "type": "object",
+      "properties": {
+        "value_status": {
+          "enum": [
+            "known",
+            "unknown",
+            "not-applicable"
+          ]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit_status": {
+          "enum": [
+            "known",
+            "unknown",
+            "not-applicable"
+          ]
+        },
+        "unit": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "raw_value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "raw_unit": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "raw_is_null": {
+          "const": true
+        },
+        "definition_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "evidence_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "unknown_reason": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        }
+      },
+      "required": [
+        "value_status",
+        "unit_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "value_status"
+            ],
+            "properties": {
+              "value_status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "value_status"
+            ],
+            "properties": {
+              "value_status": {
+                "const": "not-applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit_status": {
+                "const": "not-applicable"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "unit"
+                  ]
+                }
+              ]
+            }
+          },
+          "else": {
+            "properties": {
+              "unit_status": {
+                "enum": [
+                  "known",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit_status"
+            ],
+            "properties": {
+              "unit_status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unit"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "unit"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "value_status": {
+                    "const": "unknown"
+                  }
+                },
+                "required": [
+                  "value_status"
+                ]
+              },
+              {
+                "properties": {
+                  "unit_status": {
+                    "const": "unknown"
+                  }
+                },
+                "required": [
+                  "unit_status"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "unknown_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "definition_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "raw_is_null"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value_status": {
+                "enum": [
+                  "unknown",
+                  "not-applicable"
+                ]
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "raw_value"
+                  ]
+                },
+                {
+                  "required": [
+                    "value"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F46"
+      ]
+    },
+    "entity_selector": {
+      "type": "object",
+      "properties": {
+        "resource_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/resource_ref"
+        },
+        "identifier": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+        },
+        "unknown_reason": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "resource_kind": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "resource_ref"
+              ]
+            },
+            {
+              "required": [
+                "identifier"
+              ]
+            },
+            {
+              "required": [
+                "unknown_reason"
+              ]
+            }
+          ]
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F38",
+        "F47"
+      ]
+    },
+    "observation_context": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "layer": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "measurement_point": {
+          "allOf": [
+            {
+              "$ref": "urn:sstix:0.1.1:common#/$defs/entity_selector"
+            },
+            {
+              "properties": {
+                "resource_ref": {
+                  "pattern": "^(?:infrastructure|identity)--"
+                }
+              }
+            }
+          ]
+        },
+        "interface_kind": {
+          "enum": [
+            "class",
+            "instance",
+            "unknown"
+          ]
+        },
+        "interface": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "interface_identifier": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+        },
+        "plane": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "resource_kind": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "subject_participant_key": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1,
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "interface"
+                ]
+              },
+              {
+                "required": [
+                  "interface_identifier"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "interface_kind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "interface_identifier"
+            ]
+          },
+          "then": {
+            "required": [
+              "interface_kind"
+            ],
+            "properties": {
+              "interface_kind": {
+                "const": "instance"
+              }
+            }
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F47"
+      ]
+    },
+    "procedure_context": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "message": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "source_procedure": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "source_phase": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "outcome_source": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "procedure_identifier": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+        },
+        "direction": {
+          "enum": [
+            "towards",
+            "away",
+            "unknown"
+          ]
+        },
+        "direction_participant_key": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "recorded_outcome": {
+          "enum": [
+            "attempted",
+            "rejected",
+            "failed",
+            "completed",
+            "unknown"
+          ]
+        },
+        "completion_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:sstix:0.1.1:common#/$defs/stix_ref"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "direction",
+        "recorded_outcome"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "direction": {
+                "enum": [
+                  "towards",
+                  "away"
+                ]
+              }
+            },
+            "required": [
+              "direction"
+            ]
+          },
+          "then": {
+            "required": [
+              "direction_participant_key"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "recorded_outcome": {
+                "not": {
+                  "const": "unknown"
+                }
+              }
+            },
+            "required": [
+              "recorded_outcome"
+            ]
+          },
+          "then": {
+            "required": [
+              "outcome_source"
+            ],
+            "properties": {
+              "outcome_source": {
+                "allOf": [
+                  {
+                    "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+                  },
+                  {
+                    "properties": {
+                      "presence": {
+                        "const": "present"
+                      },
+                      "meaning_status": {
+                        "const": "documented"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F48"
+      ]
+    },
+    "alarm_detail": {
+      "type": "object",
+      "properties": {
+        "alarm_identifier": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+        },
+        "unknown_alarm_identifier_reason": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+        },
+        "reporter_key": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/uri"
+        },
+        "reporter_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/identity_ref"
+        },
+        "affected_participant_keys": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+          },
+          "uniqueItems": true
+        },
+        "lifecycle": {
+          "enum": [
+            "raised",
+            "changed",
+            "cleared",
+            "unknown"
+          ]
+        },
+        "source_lifecycle": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "episode_association": {
+          "enum": [
+            "source-recorded",
+            "unresolved"
+          ]
+        },
+        "episode_identifier": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+        },
+        "episode_evidence_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+        },
+        "source_severity": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "source_probable_cause": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "probable_cause_uncertainty": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "prior_event_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "urn:sstix:0.1.1:common#/$defs/stix_ref"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "reporter_key",
+        "affected_participant_keys",
+        "lifecycle",
+        "source_lifecycle",
+        "episode_association",
+        "source_severity",
+        "source_probable_cause"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "alarm_identifier"
+              ]
+            },
+            {
+              "required": [
+                "unknown_alarm_identifier_reason"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "required": [
+              "episode_association"
+            ],
+            "properties": {
+              "episode_association": {
+                "const": "source-recorded"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "episode_identifier",
+              "episode_evidence_ref"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "episode_identifier"
+                  ]
+                },
+                {
+                  "required": [
+                    "episode_evidence_ref"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "lifecycle"
+            ],
+            "properties": {
+              "lifecycle": {
+                "enum": [
+                  "raised",
+                  "changed",
+                  "cleared"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_lifecycle": {
+                "allOf": [
+                  {
+                    "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+                  },
+                  {
+                    "properties": {
+                      "presence": {
+                        "const": "present"
+                      },
+                      "meaning_status": {
+                        "const": "documented"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F49"
+      ]
+    },
+    "measurement_context": {
+      "type": "object",
+      "properties": {
+        "target_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/stix_ref"
+        },
+        "property_path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?:/(?:[^~]|~[01])*)+$"
+        },
+        "quality": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/source_attribute"
+        },
+        "production_interval": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/interval_quantity"
+        },
+        "reporting_interval": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/interval_quantity"
+        },
+        "context": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/observation_context"
+        }
+      },
+      "required": [
+        "target_ref",
+        "property_path"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "quality"
+              ]
+            },
+            {
+              "required": [
+                "production_interval"
+              ]
+            },
+            {
+              "required": [
+                "reporting_interval"
+              ]
+            },
+            {
+              "required": [
+                "context"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "production_interval"
+                ]
+              },
+              {
+                "required": [
+                  "reporting_interval"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "production_interval",
+              "reporting_interval"
+            ]
+          }
+        }
+      ],
+      "x-sstix-field-groups": [
+        "F51"
+      ]
+    }
+  },
+  "$id": "urn:sstix:0.1.1:common"
+}

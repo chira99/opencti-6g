@@ -1,0 +1,3896 @@
+{
+  "type": "bundle",
+  "id": "bundle--8b66f0a9-2770-4734-b330-8e4f15db346b",
+  "objects": [
+    {
+      "type": "identity",
+      "spec_version": "2.1",
+      "id": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-11T00:00:00.000Z",
+      "modified": "2026-11-23T00:00:00.000Z",
+      "name": "SSTIX research draft producer",
+      "identity_class": "organization"
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E01: Evidence and assessments",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e01.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e01.schema.json; ID urn:sstix:0.1.1:e01; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "property-extension"
+      ]
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E02: Scoped resource identifiers",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e02.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e02.schema.json; ID urn:sstix:0.1.1:e02; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "property-extension"
+      ]
+    },
+    {
+      "type": "extension-definition",
+      "spec_version": "2.1",
+      "id": "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-24T00:00:00.000Z",
+      "name": "SSTIX 0.1.1 E03: Source-recorded non-native observations",
+      "description": "SSTIX 0.1.1 research draft extension. Schema e03.schema.json with shared common.schema.json. No platform compatibility is claimed.",
+      "schema": "Local offline schema e03.schema.json; ID urn:sstix:0.1.1:e03; packaged with common.schema.json.",
+      "version": "0.1.1",
+      "extension_types": [
+        "new-sco"
+      ]
+    },
+    {
+      "type": "artifact",
+      "spec_version": "2.1",
+      "id": "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+      "mime_type": "application/json",
+      "payload_bin": "eyJlZGl0aW9uIjoiY29uc3RydWN0ZWQtcjIiLCJmaXh0dXJlIjoicnJjLXN0b3JtIiwicHJvZmlsZV9kZWZpbml0aW9ucyI6eyJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTphc3NldF9raW5kOmNvbGxlY3RvciI6eyJhbGxvd2VkX3BhdGhzIjpbIiovYXNzZXRfa2luZCJdLCJjYXRlZ29yeSI6ImFzc2V0X2tpbmQiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpjb2xsZWN0b3IiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbImluZnJhc3RydWN0dXJlIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpjb2xsZWN0b3IiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBhc3NldF9raW5kIHRlcm0gY29sbGVjdG9yOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpjb2xsZWN0b3IiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpob3N0Ijp7ImFsbG93ZWRfcGF0aHMiOlsiKi9hc3NldF9raW5kIl0sImNhdGVnb3J5IjoiYXNzZXRfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTphc3NldF9raW5kOmhvc3QiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbImluZnJhc3RydWN0dXJlIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpob3N0IiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgYXNzZXRfa2luZCB0ZXJtIGhvc3Q7IG5vIHByb3RvY29sLXN0YW5kYXJkIGVxdWl2YWxlbmNlIGlzIGFzc2VydGVkLiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTphc3NldF9raW5kOmhvc3QiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpydW5uaW5nLWluc3RhbmNlIjp7ImFsbG93ZWRfcGF0aHMiOlsiKi9hc3NldF9raW5kIl0sImNhdGVnb3J5IjoiYXNzZXRfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTphc3NldF9raW5kOnJ1bm5pbmctaW5zdGFuY2UiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbImluZnJhc3RydWN0dXJlIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpydW5uaW5nLWluc3RhbmNlIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgYXNzZXRfa2luZCB0ZXJtIHJ1bm5pbmctaW5zdGFuY2U7IG5vIHByb3RvY29sLXN0YW5kYXJkIGVxdWl2YWxlbmNlIGlzIGFzc2VydGVkLiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTphc3NldF9raW5kOnJ1bm5pbmctaW5zdGFuY2UiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDp1ZSI6eyJhbGxvd2VkX3BhdGhzIjpbIiovYXNzZXRfa2luZCJdLCJjYXRlZ29yeSI6ImFzc2V0X2tpbmQiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDp1ZSIsImNvbXBhdGlibGVfY2FycmllcnMiOlsiaW5mcmFzdHJ1Y3R1cmUiXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTphc3NldF9raW5kOnVlIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgYXNzZXRfa2luZCB0ZXJtIHVlOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDp1ZSJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjaGVja19jb2RlOnBvc3QtbWl0aWdhdGlvbi1jb3VudCI6eyJhbGxvd2VkX3BhdGhzIjpbIiovY2hlY2tfY29kZSJdLCJjYXRlZ29yeSI6ImNoZWNrX2NvZGUiLCJjb2RlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6Y2hlY2tfY29kZTpwb3N0LW1pdGlnYXRpb24tY291bnQiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjaGVja19jb2RlOnBvc3QtbWl0aWdhdGlvbi1jb3VudCIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGNoZWNrX2NvZGUgdGVybSBwb3N0LW1pdGlnYXRpb24tY291bnQ7IG5vIHByb3RvY29sLXN0YW5kYXJkIGVxdWl2YWxlbmNlIGlzIGFzc2VydGVkLiIsInNoYXJlZF9zaGFwZXMiOlsic291cmNlX2F0dHJpYnV0ZSIsImVudGl0eV9zZWxlY3RvciIsIm1ldHJpYyIsIm9jY3VycmVuY2UiLCJzdGF0ZSIsInNjb3BlZF9pZGVudGlmaWVyIl0sInNvdXJjZV9kZWZpbml0aW9uX3JlZnMiOlsiYnVpbGRfZXhhbXBsZXMucHk6OmNvZGU7IGNvbnN0cnVjdGVkIGZpeHR1cmUgc291cmNlIEFydGlmYWN0IEpTT04gUG9pbnRlciAvcHJvZmlsZV9kZWZpbml0aW9ucy91cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjaGVja19jb2RlOnBvc3QtbWl0aWdhdGlvbi1jb3VudCJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6YWxhcm0tbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6YWxhcm0tbG9jYWwiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6YWxhcm0tbG9jYWwiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBpZGVudGlmaWVyX2tpbmQgdGVybSBhbGFybS1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDphbGFybS1sb2NhbCJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6Y2VsbC1sb2NhbCI6eyJhbGxvd2VkX3BhdGhzIjpbIiovaWRlbnRpZmllcl9raW5kIl0sImNhdGVnb3J5IjoiaWRlbnRpZmllcl9raW5kIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpjZWxsLWxvY2FsIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOmNlbGwtbG9jYWwiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBpZGVudGlmaWVyX2tpbmQgdGVybSBjZWxsLWxvY2FsOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOmNlbGwtbG9jYWwiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOmVwaXNvZGUtbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6ZXBpc29kZS1sb2NhbCIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDplcGlzb2RlLWxvY2FsIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgaWRlbnRpZmllcl9raW5kIHRlcm0gZXBpc29kZS1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDplcGlzb2RlLWxvY2FsIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpwcm9jZWR1cmUtbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6cHJvY2VkdXJlLWxvY2FsIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOnByb2NlZHVyZS1sb2NhbCIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJDb25zdHJ1Y3RlZCBmaXh0dXJlIGlkZW50aWZpZXJfa2luZCB0ZXJtIHByb2NlZHVyZS1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpwcm9jZWR1cmUtbG9jYWwiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6aWRlbnRpZmllcl9raW5kOnNlc3Npb24tbG9jYWwiOnsiYWxsb3dlZF9wYXRocyI6WyIqL2lkZW50aWZpZXJfa2luZCJdLCJjYXRlZ29yeSI6ImlkZW50aWZpZXJfa2luZCIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTppZGVudGlmaWVyX2tpbmQ6c2Vzc2lvbi1sb2NhbCIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpzZXNzaW9uLWxvY2FsIiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgaWRlbnRpZmllcl9raW5kIHRlcm0gc2Vzc2lvbi1sb2NhbDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOmlkZW50aWZpZXJfa2luZDpzZXNzaW9uLWxvY2FsIl0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnJhdy1sb2FkIjp7ImFsbG93ZWRfcGF0aHMiOlsiKi9tZXRyaWNfY29kZSJdLCJjYXRlZ29yeSI6Im1ldHJpY19jb2RlIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnJhdy1sb2FkIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6bWV0cmljX2NvZGU6cmF3LWxvYWQiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBtZXRyaWNfY29kZSB0ZXJtIHJhdy1sb2FkOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6bWV0cmljX2NvZGU6cmF3LWxvYWQiXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6bWV0cmljX2NvZGU6c2VydmljZS1sYXRlbmN5Ijp7ImFsbG93ZWRfcGF0aHMiOlsiKi9tZXRyaWNfY29kZSJdLCJjYXRlZ29yeSI6Im1ldHJpY19jb2RlIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnNlcnZpY2UtbGF0ZW5jeSIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOm1ldHJpY19jb2RlOnNlcnZpY2UtbGF0ZW5jeSIsImRlZmluaXRpb25fdmVyc2lvbiI6IjIiLCJtYXBwaW5nX3N0YXR1cyI6ImRpcmVjdCIsIm1lYW5pbmciOiJTb3VyY2UtcmVwb3J0ZWQgbWVhbiByZXNwb25zZSBkdXJhdGlvbiBmb3IgdGVuIHN5bnRoZXRpYyBzZXJ2aWNlIHJlc3BvbnNlczsgdGhpcyBpcyBub3QgYW4gaW5mZXJyZWQgZGV0ZWN0b3Igb3V0Y29tZS4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6bWV0cmljX2NvZGU6c2VydmljZS1sYXRlbmN5Il0sInN5bnRoZXRpYyI6dHJ1ZX0sInVybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9jb2RlOnJyYy1zZXR1cCI6eyJhbGxvd2VkX3BhdGhzIjpbIiovcHJvY2VkdXJlX2NvZGUiXSwiY2F0ZWdvcnkiOiJwcm9jZWR1cmVfY29kZSIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfY29kZTpycmMtc2V0dXAiLCJjb21wYXRpYmxlX2NhcnJpZXJzIjpbIm5vdGUiLCJpbmZyYXN0cnVjdHVyZSIsImlkZW50aXR5Iiwic3N0aXgtb2JzZXJ2YXRpb24iXSwiZGVmaW5pdGlvbl91cmkiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfY29kZTpycmMtc2V0dXAiLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBwcm9jZWR1cmVfY29kZSB0ZXJtIHJyYy1zZXR1cDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9jb2RlOnJyYy1zZXR1cCJdLCJzeW50aGV0aWMiOnRydWV9LCJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfcGhhc2U6Y29tcGxldGlvbiI6eyJhbGxvd2VkX3BhdGhzIjpbIiovcHJvY2VkdXJlX3BoYXNlIl0sImNhdGVnb3J5IjoicHJvY2VkdXJlX3BoYXNlIiwiY29kZSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9waGFzZTpjb21wbGV0aW9uIiwiY29tcGF0aWJsZV9jYXJyaWVycyI6WyJub3RlIiwiaW5mcmFzdHJ1Y3R1cmUiLCJpZGVudGl0eSIsInNzdGl4LW9ic2VydmF0aW9uIl0sImRlZmluaXRpb25fdXJpIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cHJvY2VkdXJlX3BoYXNlOmNvbXBsZXRpb24iLCJkZWZpbml0aW9uX3ZlcnNpb24iOiIyIiwibWFwcGluZ19zdGF0dXMiOiJkaXJlY3QiLCJtZWFuaW5nIjoiQ29uc3RydWN0ZWQgZml4dHVyZSBwcm9jZWR1cmVfcGhhc2UgdGVybSBjb21wbGV0aW9uOyBubyBwcm90b2NvbC1zdGFuZGFyZCBlcXVpdmFsZW5jZSBpcyBhc3NlcnRlZC4iLCJzaGFyZWRfc2hhcGVzIjpbInNvdXJjZV9hdHRyaWJ1dGUiLCJlbnRpdHlfc2VsZWN0b3IiLCJtZXRyaWMiLCJvY2N1cnJlbmNlIiwic3RhdGUiLCJzY29wZWRfaWRlbnRpZmllciJdLCJzb3VyY2VfZGVmaW5pdGlvbl9yZWZzIjpbImJ1aWxkX2V4YW1wbGVzLnB5Ojpjb2RlOyBjb25zdHJ1Y3RlZCBmaXh0dXJlIHNvdXJjZSBBcnRpZmFjdCBKU09OIFBvaW50ZXIgL3Byb2ZpbGVfZGVmaW5pdGlvbnMvdXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cHJvY2VkdXJlX3BoYXNlOmNvbXBsZXRpb24iXSwic3ludGhldGljIjp0cnVlfSwidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cHJvY2VkdXJlX3BoYXNlOnJlcXVlc3QiOnsiYWxsb3dlZF9wYXRocyI6WyIqL3Byb2NlZHVyZV9waGFzZSJdLCJjYXRlZ29yeSI6InByb2NlZHVyZV9waGFzZSIsImNvZGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpwcm9jZWR1cmVfcGhhc2U6cmVxdWVzdCIsImNvbXBhdGlibGVfY2FycmllcnMiOlsibm90ZSIsImluZnJhc3RydWN0dXJlIiwiaWRlbnRpdHkiLCJzc3RpeC1vYnNlcnZhdGlvbiJdLCJkZWZpbml0aW9uX3VyaSI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9waGFzZTpyZXF1ZXN0IiwiZGVmaW5pdGlvbl92ZXJzaW9uIjoiMiIsIm1hcHBpbmdfc3RhdHVzIjoiZGlyZWN0IiwibWVhbmluZyI6IkNvbnN0cnVjdGVkIGZpeHR1cmUgcHJvY2VkdXJlX3BoYXNlIHRlcm0gcmVxdWVzdDsgbm8gcHJvdG9jb2wtc3RhbmRhcmQgZXF1aXZhbGVuY2UgaXMgYXNzZXJ0ZWQuIiwic2hhcmVkX3NoYXBlcyI6WyJzb3VyY2VfYXR0cmlidXRlIiwiZW50aXR5X3NlbGVjdG9yIiwibWV0cmljIiwib2NjdXJyZW5jZSIsInN0YXRlIiwic2NvcGVkX2lkZW50aWZpZXIiXSwic291cmNlX2RlZmluaXRpb25fcmVmcyI6WyJidWlsZF9leGFtcGxlcy5weTo6Y29kZTsgY29uc3RydWN0ZWQgZml4dHVyZSBzb3VyY2UgQXJ0aWZhY3QgSlNPTiBQb2ludGVyIC9wcm9maWxlX2RlZmluaXRpb25zL3Vybjpzc3RpeDpleGFtcGxlOjAuMS4xOnByb2NlZHVyZV9waGFzZTpyZXF1ZXN0Il0sInN5bnRoZXRpYyI6dHJ1ZX19LCJyZWNvcmRzIjp7ImFsYXJtLWNoYW5nZSI6eyJhZmZlY3RlZCI6ImR1LWxvZ2ljYWwiLCJhbGFybV9pZCI6IkExNyIsImVwaXNvZGVfaWQiOiJFNCIsImxpZmVjeWNsZSI6InVwZGF0ZSIsInByb2JhYmxlX2NhdXNlIjoibG9hZCIsInJlcG9ydGVyIjoic3ludGhldGljIGFsYXJtIG1hbmFnZXIiLCJzZXZlcml0eSI6Im1ham9yIn0sImFsYXJtLWNsZWFyIjp7ImFmZmVjdGVkIjoiZHUtbG9naWNhbCIsImFsYXJtX2lkIjoiQTE3IiwiZXBpc29kZV9pZCI6IkU0IiwibGlmZWN5Y2xlIjoiY2xlYXIiLCJwcm9iYWJsZV9jYXVzZSI6ImxvYWQiLCJyZXBvcnRlciI6InN5bnRoZXRpYyBhbGFybSBtYW5hZ2VyIiwic2V2ZXJpdHkiOiJjbGVhciJ9LCJhbGFybS1yYWlzZSI6eyJhZmZlY3RlZCI6ImR1LWxvZ2ljYWwiLCJhbGFybV9pZCI6IkExNyIsImVwaXNvZGVfaWQiOiJFNCIsImxpZmVjeWNsZSI6InJhaXNlIiwicHJvYmFibGVfY2F1c2UiOiJsb2FkIiwicmVwb3J0ZXIiOiJzeW50aGV0aWMgYWxhcm0gbWFuYWdlciIsInNldmVyaXR5IjoiY3JpdGljYWwifSwiYXNzaWdubWVudC1maXJzdCI6eyJhZGRyZXNzIjoiMTkyLjAuMi4xNyIsImFzc2lnbmVkIjoiMjAyNi0xMS0xN1QxMDowMDowMFoiLCJwaHlzaWNhbF9kZXZpY2UiOiJ1bmtub3duIiwicmVsZWFzZWQiOiIyMDI2LTExLTE3VDEwOjAyOjAwWiIsInNlc3Npb24iOiJzZXNzaW9uLUEifSwiYXNzaWdubWVudC1sYXRlciI6eyJhZGRyZXNzIjoiMTkyLjAuMi4xNyIsImFzc2lnbmVkIjoiMjAyNi0xMS0xN1QxMDowMzowMFoiLCJwaHlzaWNhbF9kZXZpY2UiOiJ1bmtub3duIiwicmVsZWFzZWQiOiIyMDI2LTExLTE3VDEwOjA0OjAwWiIsInNlc3Npb24iOiJzZXNzaW9uLUIifSwiY291bnRlci1hZnRlciI6eyJjb3VudF9iYXNpcyI6ImV2ZW50IiwibWV0cmljIjoicnJjLXJlcXVlc3QtY291bnQiLCJwcm9kdWN0aW9uX3NlY29uZHMiOjEsInF1YWxpdHlfZmxhZyI6Im5vdC1zdXBwbGllZCIsInJlcG9ydF9zZWNvbmRzIjoxNSwicmVzb3VyY2UiOiJkdS1sb2dpY2FsIiwidW5pdCI6ImNvdW50IiwidmFsdWUiOjE1MCwid2luZG93X2VuZCI6IjIwMjYtMTEtMTdUMTA6MDI6MTBaIiwid2luZG93X3N0YXJ0IjoiMjAyNi0xMS0xN1QxMDowMjowMFoifSwiY291bnRlci1ub3JtYWwiOnsiY291bnRfYmFzaXMiOiJldmVudCIsIm1ldHJpYyI6InJyYy1yZXF1ZXN0LWNvdW50IiwicHJvZHVjdGlvbl9zZWNvbmRzIjoxLCJxdWFsaXR5X2ZsYWciOiJub3Qtc3VwcGxpZWQiLCJyZXBvcnRfc2Vjb25kcyI6MTUsInJlc291cmNlIjoiZHUtbG9naWNhbCIsInVuaXQiOiJjb3VudCIsInZhbHVlIjoxMDAsIndpbmRvd19lbmQiOiIyMDI2LTExLTE3VDEwOjAwOjEwWiIsIndpbmRvd19zdGFydCI6IjIwMjYtMTEtMTdUMTA6MDA6MDBaIn0sImNvdW50ZXItc3Rvcm0iOnsiY291bnRfYmFzaXMiOiJldmVudCIsIm1ldHJpYyI6InJyYy1yZXF1ZXN0LWNvdW50IiwicHJvZHVjdGlvbl9zZWNvbmRzIjoxLCJxdWFsaXR5X2ZsYWciOmZhbHNlLCJyZXBvcnRfc2Vjb25kcyI6MTUsInJlc291cmNlIjoiZHUtbG9naWNhbCIsInVuaXQiOiJjb3VudCIsInZhbHVlIjoyMDAwMCwid2luZG93X2VuZCI6IjIwMjYtMTEtMTdUMTA6MDE6MTBaIiwid2luZG93X3N0YXJ0IjoiMjAyNi0xMS0xN1QxMDowMTowMFoifSwiZGVmZW5jZSI6eyJjb3Vyc2Vfb2ZfYWN0aW9uIjoicmVxdWVzdCBhZG1pc3Npb24gbGltaXQiLCJleGVjdXRpb24iOiJleGVjdXRlZCIsInRhcmdldCI6ImR1LWxvZ2ljYWwiLCJ0aW1lIjoiMjAyNi0xMS0xN1QxMDowMTozMFoifSwiZGVmaW5pdGlvbnMiOnsiYWxhcm1zIjp7ImNsZWFyIjoiY2xlYXJlZCBsaWZlY3ljbGU7IHNldmVyaXR5IGNsZWFyIG1lYW5zIG5vIGN1cnJlbnQgc2V2ZXJpdHkiLCJjcml0aWNhbCI6InNvdXJjZSBzY2FsZSBoaWdoIHByaW9yaXR5OyBub3Qgc2VydmljZS1pbXBhY3QgbWVhc3VyZW1lbnQiLCJsb2FkIjoic291cmNlIHByb2JhYmxlIGNhdXNlIG9ubHkiLCJtYWpvciI6InNvdXJjZSBzY2FsZSBtZWRpdW0gcHJpb3JpdHk7IG5vdCBzZXJ2aWNlLWltcGFjdCBtZWFzdXJlbWVudCIsInJhaXNlIjoicmFpc2VkIiwidXBkYXRlIjoiY2hhbmdlZCJ9LCJjb250ZXh0Ijp7IlJSQyBzaWduYWxsaW5nIjoic291cmNlIG5ldHdvcmsgbGF5ZXIiLCJjb250cm9sIjoic291cmNlIG5ldHdvcmsgcGxhbmUiLCJmaXh0dXJlLXJyYyI6ImxvY2FsIHN5bnRoZXRpYyBwcm9jZWR1cmUgcHJvdG9jb2wgbmFtZSIsInJhZGlvIjoic291cmNlIG5ldHdvcmsgZG9tYWluIiwic3ludGhldGljIGNvbnRyb2wgaW50ZXJmYWNlIjoic291cmNlIGludGVyZmFjZSBjbGFzcywgbm90IGEgcGh5c2ljYWwgZW5kcG9pbnQifSwiZXhwZWN0ZWRfcXVldWVfbGltaXQiOnsiYXV0aG9yaXR5IjoiQ29uc3RydWN0ZWQgcG9saWN5LCBub3QgcmV2aWV3ZWQgZm9yIHJlYWwgZGVwbG95bWVudCIsImVmZmVjdGl2ZV9lbmQiOiIyMDI2LTExLTE3VDE0OjAwOjAwWiIsImVmZmVjdGl2ZV9zdGFydCI6IjIwMjYtMTEtMTdUMTI6MDA6MDBaIiwidmFsdWUiOjV9LCJwcmlvcml0eV9ydWxlIjoiQ29uc3RydWN0ZWQgc291cmNlIHNheXMgYWRtaW5pc3RyYXRvciBydWxlIHRha2VzIHByaW9yaXR5OyB0aGlzIGlzIGV4cGxhbmF0b3J5IHN5bnRheCwgbm90IGFuIGV4ZWN1dGFibGUgcG9saWN5IGxhbmd1YWdlLiIsInByb2NlZHVyZSI6eyJjb21wbGV0aW9uIjoiZXhwbGljaXQgY29tcGxldGlvbiByZXBvcnRlZCBieSBzb3VyY2UiLCJyZXF1ZXN0IjoiYXR0ZW1wdGVkIn0sInF1YWxpdHkiOnsiZmFsc2UiOiJzb3VyY2UgZmxhZ3Mgc2FtcGxlIGFzIHN1c3BlY3Q7IHRoaXMgZG9lcyBub3QgZW5jb2RlIGFuYWx5c3QgY29uZmlkZW5jZSJ9LCJzY29wZSI6IkFsbCBleGFtcGxlIG1lYW5pbmdzIGFyZSBsb2NhbCBzeW50aGV0aWMgZGVmaW5pdGlvbnMsIG5vdCBpbmZlcnJlZCBwcm90b2NvbCBjbGFpbXMuIiwidGltZSI6IlN5bnRoZXRpYyBVVEMgY2xvY2sgZm9yIFogdGltZXM7IGxvY2FsIHZhbHVlcyB3aXRob3V0IFogaGF2ZSB1bmtub3duIHRpbWV6b25lLiIsInVuaXRzIjp7ImNvdW50IjoiY291bnQgb2Ygc291cmNlIGV2ZW50cyIsInNlY29uZCI6ImR1cmF0aW9uIGluIHNlY29uZHMifX0sImludmVudG9yeS1jb2xsZWN0b3IiOnsiYXNzZXRfa2luZCI6InVybjpzc3RpeDpleGFtcGxlOjAuMS4xOmFzc2V0X2tpbmQ6Y29sbGVjdG9yIiwiaWRlbnRpZmllciI6ImNvbGxlY3RvciIsImluc3RhbmNlX3NwZWNpZmljIjoieWVzIiwicmVzb3VyY2UiOiJTeW50aGV0aWMgcmFkaW8gbWVhc3VyZW1lbnQgY29sbGVjdG9yIiwic2NvcGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpydW46Y29uc3RydWN0ZWQtcjI6cnJjLXN0b3JtIiwidGVtcG9yYXJ5Ijoibm8ifSwiaW52ZW50b3J5LWR1LWxvZ2ljYWwiOnsiYXNzZXRfa2luZCI6Im5ldHdvcmstZnVuY3Rpb24iLCJpZGVudGlmaWVyIjoiZHUtbG9naWNhbCIsImluc3RhbmNlX3NwZWNpZmljIjoieWVzIiwicmVzb3VyY2UiOiJTeW50aGV0aWMgbG9naWNhbCBEVSIsInNjb3BlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cnVuOmNvbnN0cnVjdGVkLXIyOnJyYy1zdG9ybSIsInRlbXBvcmFyeSI6Im5vIn0sImludmVudG9yeS1kdS1wb2QtNyI6eyJhc3NldF9raW5kIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDpydW5uaW5nLWluc3RhbmNlIiwiaWRlbnRpZmllciI6ImR1LXBvZC03IiwiaW5zdGFuY2Vfc3BlY2lmaWMiOiJ5ZXMiLCJyZXNvdXJjZSI6IlN5bnRoZXRpYyBEVSBydW50aW1lIGluc3RhbmNlIiwic2NvcGUiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpydW46Y29uc3RydWN0ZWQtcjI6cnJjLXN0b3JtIiwidGVtcG9yYXJ5Ijoibm8ifSwiaW52ZW50b3J5LWVkZ2UtaG9zdC0yIjp7ImFzc2V0X2tpbmQiOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTphc3NldF9raW5kOmhvc3QiLCJpZGVudGlmaWVyIjoiZWRnZS1ob3N0LTIiLCJpbnN0YW5jZV9zcGVjaWZpYyI6InllcyIsInJlc291cmNlIjoiU3ludGhldGljIGVkZ2UgaG9zdCIsInNjb3BlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cnVuOmNvbnN0cnVjdGVkLXIyOnJyYy1zdG9ybSIsInRlbXBvcmFyeSI6Im5vIn0sImludmVudG9yeS1nbmItMSI6eyJhc3NldF9raW5kIjoicmFuLW5vZGUiLCJpZGVudGlmaWVyIjoiZ25iLTEiLCJpbnN0YW5jZV9zcGVjaWZpYyI6InllcyIsInJlc291cmNlIjoiU3ludGhldGljIGdOQiBhbHBoYSIsInNjb3BlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cnVuOmNvbnN0cnVjdGVkLXIyOnJyYy1zdG9ybSIsInRlbXBvcmFyeSI6Im5vIn0sImludmVudG9yeS11ZS1yZXNvbHZlZCI6eyJhc3NldF9raW5kIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6YXNzZXRfa2luZDp1ZSIsImlkZW50aWZpZXIiOiJ1ZS1yZXNvbHZlZCIsImluc3RhbmNlX3NwZWNpZmljIjoieWVzIiwicmVzb3VyY2UiOiJTeW50aGV0aWMgbWFuYWdlZCBVRSAxNyIsInNjb3BlIjoidXJuOnNzdGl4OmV4YW1wbGU6MC4xLjE6cnVuOmNvbnN0cnVjdGVkLXIyOnJyYy1zdG9ybSIsInRlbXBvcmFyeSI6Im5vIn0sIm5hdGl2ZS1jb3VudGVyIjp7ImRlc3RpbmF0aW9uIjoiMTk4LjUxLjEwMC4xMCIsInF1YWxpdHlfZmxhZyI6ZmFsc2UsInNvdXJjZSI6IjE5Mi4wLjIuMTciLCJ0YXJnZXQiOiJuZXR3b3JrLXRyYWZmaWMuc3JjX3BhY2tldHMiLCJ2YWx1ZSI6MjQwMDB9LCJwcm9jZWR1cmUtYXR0ZW1wdCI6eyJkaXJlY3Rpb24iOiJ0b3dhcmRzIHRhcmdldCIsImZyb21fY2VsbCI6ImNlbGwtQSIsIm1lc3NhZ2UiOiJyZXF1ZXN0Iiwib3V0Y29tZSI6ImF0dGVtcHRlZCIsInByb2NlZHVyZSI6InJyYy1zZXR1cCIsInByb2NlZHVyZV9pbnN0YW5jZSI6InByb2MtNyIsInRvX2NlbGwiOiJjZWxsLUIifSwicHJvY2VkdXJlLWNvbXBsZXRpb24iOnsiZGlyZWN0aW9uIjoidG93YXJkcyB0YXJnZXQiLCJmcm9tX2NlbGwiOiJjZWxsLUEiLCJtZXNzYWdlIjoiY29tcGxldGlvbiIsIm91dGNvbWUiOiJjb21wbGV0ZWQiLCJwcm9jZWR1cmUiOiJycmMtc2V0dXAiLCJwcm9jZWR1cmVfaW5zdGFuY2UiOiJwcm9jLTciLCJ0b19jZWxsIjoiY2VsbC1CIn0sInJhdy1sb2FkIjp7ImNsb2NrIjoibG9jYWwgdW5rbm93biB0aW1lem9uZSIsIm1ldHJpYyI6InJhdy1sb2FkIiwicXVhbGl0eSI6bnVsbCwidW5pdCI6IlUgdW5kb2N1bWVudGVkIiwidmFsdWUiOjB9LCJzZXJ2aWNlLWxhdGVuY3ktYWZ0ZXIiOnsibWV0cmljIjoic2VydmljZS1sYXRlbmN5IiwicG9wdWxhdGlvbiI6InRlbiBzeW50aGV0aWMgc2VydmljZSByZXNwb25zZXMiLCJzdGF0aXN0aWMiOiJtZWFuIG9mIHRlbiBleHBsaWNpdGx5IGNvbnN0cnVjdGVkIHJlc3BvbnNlIGR1cmF0aW9ucywgYWxsIGVxdWFsIHRvIHRoZSByZXBvcnRlZCB2YWx1ZSIsInVuaXQiOiJzZWNvbmQiLCJ2YWx1ZSI6MC4xMiwid2luZG93IjpbIjIwMjYtMTEtMTdUMTA6MDI6MDBaIiwiMjAyNi0xMS0xN1QxMDowMjoxMFoiXX0sInNlcnZpY2UtbGF0ZW5jeS1iZWZvcmUiOnsibWV0cmljIjoic2VydmljZS1sYXRlbmN5IiwicG9wdWxhdGlvbiI6InRlbiBzeW50aGV0aWMgc2VydmljZSByZXNwb25zZXMiLCJzdGF0aXN0aWMiOiJtZWFuIG9mIHRlbiBleHBsaWNpdGx5IGNvbnN0cnVjdGVkIHJlc3BvbnNlIGR1cmF0aW9ucywgYWxsIGVxdWFsIHRvIHRoZSByZXBvcnRlZCB2YWx1ZSIsInVuaXQiOiJzZWNvbmQiLCJ2YWx1ZSI6MC4xLCJ3aW5kb3ciOlsiMjAyNi0xMS0xN1QxMDowMTowMFoiLCIyMDI2LTExLTE3VDEwOjAxOjEwWiJdfSwidG9wb2xvZ3kiOnsiYWN0b3IiOiJmaWN0aW9uYWwgc2NlbmFyaW8gYWN0b3IiLCJiYXNpcyI6InJlcG9ydGVkIGZpeHR1cmUgaW52ZW50b3J5IiwiZ25iIjoiZ25iLTEiLCJob3N0IjoiZWRnZS1ob3N0LTIiLCJpbnN0YW5jZSI6ImR1LXBvZC03IiwibG9naWNhbF9kdSI6ImR1LWxvZ2ljYWwiLCJzaXRlIjoic3ludGhldGljLWR1YmxpbiJ9LCJ2ZXJpZmljYXRpb24iOnsiY2hlY2siOiJ1cm46c3N0aXg6ZXhhbXBsZTowLjEuMTpjaGVja19jb2RlOnBvc3QtbWl0aWdhdGlvbi1jb3VudCIsImNyaXRlcmlvbiI6ImFmdGVyLXdpbmRvdyBjb3VudCA8PSAyMDAiLCJyZXN1bHQiOiJwYXNzIiwidGFyZ2V0IjoiZHUtbG9naWNhbCIsInRhc2tfb3duZXIiOiJpZGVudGl0eS0tYjBhN2VjZmYtZTRkNi00Njc1LTliMmEtMjgyMTdkODJkYjkyIiwidGFza19zdGF0dXMiOiJjb21wbGV0ZSIsInZhbHVlIjoxNTB9fSwid2FybmluZyI6IlN5bnRoZXRpYyBkZW1vbnN0cmF0aW9uIG9ubHkuIE5vIHJlYWwgYXR0YWNrLCBkZXBsb3ltZW50LCBhdHRyaWJ1dGlvbiBvciBkZXRlY3RvciByZXN1bHQuIn0=",
+      "hashes": {
+        "SHA-256": "720563f2c294cff5d6b7236ff06540a5d06eb32ec1606af429b7ac0c5720b879"
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record definitions. {\"scope\":\"All example meanings are local synthetic definitions, not inferred protocol claims.\",\"quality\":{\"false\":\"source flags sample as suspect; this does not encode analyst confidence\"},\"procedure\":{\"request\":\"attempted\",\"completion\":\"explicit completion reported by source\"},\"alarms\":{\"raise\":\"raised\",\"update\":\"changed\",\"clear\":\"cleared lifecycle; severity clear means no current severity\",\"critical\":\"source scale high priority; not service-impact measurement\",\"major\":\"source scale medium priority; not service-impact measurement\",\"load\":\"source probable cause only\"},\"units\":{\"count\":\"count of source events\",\"second\":\"duration in seconds\"},\"context\":{\"radio\":\"source network domain\",\"RRC signalling\":\"source network layer\",\"synthetic control interface\":\"source interface class, not a physical endpoint\",\"control\":\"source network plane\",\"fixture-rrc\":\"local synthetic procedure protocol name\"},\"expected_queue_limit\":{\"value\":5,\"authority\":\"Constructed policy, not reviewed for real deployment\",\"effective_start\":\"2026-11-17T12:00:00Z\",\"effective_end\":\"2026-11-17T14:00:00Z\"},\"priority_rule\":\"Constructed source says administrator rule takes priority; this is explanatory syntax, not an executable policy language.\",\"time\":\"Synthetic UTC clock for Z times; local values without Z have unknown timezone.\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/definitions"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/definitions"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record inventory-gnb-1. {\"resource\":\"Synthetic gNB alpha\",\"identifier\":\"gnb-1\",\"asset_kind\":\"ran-node\",\"scope\":\"urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm\",\"temporary\":\"no\",\"instance_specific\":\"yes\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/inventory-gnb-1"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/inventory-gnb-1"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic gNB alpha",
+      "description": "Constructed resource, not a measured deployment.",
+      "extensions": {
+        "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+          "extension_type": "property-extension",
+          "asset_kind": "ran-node",
+          "scoped_identifiers": [
+            {
+              "identifier_kind": "resource-local",
+              "identifier_value": "gnb-1",
+              "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "scope_type": "run",
+              "scope_contexts": [
+                {
+                  "kind": "run",
+                  "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                }
+              ],
+              "temporary": "no",
+              "instance_specific": "yes",
+              "validity_status": "unknown",
+              "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--ac518991-c2f3-490c-9e1a-698726bc376b",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record inventory-du-logical. {\"resource\":\"Synthetic logical DU\",\"identifier\":\"du-logical\",\"asset_kind\":\"network-function\",\"scope\":\"urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm\",\"temporary\":\"no\",\"instance_specific\":\"yes\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/inventory-du-logical"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/inventory-du-logical"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic logical DU",
+      "description": "Constructed resource, not a measured deployment.",
+      "extensions": {
+        "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+          "extension_type": "property-extension",
+          "asset_kind": "network-function",
+          "scoped_identifiers": [
+            {
+              "identifier_kind": "resource-local",
+              "identifier_value": "du-logical",
+              "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "scope_type": "run",
+              "scope_contexts": [
+                {
+                  "kind": "run",
+                  "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                }
+              ],
+              "temporary": "no",
+              "instance_specific": "yes",
+              "validity_status": "unknown",
+              "evidence_ref": "note--ac518991-c2f3-490c-9e1a-698726bc376b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--36ceb69d-5955-49c4-b094-c29874836c24",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record inventory-du-pod-7. {\"resource\":\"Synthetic DU runtime instance\",\"identifier\":\"du-pod-7\",\"asset_kind\":\"urn:sstix:example:0.1.1:asset_kind:running-instance\",\"scope\":\"urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm\",\"temporary\":\"no\",\"instance_specific\":\"yes\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/inventory-du-pod-7"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/inventory-du-pod-7"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic DU runtime instance",
+      "description": "Constructed resource, not a measured deployment.",
+      "extensions": {
+        "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+          "extension_type": "property-extension",
+          "asset_kind": "urn:sstix:example:0.1.1:asset_kind:running-instance",
+          "scoped_identifiers": [
+            {
+              "identifier_kind": "resource-local",
+              "identifier_value": "du-pod-7",
+              "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "scope_type": "run",
+              "scope_contexts": [
+                {
+                  "kind": "run",
+                  "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                }
+              ],
+              "temporary": "no",
+              "instance_specific": "yes",
+              "validity_status": "unknown",
+              "evidence_ref": "note--36ceb69d-5955-49c4-b094-c29874836c24"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--fea113ba-6528-4fa5-a36e-4ae75ecdde06",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record inventory-edge-host-2. {\"resource\":\"Synthetic edge host\",\"identifier\":\"edge-host-2\",\"asset_kind\":\"urn:sstix:example:0.1.1:asset_kind:host\",\"scope\":\"urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm\",\"temporary\":\"no\",\"instance_specific\":\"yes\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/inventory-edge-host-2"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/inventory-edge-host-2"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic edge host",
+      "description": "Constructed resource, not a measured deployment.",
+      "extensions": {
+        "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+          "extension_type": "property-extension",
+          "asset_kind": "urn:sstix:example:0.1.1:asset_kind:host",
+          "scoped_identifiers": [
+            {
+              "identifier_kind": "resource-local",
+              "identifier_value": "edge-host-2",
+              "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "scope_type": "run",
+              "scope_contexts": [
+                {
+                  "kind": "run",
+                  "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                }
+              ],
+              "temporary": "no",
+              "instance_specific": "yes",
+              "validity_status": "unknown",
+              "evidence_ref": "note--fea113ba-6528-4fa5-a36e-4ae75ecdde06"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--955f8531-16e4-458b-9cfd-6cf2337843f2",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record inventory-ue-resolved. {\"resource\":\"Synthetic managed UE 17\",\"identifier\":\"ue-resolved\",\"asset_kind\":\"urn:sstix:example:0.1.1:asset_kind:ue\",\"scope\":\"urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm\",\"temporary\":\"no\",\"instance_specific\":\"yes\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/inventory-ue-resolved"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/inventory-ue-resolved"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic managed UE 17",
+      "description": "Constructed resource, not a measured deployment.",
+      "extensions": {
+        "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+          "extension_type": "property-extension",
+          "asset_kind": "urn:sstix:example:0.1.1:asset_kind:ue",
+          "scoped_identifiers": [
+            {
+              "identifier_kind": "resource-local",
+              "identifier_value": "ue-resolved",
+              "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "scope_type": "run",
+              "scope_contexts": [
+                {
+                  "kind": "run",
+                  "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                }
+              ],
+              "temporary": "no",
+              "instance_specific": "yes",
+              "validity_status": "unknown",
+              "evidence_ref": "note--955f8531-16e4-458b-9cfd-6cf2337843f2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--311b4a83-1f06-4a6d-9c2e-ac253f14302b",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record inventory-collector. {\"resource\":\"Synthetic radio measurement collector\",\"identifier\":\"collector\",\"asset_kind\":\"urn:sstix:example:0.1.1:asset_kind:collector\",\"scope\":\"urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm\",\"temporary\":\"no\",\"instance_specific\":\"yes\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/inventory-collector"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/inventory-collector"
+        }
+      ]
+    },
+    {
+      "type": "infrastructure",
+      "spec_version": "2.1",
+      "id": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic radio measurement collector",
+      "description": "Constructed resource, not a measured deployment.",
+      "extensions": {
+        "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+          "extension_type": "property-extension",
+          "asset_kind": "urn:sstix:example:0.1.1:asset_kind:collector",
+          "scoped_identifiers": [
+            {
+              "identifier_kind": "resource-local",
+              "identifier_value": "collector",
+              "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "scope_type": "run",
+              "scope_contexts": [
+                {
+                  "kind": "run",
+                  "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                }
+              ],
+              "temporary": "no",
+              "instance_specific": "yes",
+              "validity_status": "unknown",
+              "evidence_ref": "note--311b4a83-1f06-4a6d-9c2e-ac253f14302b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "location",
+      "spec_version": "2.1",
+      "id": "location--19a4e8ba-2d9e-4bba-8f27-62f029b49ce1",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Synthetic Dublin lab location",
+      "latitude": 53.3498,
+      "longitude": -6.2603,
+      "precision": 1000.0,
+      "description": "Illustrative location only; not an operational radio site."
+    },
+    {
+      "type": "threat-actor",
+      "spec_version": "2.1",
+      "id": "threat-actor--f84b5e2c-89f3-4efe-b264-85bf2ebe5290",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Constructed storm actor",
+      "threat_actor_types": [
+        "unknown"
+      ],
+      "description": "A fictional actor inserted into this constructed scenario; no real attribution claim."
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--aad9d154-8881-44e1-891b-98333dd07539",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Constructed repeated connection request storm",
+      "description": "Fixture action pattern. No standardized technique ID is asserted."
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record topology. {\"gnb\":\"gnb-1\",\"logical_du\":\"du-logical\",\"instance\":\"du-pod-7\",\"host\":\"edge-host-2\",\"site\":\"synthetic-dublin\",\"basis\":\"reported fixture inventory\",\"actor\":\"fictional scenario actor\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+        "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/topology"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/topology"
+        }
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "relationship_type": "consists-of",
+      "source_ref": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+      "target_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--50e7cd72-2f38-4904-abf2-6e1f1d094615",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. relationship-evidence assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+        "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "relationship-evidence",
+            "subject_refs": [
+              "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "relationship_ref": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+              "basis": "reported",
+              "result": "supported"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3edd2180-1201-48ce-8db2-4a6d0102affe",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "relationship_type": "sstix-realizes",
+      "source_ref": "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+      "target_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--c32e280f-ea69-4c4d-b441-dc49baf3504e",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. relationship-evidence assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "relationship--3edd2180-1201-48ce-8db2-4a6d0102affe",
+        "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "relationship-evidence",
+            "subject_refs": [
+              "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "relationship_ref": "relationship--3edd2180-1201-48ce-8db2-4a6d0102affe",
+              "basis": "reported",
+              "result": "supported",
+              "valid_time": {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T09:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T11:00:00Z",
+                "utc_start": "2026-11-17T09:00:00Z",
+                "utc_end": "2026-11-17T11:00:00Z"
+              }
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--2a79e1f4-3a3b-4254-a180-e26c1975c4c0",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "relationship_type": "sstix-deployed-on",
+      "source_ref": "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+      "target_ref": "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--9f0d4d6b-0f88-41fe-bfd0-11eb60a6b50c",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. relationship-evidence assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+        "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2",
+        "relationship--2a79e1f4-3a3b-4254-a180-e26c1975c4c0",
+        "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "relationship-evidence",
+            "subject_refs": [
+              "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+              "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2"
+            ],
+            "body": {
+              "relationship_ref": "relationship--2a79e1f4-3a3b-4254-a180-e26c1975c4c0",
+              "basis": "reported",
+              "result": "supported",
+              "valid_time": {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T09:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T11:00:00Z",
+                "utc_start": "2026-11-17T09:00:00Z",
+                "utc_end": "2026-11-17T11:00:00Z"
+              }
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--100960ee-8b47-4137-a58f-8e9c9104b98d",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "relationship_type": "located-at",
+      "source_ref": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+      "target_ref": "location--19a4e8ba-2d9e-4bba-8f27-62f029b49ce1"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--666b74fb-0a63-4416-b763-9c796ad30d1d",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. relationship-evidence assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "location--19a4e8ba-2d9e-4bba-8f27-62f029b49ce1",
+        "relationship--100960ee-8b47-4137-a58f-8e9c9104b98d",
+        "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "relationship-evidence",
+            "subject_refs": [
+              "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+              "location--19a4e8ba-2d9e-4bba-8f27-62f029b49ce1"
+            ],
+            "body": {
+              "relationship_ref": "relationship--100960ee-8b47-4137-a58f-8e9c9104b98d",
+              "basis": "reported",
+              "result": "supported"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c0129eaa-3409-4e2e-8de7-671199c7d822",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--f84b5e2c-89f3-4efe-b264-85bf2ebe5290",
+      "target_ref": "attack-pattern--aad9d154-8881-44e1-891b-98333dd07539"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--5e086832-1766-4c75-a52b-8d2f209a7531",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. relationship-evidence assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "threat-actor--f84b5e2c-89f3-4efe-b264-85bf2ebe5290",
+        "attack-pattern--aad9d154-8881-44e1-891b-98333dd07539",
+        "relationship--c0129eaa-3409-4e2e-8de7-671199c7d822",
+        "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "relationship-evidence",
+            "subject_refs": [
+              "threat-actor--f84b5e2c-89f3-4efe-b264-85bf2ebe5290",
+              "attack-pattern--aad9d154-8881-44e1-891b-98333dd07539"
+            ],
+            "body": {
+              "relationship_ref": "relationship--c0129eaa-3409-4e2e-8de7-671199c7d822",
+              "basis": "reported",
+              "result": "supported"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f46ecc51-347b-4471-a6fd-f2580cd73feb",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "relationship_type": "targets",
+      "source_ref": "attack-pattern--aad9d154-8881-44e1-891b-98333dd07539",
+      "target_ref": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--c2ae8129-40cd-4942-9684-1d3179854254",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. relationship-evidence assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "attack-pattern--aad9d154-8881-44e1-891b-98333dd07539",
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "relationship--f46ecc51-347b-4471-a6fd-f2580cd73feb",
+        "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "relationship-evidence",
+            "subject_refs": [
+              "attack-pattern--aad9d154-8881-44e1-891b-98333dd07539",
+              "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91"
+            ],
+            "body": {
+              "relationship_ref": "relationship--f46ecc51-347b-4471-a6fd-f2580cd73feb",
+              "basis": "reported",
+              "result": "supported"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record counter-normal. {\"metric\":\"rrc-request-count\",\"value\":100,\"unit\":\"count\",\"count_basis\":\"event\",\"resource\":\"du-logical\",\"window_start\":\"2026-11-17T10:00:00Z\",\"window_end\":\"2026-11-17T10:00:10Z\",\"quality_flag\":\"not-supplied\",\"production_seconds\":1,\"report_seconds\":15}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/counter-normal"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "measurement-window",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:00:10Z",
+                "utc_start": "2026-11-17T10:00:00Z",
+                "utc_end": "2026-11-17T10:00:10Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/counter-normal"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/counter-normal"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:normal",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+      "source_times": [
+        {
+          "role": "measurement-window",
+          "extent": "interval",
+          "anchor": "start",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:00:00Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "end_status": "known",
+          "raw_end": "2026-11-17T10:00:10Z",
+          "utc_start": "2026-11-17T10:00:00Z",
+          "utc_end": "2026-11-17T10:00:10Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        },
+        {
+          "role": "observer",
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        }
+      ],
+      "observed_identifiers": [
+        {
+          "identifier_kind": "ue-local",
+          "identifier_value": "17",
+          "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+          "scope_type": "run",
+          "scope_contexts": [
+            {
+              "kind": "run",
+              "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+            }
+          ],
+          "temporary": "unknown",
+          "instance_specific": "unknown",
+          "validity_status": "unknown",
+          "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+        }
+      ],
+      "context": {
+        "domain": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "radio",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "layer": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "RRC signalling",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "measurement_point": {
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        },
+        "interface_kind": "class",
+        "interface": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "synthetic control interface",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "plane": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "control",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      },
+      "metric": {
+        "metric_code": "rrc-request-count",
+        "availability": "available",
+        "value": 100,
+        "unit_status": "known",
+        "unit": "count",
+        "count_basis": "event",
+        "quality": {
+          "presence": "absent"
+        },
+        "production_interval": {
+          "value_status": "known",
+          "value": 1,
+          "unit_status": "known",
+          "unit": "second",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "reporting_interval": {
+          "value_status": "known",
+          "value": 15,
+          "unit_status": "known",
+          "unit": "second",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--ccc15881-ac76-4c3d-92c2-4b7d0a08b5c5",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record counter-storm. {\"metric\":\"rrc-request-count\",\"value\":20000,\"unit\":\"count\",\"count_basis\":\"event\",\"resource\":\"du-logical\",\"window_start\":\"2026-11-17T10:01:00Z\",\"window_end\":\"2026-11-17T10:01:10Z\",\"quality_flag\":false,\"production_seconds\":1,\"report_seconds\":15}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/counter-storm"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "measurement-window",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:01:10Z",
+                "utc_start": "2026-11-17T10:01:00Z",
+                "utc_end": "2026-11-17T10:01:10Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/counter-storm"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/counter-storm"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:storm",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--ccc15881-ac76-4c3d-92c2-4b7d0a08b5c5",
+      "source_times": [
+        {
+          "role": "measurement-window",
+          "extent": "interval",
+          "anchor": "start",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:00Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "end_status": "known",
+          "raw_end": "2026-11-17T10:01:10Z",
+          "utc_start": "2026-11-17T10:01:00Z",
+          "utc_end": "2026-11-17T10:01:10Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        },
+        {
+          "role": "observer",
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        }
+      ],
+      "observed_identifiers": [
+        {
+          "identifier_kind": "ue-local",
+          "identifier_value": "17",
+          "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+          "scope_type": "run",
+          "scope_contexts": [
+            {
+              "kind": "run",
+              "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+            }
+          ],
+          "temporary": "unknown",
+          "instance_specific": "unknown",
+          "validity_status": "unknown",
+          "evidence_ref": "note--ccc15881-ac76-4c3d-92c2-4b7d0a08b5c5"
+        }
+      ],
+      "context": {
+        "domain": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "radio",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "layer": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "RRC signalling",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "measurement_point": {
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        },
+        "interface_kind": "class",
+        "interface": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "synthetic control interface",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "plane": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "control",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      },
+      "metric": {
+        "metric_code": "rrc-request-count",
+        "availability": "available",
+        "value": 20000,
+        "unit_status": "known",
+        "unit": "count",
+        "count_basis": "event",
+        "quality": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": false,
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "production_interval": {
+          "value_status": "known",
+          "value": 1,
+          "unit_status": "known",
+          "unit": "second",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "reporting_interval": {
+          "value_status": "known",
+          "value": 15,
+          "unit_status": "known",
+          "unit": "second",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      },
+      "granular_markings": [
+        {
+          "marking_ref": "marking-definition--3db80f7b-b886-4931-b907-7218fc442302",
+          "selectors": [
+            "metric.value"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--4aafe93c-bc21-4c72-b99d-ef8830d5be8d",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record counter-after. {\"metric\":\"rrc-request-count\",\"value\":150,\"unit\":\"count\",\"count_basis\":\"event\",\"resource\":\"du-logical\",\"window_start\":\"2026-11-17T10:02:00Z\",\"window_end\":\"2026-11-17T10:02:10Z\",\"quality_flag\":\"not-supplied\",\"production_seconds\":1,\"report_seconds\":15}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/counter-after"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "measurement-window",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:02:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:02:10Z",
+                "utc_start": "2026-11-17T10:02:00Z",
+                "utc_end": "2026-11-17T10:02:10Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/counter-after"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/counter-after"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:after",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--4aafe93c-bc21-4c72-b99d-ef8830d5be8d",
+      "source_times": [
+        {
+          "role": "measurement-window",
+          "extent": "interval",
+          "anchor": "start",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:02:00Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "end_status": "known",
+          "raw_end": "2026-11-17T10:02:10Z",
+          "utc_start": "2026-11-17T10:02:00Z",
+          "utc_end": "2026-11-17T10:02:10Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        },
+        {
+          "role": "observer",
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        }
+      ],
+      "observed_identifiers": [
+        {
+          "identifier_kind": "ue-local",
+          "identifier_value": "17",
+          "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+          "scope_type": "run",
+          "scope_contexts": [
+            {
+              "kind": "run",
+              "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+            }
+          ],
+          "temporary": "unknown",
+          "instance_specific": "unknown",
+          "validity_status": "unknown",
+          "evidence_ref": "note--4aafe93c-bc21-4c72-b99d-ef8830d5be8d"
+        }
+      ],
+      "context": {
+        "domain": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "radio",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "layer": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "RRC signalling",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "measurement_point": {
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        },
+        "interface_kind": "class",
+        "interface": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "synthetic control interface",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "plane": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "control",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      },
+      "metric": {
+        "metric_code": "rrc-request-count",
+        "availability": "available",
+        "value": 150,
+        "unit_status": "known",
+        "unit": "count",
+        "count_basis": "event",
+        "quality": {
+          "presence": "absent"
+        },
+        "production_interval": {
+          "value_status": "known",
+          "value": 1,
+          "unit_status": "known",
+          "unit": "second",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "reporting_interval": {
+          "value_status": "known",
+          "value": 15,
+          "unit_status": "known",
+          "unit": "second",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--fbbc4c0b-dd5f-4533-81ae-6a8dea1bad0c",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. measurement-comparison assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3",
+        "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "measurement-comparison",
+            "subject_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "observed_refs": [
+                "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3"
+              ],
+              "reference_refs": [
+                "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d"
+              ],
+              "comparison_kind": "before-after",
+              "comparability": "comparable",
+              "delta": -19850,
+              "unit": "count",
+              "comparison_basis": "Both source counters count request events at the same DU over distinct 10-second windows with identical counting rules. After minus before = 150 - 20000."
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+                "role": "supports"
+              }
+            ],
+            "scope_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--f86ed629-1735-49c2-83b4-8e4de705e42c",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. measurement-comparison assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+        "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "measurement-comparison",
+            "subject_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "observed_refs": [
+                "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d"
+              ],
+              "reference_refs": [
+                "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced"
+              ],
+              "comparison_kind": "baseline",
+              "comparability": "comparable",
+              "delta": 19900,
+              "unit": "count",
+              "comparison_basis": "The two distinct 10-second fixture windows use the same event-count definition and DU scope. Storm minus normal = 20000 - 100."
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced",
+                "role": "supports"
+              }
+            ],
+            "scope_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--a85591b4-7238-4c2d-8611-8e8587ee607b",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record raw-load. {\"metric\":\"raw-load\",\"value\":0,\"unit\":\"U undocumented\",\"clock\":\"local unknown timezone\",\"quality\":null}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/raw-load"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "measurement-window",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:00",
+                "format": "iso8601",
+                "basis": "local-unknown",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:01:10"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/raw-load"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--808e336b-144c-5644-8130-9b248751bd7d",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/raw-load"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:raw-load",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--a85591b4-7238-4c2d-8611-8e8587ee607b",
+      "source_times": [
+        {
+          "role": "measurement-window",
+          "extent": "interval",
+          "anchor": "start",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:00",
+          "format": "iso8601",
+          "basis": "local-unknown",
+          "end_status": "known",
+          "raw_end": "2026-11-17T10:01:10"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        }
+      ],
+      "metric": {
+        "metric_code": "urn:sstix:example:0.1.1:metric_code:raw-load",
+        "availability": "available",
+        "value": 0,
+        "unit_status": "unknown",
+        "raw_unit": "U",
+        "quality": {
+          "presence": "present",
+          "meaning_status": "unresolved",
+          "raw_is_null": true
+        },
+        "production_interval": {
+          "value_status": "unknown",
+          "unit_status": "unknown",
+          "unknown_reason": "No interval definition was collected."
+        },
+        "reporting_interval": {
+          "value_status": "unknown",
+          "unit_status": "unknown",
+          "unknown_reason": "No reporting interval was collected."
+        }
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "spec_version": "2.1",
+      "id": "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7",
+      "value": "192.0.2.17"
+    },
+    {
+      "type": "ipv4-addr",
+      "spec_version": "2.1",
+      "id": "ipv4-addr--ca34dafd-e829-4559-a484-5852b46a9fb3",
+      "value": "198.51.100.10"
+    },
+    {
+      "type": "network-traffic",
+      "spec_version": "2.1",
+      "id": "network-traffic--4ddffec3-23e8-41c4-bbaa-45d080935815",
+      "start": "2026-11-17T10:01:00Z",
+      "end": "2026-11-17T10:01:10Z",
+      "is_active": false,
+      "src_ref": "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7",
+      "dst_ref": "ipv4-addr--ca34dafd-e829-4559-a484-5852b46a9fb3",
+      "protocols": [
+        "ipv4",
+        "udp"
+      ],
+      "src_packets": 24000
+    },
+    {
+      "type": "observed-data",
+      "spec_version": "2.1",
+      "id": "observed-data--74f9b5fd-1e8e-48c3-b3fe-32666ca4db51",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "first_observed": "2026-11-17T10:01:00Z",
+      "last_observed": "2026-11-17T10:01:10Z",
+      "number_observed": 1,
+      "object_refs": [
+        "network-traffic--4ddffec3-23e8-41c4-bbaa-45d080935815",
+        "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7",
+        "ipv4-addr--ca34dafd-e829-4559-a484-5852b46a9fb3"
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--56c735e3-1c12-41a7-8fc7-47a5391ff166",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record native-counter. {\"target\":\"network-traffic.src_packets\",\"value\":24000,\"source\":\"192.0.2.17\",\"destination\":\"198.51.100.10\",\"quality_flag\":false}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "network-traffic--4ddffec3-23e8-41c4-bbaa-45d080935815",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+        "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0",
+        "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/native-counter"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "measurement-window",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:01:10Z",
+                "utc_start": "2026-11-17T10:01:00Z",
+                "utc_end": "2026-11-17T10:01:10Z"
+              }
+            ],
+            "measurement_contexts": [
+              {
+                "target_ref": "network-traffic--4ddffec3-23e8-41c4-bbaa-45d080935815",
+                "property_path": "/src_packets",
+                "quality": {
+                  "presence": "present",
+                  "meaning_status": "documented",
+                  "raw_value": false,
+                  "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+                },
+                "production_interval": {
+                  "value_status": "known",
+                  "value": 1,
+                  "unit_status": "known",
+                  "unit": "second",
+                  "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+                },
+                "reporting_interval": {
+                  "value_status": "known",
+                  "value": 15,
+                  "unit_status": "known",
+                  "unit": "second",
+                  "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+                },
+                "context": {
+                  "domain": {
+                    "presence": "present",
+                    "meaning_status": "documented",
+                    "raw_value": "radio",
+                    "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+                  },
+                  "layer": {
+                    "presence": "present",
+                    "meaning_status": "documented",
+                    "raw_value": "RRC signalling",
+                    "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+                  },
+                  "measurement_point": {
+                    "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+                  },
+                  "interface_kind": "class",
+                  "interface": {
+                    "presence": "present",
+                    "meaning_status": "documented",
+                    "raw_value": "synthetic control interface",
+                    "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+                  },
+                  "plane": {
+                    "presence": "present",
+                    "meaning_status": "documented",
+                    "raw_value": "control",
+                    "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/native-counter"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--c7cd7410-ae96-4690-9e40-1e2a893e3530",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record assignment-first. {\"address\":\"192.0.2.17\",\"session\":\"session-A\",\"assigned\":\"2026-11-17T10:00:00Z\",\"released\":\"2026-11-17T10:02:00Z\",\"physical_device\":\"unknown\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/assignment-first"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:02:00Z",
+                "utc_start": "2026-11-17T10:00:00Z",
+                "utc_end": "2026-11-17T10:02:00Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/assignment-first"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--52ef2f9e-e5ab-4976-be9c-574d32b067ea",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. identifier-binding assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7",
+        "note--c7cd7410-ae96-4690-9e40-1e2a893e3530"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "identifier-binding",
+            "subject_refs": [
+              "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7"
+            ],
+            "body": {
+              "binding_kind": "assigned-to",
+              "identifier_refs": [
+                "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7"
+              ],
+              "resource_identifier": {
+                "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:session-local",
+                "identifier_value": "session-A",
+                "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+                "scope_type": "run",
+                "scope_contexts": [
+                  {
+                    "kind": "run",
+                    "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                  }
+                ],
+                "temporary": "yes",
+                "instance_specific": "unknown",
+                "validity_status": "known",
+                "evidence_ref": "note--c7cd7410-ae96-4690-9e40-1e2a893e3530",
+                "valid_time": {
+                  "role": "effective",
+                  "extent": "interval",
+                  "anchor": "start",
+                  "start_status": "known",
+                  "raw_start": "2026-11-17T10:00:00Z",
+                  "format": "iso8601",
+                  "basis": "utc",
+                  "end_status": "known",
+                  "raw_end": "2026-11-17T10:02:00Z",
+                  "utc_start": "2026-11-17T10:00:00Z",
+                  "utc_end": "2026-11-17T10:02:00Z"
+                }
+              },
+              "valid_time": {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:00:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:02:00Z",
+                "utc_start": "2026-11-17T10:00:00Z",
+                "utc_end": "2026-11-17T10:02:00Z"
+              },
+              "assignment_events": [
+                {
+                  "transition": "assigned",
+                  "record_ref": "note--c7cd7410-ae96-4690-9e40-1e2a893e3530",
+                  "event_time": {
+                    "role": "event",
+                    "extent": "instant",
+                    "anchor": "instant",
+                    "start_status": "known",
+                    "raw_start": "2026-11-17T10:00:00Z",
+                    "format": "iso8601",
+                    "basis": "utc",
+                    "utc_start": "2026-11-17T10:00:00Z"
+                  }
+                },
+                {
+                  "transition": "released",
+                  "record_ref": "note--c7cd7410-ae96-4690-9e40-1e2a893e3530",
+                  "event_time": {
+                    "role": "event",
+                    "extent": "instant",
+                    "anchor": "instant",
+                    "start_status": "known",
+                    "raw_start": "2026-11-17T10:02:00Z",
+                    "format": "iso8601",
+                    "basis": "utc",
+                    "utc_start": "2026-11-17T10:02:00Z"
+                  }
+                }
+              ]
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--c7cd7410-ae96-4690-9e40-1e2a893e3530",
+                "role": "supports"
+              }
+            ],
+            "limitations": [
+              "The fixture establishes a scoped session association, not physical-device ownership."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--a013232e-d07d-427e-b4af-c1747ed64841",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record assignment-later. {\"address\":\"192.0.2.17\",\"session\":\"session-B\",\"assigned\":\"2026-11-17T10:03:00Z\",\"released\":\"2026-11-17T10:04:00Z\",\"physical_device\":\"unknown\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/assignment-later"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:03:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:04:00Z",
+                "utc_start": "2026-11-17T10:03:00Z",
+                "utc_end": "2026-11-17T10:04:00Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/assignment-later"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--aaf41786-f57d-4742-9613-5e42f2aa6438",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. identifier-binding assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7",
+        "note--a013232e-d07d-427e-b4af-c1747ed64841",
+        "note--52ef2f9e-e5ab-4976-be9c-574d32b067ea"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "identifier-binding",
+            "subject_refs": [
+              "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7"
+            ],
+            "body": {
+              "binding_kind": "assigned-to",
+              "identifier_refs": [
+                "ipv4-addr--b35d3dbe-a283-4cc9-bac4-199b8c3e10d7"
+              ],
+              "resource_identifier": {
+                "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:session-local",
+                "identifier_value": "session-B",
+                "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+                "scope_type": "run",
+                "scope_contexts": [
+                  {
+                    "kind": "run",
+                    "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+                  }
+                ],
+                "temporary": "yes",
+                "instance_specific": "unknown",
+                "validity_status": "known",
+                "evidence_ref": "note--a013232e-d07d-427e-b4af-c1747ed64841",
+                "valid_time": {
+                  "role": "effective",
+                  "extent": "interval",
+                  "anchor": "start",
+                  "start_status": "known",
+                  "raw_start": "2026-11-17T10:03:00Z",
+                  "format": "iso8601",
+                  "basis": "utc",
+                  "end_status": "known",
+                  "raw_end": "2026-11-17T10:04:00Z",
+                  "utc_start": "2026-11-17T10:03:00Z",
+                  "utc_end": "2026-11-17T10:04:00Z"
+                }
+              },
+              "valid_time": {
+                "role": "effective",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:03:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:04:00Z",
+                "utc_start": "2026-11-17T10:03:00Z",
+                "utc_end": "2026-11-17T10:04:00Z"
+              },
+              "assignment_events": [
+                {
+                  "transition": "assigned",
+                  "record_ref": "note--a013232e-d07d-427e-b4af-c1747ed64841",
+                  "event_time": {
+                    "role": "event",
+                    "extent": "instant",
+                    "anchor": "instant",
+                    "start_status": "known",
+                    "raw_start": "2026-11-17T10:03:00Z",
+                    "format": "iso8601",
+                    "basis": "utc",
+                    "utc_start": "2026-11-17T10:03:00Z"
+                  },
+                  "prior_binding_ref": "note--52ef2f9e-e5ab-4976-be9c-574d32b067ea"
+                },
+                {
+                  "transition": "released",
+                  "record_ref": "note--a013232e-d07d-427e-b4af-c1747ed64841",
+                  "event_time": {
+                    "role": "event",
+                    "extent": "instant",
+                    "anchor": "instant",
+                    "start_status": "known",
+                    "raw_start": "2026-11-17T10:04:00Z",
+                    "format": "iso8601",
+                    "basis": "utc",
+                    "utc_start": "2026-11-17T10:04:00Z"
+                  }
+                }
+              ]
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--a013232e-d07d-427e-b4af-c1747ed64841",
+                "role": "supports"
+              }
+            ],
+            "limitations": [
+              "The fixture establishes a scoped session association, not physical-device ownership."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--c9e274ec-ba3a-46f0-9cb9-97b0f933db2b",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record procedure-attempt. {\"procedure\":\"rrc-setup\",\"procedure_instance\":\"proc-7\",\"message\":\"request\",\"outcome\":\"attempted\",\"from_cell\":\"cell-A\",\"to_cell\":\"cell-B\",\"direction\":\"towards target\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/procedure-attempt"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:01Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:01:01Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/procedure-attempt"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/procedure-attempt"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:procedure-attempt",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--c9e274ec-ba3a-46f0-9cb9-97b0f933db2b",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:01Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:01:01Z"
+        }
+      ],
+      "participants": [
+        {
+          "participant_key": "from-cell",
+          "role": "source",
+          "identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:cell-local",
+            "identifier_value": "cell-A",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--c9e274ec-ba3a-46f0-9cb9-97b0f933db2b"
+          }
+        },
+        {
+          "participant_key": "to-cell",
+          "role": "target",
+          "identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:cell-local",
+            "identifier_value": "cell-B",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--c9e274ec-ba3a-46f0-9cb9-97b0f933db2b"
+          }
+        },
+        {
+          "participant_key": "ue",
+          "role": "requester",
+          "resource_ref": "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d"
+        }
+      ],
+      "context": {
+        "interface_kind": "class",
+        "interface": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "synthetic control interface",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "plane": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "control",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      },
+      "occurrence": {
+        "event_kind": "procedure-event",
+        "procedure_code": "urn:sstix:example:0.1.1:procedure_code:rrc-setup",
+        "procedure_phase": "urn:sstix:example:0.1.1:procedure_phase:request",
+        "procedure_context": {
+          "protocol": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "fixture-rrc",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "message": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "request",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "procedure_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:procedure-local",
+            "identifier_value": "proc-7",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--c9e274ec-ba3a-46f0-9cb9-97b0f933db2b"
+          },
+          "source_procedure": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "rrc-setup",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "source_phase": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "request",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "direction": "towards",
+          "direction_participant_key": "to-cell",
+          "recorded_outcome": "attempted",
+          "outcome_source": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "request",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--a90d8675-4220-423d-b945-f89b068f0745",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record procedure-completion. {\"procedure\":\"rrc-setup\",\"procedure_instance\":\"proc-7\",\"message\":\"completion\",\"outcome\":\"completed\",\"from_cell\":\"cell-A\",\"to_cell\":\"cell-B\",\"direction\":\"towards target\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/procedure-completion"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:02Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:01:02Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/procedure-completion"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/procedure-completion"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:procedure-completion",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--a90d8675-4220-423d-b945-f89b068f0745",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:02Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:01:02Z"
+        }
+      ],
+      "participants": [
+        {
+          "participant_key": "from-cell",
+          "role": "source",
+          "identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:cell-local",
+            "identifier_value": "cell-A",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--a90d8675-4220-423d-b945-f89b068f0745"
+          }
+        },
+        {
+          "participant_key": "to-cell",
+          "role": "target",
+          "identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:cell-local",
+            "identifier_value": "cell-B",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--a90d8675-4220-423d-b945-f89b068f0745"
+          }
+        },
+        {
+          "participant_key": "ue",
+          "role": "requester",
+          "resource_ref": "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d"
+        }
+      ],
+      "context": {
+        "interface_kind": "class",
+        "interface": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "synthetic control interface",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        },
+        "plane": {
+          "presence": "present",
+          "meaning_status": "documented",
+          "raw_value": "control",
+          "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+        }
+      },
+      "occurrence": {
+        "event_kind": "procedure-event",
+        "procedure_code": "urn:sstix:example:0.1.1:procedure_code:rrc-setup",
+        "procedure_phase": "urn:sstix:example:0.1.1:procedure_phase:completion",
+        "procedure_context": {
+          "protocol": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "fixture-rrc",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "message": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "completion",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "procedure_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:procedure-local",
+            "identifier_value": "proc-7",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--a90d8675-4220-423d-b945-f89b068f0745"
+          },
+          "source_procedure": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "rrc-setup",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "source_phase": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "completion",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "direction": "towards",
+          "direction_participant_key": "to-cell",
+          "recorded_outcome": "completed",
+          "outcome_source": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "completion",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--79a807bf-c586-457d-a3db-1f898d246076",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. event-order assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+        "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "event-order",
+            "subject_refs": [
+              "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+              "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901"
+            ],
+            "body": {
+              "left_ref": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+              "right_ref": "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901",
+              "result": "before"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record alarm-raise. {\"alarm_id\":\"A17\",\"episode_id\":\"E4\",\"lifecycle\":\"raise\",\"severity\":\"critical\",\"probable_cause\":\"load\",\"affected\":\"du-logical\",\"reporter\":\"synthetic alarm manager\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/alarm-raise"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:02Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:01:02Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/alarm-raise"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/alarm-raise"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:alarm-raise",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:02Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:01:02Z"
+        }
+      ],
+      "participants": [
+        {
+          "participant_key": "du",
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        }
+      ],
+      "occurrence": {
+        "event_kind": "alarm-event",
+        "occurrence_detail": {
+          "alarm_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:alarm-local",
+            "identifier_value": "A17",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e"
+          },
+          "reporter_key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm:alarm-manager",
+          "affected_participant_keys": [
+            "du"
+          ],
+          "lifecycle": "raised",
+          "source_lifecycle": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "raise",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "episode_association": "source-recorded",
+          "episode_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:episode-local",
+            "identifier_value": "E4",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e"
+          },
+          "episode_evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+          "source_severity": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "critical",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "source_probable_cause": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "load",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--fe2c0fbd-3973-4819-8547-d65b98866488",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record alarm-change. {\"alarm_id\":\"A17\",\"episode_id\":\"E4\",\"lifecycle\":\"update\",\"severity\":\"major\",\"probable_cause\":\"load\",\"affected\":\"du-logical\",\"reporter\":\"synthetic alarm manager\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/alarm-change"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:05Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:01:05Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/alarm-change"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--c2facd3e-ed5e-5078-841a-9088f5d03771",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/alarm-change"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:alarm-change",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--fe2c0fbd-3973-4819-8547-d65b98866488",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:05Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:01:05Z"
+        }
+      ],
+      "participants": [
+        {
+          "participant_key": "du",
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        }
+      ],
+      "occurrence": {
+        "event_kind": "alarm-event",
+        "occurrence_detail": {
+          "alarm_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:alarm-local",
+            "identifier_value": "A17",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--fe2c0fbd-3973-4819-8547-d65b98866488"
+          },
+          "reporter_key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm:alarm-manager",
+          "affected_participant_keys": [
+            "du"
+          ],
+          "lifecycle": "changed",
+          "source_lifecycle": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "update",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "episode_association": "source-recorded",
+          "episode_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:episode-local",
+            "identifier_value": "E4",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--fe2c0fbd-3973-4819-8547-d65b98866488"
+          },
+          "episode_evidence_ref": "note--fe2c0fbd-3973-4819-8547-d65b98866488",
+          "source_severity": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "major",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "source_probable_cause": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "load",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "prior_event_refs": [
+            "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b"
+          ]
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record alarm-clear. {\"alarm_id\":\"A17\",\"episode_id\":\"E4\",\"lifecycle\":\"clear\",\"severity\":\"clear\",\"probable_cause\":\"load\",\"affected\":\"du-logical\",\"reporter\":\"synthetic alarm manager\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/alarm-clear"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:02:20Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:02:20Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/alarm-clear"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/alarm-clear"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:alarm-clear",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:02:20Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:02:20Z"
+        }
+      ],
+      "participants": [
+        {
+          "participant_key": "du",
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        }
+      ],
+      "occurrence": {
+        "event_kind": "alarm-event",
+        "occurrence_detail": {
+          "alarm_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:alarm-local",
+            "identifier_value": "A17",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133"
+          },
+          "reporter_key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm:alarm-manager",
+          "affected_participant_keys": [
+            "du"
+          ],
+          "lifecycle": "cleared",
+          "source_lifecycle": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "clear",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "episode_association": "source-recorded",
+          "episode_identifier": {
+            "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:episode-local",
+            "identifier_value": "E4",
+            "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+            "scope_type": "run",
+            "scope_contexts": [
+              {
+                "kind": "run",
+                "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+              }
+            ],
+            "temporary": "unknown",
+            "instance_specific": "unknown",
+            "validity_status": "unknown",
+            "evidence_ref": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133"
+          },
+          "episode_evidence_ref": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133",
+          "source_severity": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "clear",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "source_probable_cause": {
+            "presence": "present",
+            "meaning_status": "documented",
+            "raw_value": "load",
+            "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "prior_event_refs": [
+            "sstix-observation--c2facd3e-ed5e-5078-841a-9088f5d03771"
+          ]
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--12ecc1a2-5f4a-4c5c-94dc-cb3e2ecd8a91",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. impact assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+        "note--f86ed629-1735-49c2-83b4-8e4de705e42c",
+        "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "impact",
+            "subject_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "result": "confirmed",
+              "measurement_refs": [
+                "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d"
+              ],
+              "comparison_ref": "note--f86ed629-1735-49c2-83b4-8e4de705e42c",
+              "event_ref": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+              "causal_result": "undetermined"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "note--f86ed629-1735-49c2-83b4-8e4de705e42c",
+                "role": "supports"
+              }
+            ],
+            "scope_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "limitations": [
+              "Confirmed here means only the constructed rise in request count. No service outage or attack causation is inferred."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "course-of-action",
+      "spec_version": "2.1",
+      "id": "course-of-action--9b28225c-3e72-4d58-94ed-6407cba7456d",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "name": "Constructed request admission limit",
+      "description": "Fixture response measure; not operational guidance."
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--acb21a50-4c2c-4488-b5da-52e83fbe5ce6",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record defence. {\"course_of_action\":\"request admission limit\",\"execution\":\"executed\",\"target\":\"du-logical\",\"time\":\"2026-11-17T10:01:30Z\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "course-of-action--9b28225c-3e72-4d58-94ed-6407cba7456d",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/defence"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "event",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:30Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:01:30Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/defence"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/defence"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:defence",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--acb21a50-4c2c-4488-b5da-52e83fbe5ce6",
+      "source_times": [
+        {
+          "role": "event",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:30Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:01:30Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        }
+      ],
+      "occurrence": {
+        "event_kind": "defence-execution",
+        "occurrence_detail": {
+          "action_ref": "course-of-action--9b28225c-3e72-4d58-94ed-6407cba7456d",
+          "execution_status": "executed"
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--a5493ec7-0748-4da7-9566-c3b7d65655f8",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record service-latency-before. {\"metric\":\"service-latency\",\"value\":0.1,\"unit\":\"second\",\"statistic\":\"mean of ten explicitly constructed response durations, all equal to the reported value\",\"population\":\"ten synthetic service responses\",\"window\":[\"2026-11-17T10:01:00Z\",\"2026-11-17T10:01:10Z\"]}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/service-latency-before"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "measurement-window",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:01:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:01:10Z",
+                "utc_start": "2026-11-17T10:01:00Z",
+                "utc_end": "2026-11-17T10:01:10Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/service-latency-before"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/service-latency-before"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:service-latency-before",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--a5493ec7-0748-4da7-9566-c3b7d65655f8",
+      "source_times": [
+        {
+          "role": "measurement-window",
+          "extent": "interval",
+          "anchor": "start",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:01:00Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "end_status": "known",
+          "raw_end": "2026-11-17T10:01:10Z",
+          "utc_start": "2026-11-17T10:01:00Z",
+          "utc_end": "2026-11-17T10:01:10Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        },
+        {
+          "role": "observer",
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        }
+      ],
+      "context": {
+        "measurement_point": {
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        }
+      },
+      "metric": {
+        "metric_code": "urn:sstix:example:0.1.1:metric_code:service-latency",
+        "availability": "available",
+        "value": 0.1,
+        "unit_status": "known",
+        "unit": "second",
+        "population": "ten synthetic service responses"
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--60c32886-4656-4170-ae19-502c2b1b047a",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record service-latency-after. {\"metric\":\"service-latency\",\"value\":0.12,\"unit\":\"second\",\"statistic\":\"mean of ten explicitly constructed response durations, all equal to the reported value\",\"population\":\"ten synthetic service responses\",\"window\":[\"2026-11-17T10:02:00Z\",\"2026-11-17T10:02:10Z\"]}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/service-latency-after"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "measurement-window",
+                "extent": "interval",
+                "anchor": "start",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:02:00Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "end_status": "known",
+                "raw_end": "2026-11-17T10:02:10Z",
+                "utc_start": "2026-11-17T10:02:00Z",
+                "utc_end": "2026-11-17T10:02:10Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/service-latency-after"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/service-latency-after"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:service-latency-after",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--60c32886-4656-4170-ae19-502c2b1b047a",
+      "source_times": [
+        {
+          "role": "measurement-window",
+          "extent": "interval",
+          "anchor": "start",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:02:00Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "end_status": "known",
+          "raw_end": "2026-11-17T10:02:10Z",
+          "utc_start": "2026-11-17T10:02:00Z",
+          "utc_end": "2026-11-17T10:02:10Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        },
+        {
+          "role": "observer",
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        }
+      ],
+      "context": {
+        "measurement_point": {
+          "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+        }
+      },
+      "metric": {
+        "metric_code": "urn:sstix:example:0.1.1:metric_code:service-latency",
+        "availability": "available",
+        "value": 0.12,
+        "unit_status": "known",
+        "unit": "second",
+        "population": "ten synthetic service responses"
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. measurement-comparison assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4",
+        "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "measurement-comparison",
+            "subject_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "observed_refs": [
+                "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4"
+              ],
+              "reference_refs": [
+                "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e"
+              ],
+              "comparison_kind": "before-after",
+              "comparability": "comparable",
+              "delta": 0.02,
+              "unit": "second",
+              "comparison_basis": "Same fixture service, collector and mean-of-ten-responses definition; distinct 10-second windows 10:01:00-10:01:10 and 10:02:00-10:02:10 UTC. After minus before = 0.12 - 0.10 seconds."
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4",
+                "role": "supports"
+              }
+            ],
+            "scope_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--536b7db4-25ab-4137-8325-48a0c676c619",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. impact assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4",
+        "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+        "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "impact",
+            "subject_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "result": "possible",
+              "measurement_refs": [
+                "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4"
+              ],
+              "comparison_ref": "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+              "event_ref": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d",
+              "causal_result": "undetermined"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+                "role": "context"
+              }
+            ],
+            "scope_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "limitations": [
+              "Latency rose by 0.02 seconds in the constructed sample; causal contribution of the defence and effects on other users remain unresolved."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--75de61ff-18cf-4016-90d5-fb682f062044",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. effectiveness assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d",
+        "note--fbbc4c0b-dd5f-4533-81ae-6a8dea1bad0c",
+        "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+        "note--536b7db4-25ab-4137-8325-48a0c676c619"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "effectiveness",
+            "subject_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "execution_ref": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d",
+              "comparison_refs": [
+                "note--fbbc4c0b-dd5f-4533-81ae-6a8dea1bad0c",
+                "note--e4e79690-f152-430f-b2c9-66efb256fa44"
+              ],
+              "side_effect_refs": [
+                "note--536b7db4-25ab-4137-8325-48a0c676c619"
+              ],
+              "result": "undetermined"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d",
+                "role": "source"
+              },
+              {
+                "evidence_ref": "note--fbbc4c0b-dd5f-4533-81ae-6a8dea1bad0c",
+                "role": "context"
+              },
+              {
+                "evidence_ref": "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+                "role": "context"
+              }
+            ],
+            "limitations": [
+              "Counts fell after the fixture response while service latency rose; these observations alone do not establish defence causation or effects outside this measured scope."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--ae07ff87-5543-47ef-bfcc-ebb60d45fedd",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. Exact synthetic JSON source record verification. {\"check\":\"urn:sstix:example:0.1.1:check_code:post-mitigation-count\",\"criterion\":\"after-window count <= 200\",\"result\":\"pass\",\"value\":150,\"target\":\"du-logical\",\"task_owner\":\"identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92\",\"task_status\":\"complete\"}",
+      "object_refs": [
+        "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "record": {
+            "record_key": {
+              "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+              "source_revision": "constructed-r2",
+              "locator_scheme": "json-pointer",
+              "record_locator": "/records/verification"
+            },
+            "evidence_kind": "direct-record",
+            "origin_roles": [
+              {
+                "role": "collector",
+                "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                "sensor_id": "rrc-storm-fixture-generator"
+              }
+            ],
+            "source_times": [
+              {
+                "role": "check",
+                "extent": "instant",
+                "anchor": "instant",
+                "start_status": "known",
+                "raw_start": "2026-11-17T10:02:21Z",
+                "format": "iso8601",
+                "basis": "utc",
+                "utc_start": "2026-11-17T10:02:21Z"
+              }
+            ]
+          }
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Constructed SSTIX 0.1.1 fixture",
+          "external_id": "/records/verification"
+        }
+      ]
+    },
+    {
+      "type": "sstix-observation",
+      "spec_version": "2.1",
+      "id": "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be",
+      "extensions": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "extension_type": "new-sco"
+        }
+      },
+      "source_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/verification"
+      },
+      "projection_key": "urn:sstix:example:0.1.1:projection:rrc-storm:verification",
+      "interpretation_version": "0.1.1-constructed-r2",
+      "evidence_ref": "note--ae07ff87-5543-47ef-bfcc-ebb60d45fedd",
+      "source_times": [
+        {
+          "role": "check",
+          "extent": "instant",
+          "anchor": "instant",
+          "start_status": "known",
+          "raw_start": "2026-11-17T10:02:21Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "utc_start": "2026-11-17T10:02:21Z"
+        }
+      ],
+      "participants": [
+        {
+          "role": "affected",
+          "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        }
+      ],
+      "occurrence": {
+        "event_kind": "verification",
+        "occurrence_detail": {
+          "check_code": "urn:sstix:example:0.1.1:check_code:post-mitigation-count",
+          "result": "pass"
+        }
+      }
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--796ce9c0-f79b-4437-955e-6160fde35910",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. follow-up assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+        "course-of-action--9b28225c-3e72-4d58-94ed-6407cba7456d",
+        "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+        "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "follow-up",
+            "subject_refs": [
+              "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+            ],
+            "body": {
+              "issue_kind": "residual-risk",
+              "status": "verified",
+              "tasks": [
+                {
+                  "key": "limit",
+                  "action_ref": "course-of-action--9b28225c-3e72-4d58-94ed-6407cba7456d",
+                  "owner_status": "known",
+                  "owner_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+                  "status": "complete"
+                }
+              ],
+              "criteria": [
+                {
+                  "key": "post-count",
+                  "check_description": "Pass when the documented 10-second post-response request count is <=200 at the same DU; verify from counter-after and verification source records.",
+                  "scope_refs": [
+                    "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+                  ]
+                }
+              ],
+              "results": [
+                {
+                  "criterion_key": "post-count",
+                  "result": "pass",
+                  "observed_scope_refs": [
+                    "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+                  ],
+                  "result_time": {
+                    "role": "check",
+                    "extent": "instant",
+                    "anchor": "instant",
+                    "start_status": "known",
+                    "raw_start": "2026-11-17T10:02:21Z",
+                    "format": "iso8601",
+                    "basis": "utc",
+                    "utc_start": "2026-11-17T10:02:21Z"
+                  },
+                  "evidence_ref": "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be"
+                }
+              ]
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be",
+                "role": "supports"
+              }
+            ],
+            "limitations": [
+              "Closure covers only this explicit synthetic counter criterion, not absence of attack or service recovery."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "id": "marking-definition--3db80f7b-b886-4931-b907-7218fc442302",
+      "created": "2026-11-17T00:00:00.000Z",
+      "definition_type": "statement",
+      "definition": {
+        "statement": "Constructed fixture data for offline research validation."
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--58cbcffe-4988-4188-9b22-805c5edeb5e1",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "relationship_type": "sstix-same-alarm-episode",
+      "source_ref": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+      "target_ref": "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381"
+    },
+    {
+      "type": "note",
+      "spec_version": "2.1",
+      "id": "note--d6051948-6339-4f52-9be6-ac0014687f48",
+      "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+      "created": "2026-11-17T00:00:00.000Z",
+      "modified": "2026-11-17T00:00:00.000Z",
+      "content": "CONSTRUCTED EXAMPLE. relationship-evidence assessment for the explicit fixture scope. Source and causal adequacy require review.",
+      "object_refs": [
+        "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+        "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381",
+        "relationship--58cbcffe-4988-4188-9b22-805c5edeb5e1",
+        "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+        "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133"
+      ],
+      "extensions": {
+        "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+          "extension_type": "property-extension",
+          "assertion": {
+            "assertion_kind": "relationship-evidence",
+            "subject_refs": [
+              "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+              "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381"
+            ],
+            "body": {
+              "relationship_ref": "relationship--58cbcffe-4988-4188-9b22-805c5edeb5e1",
+              "basis": "reported",
+              "result": "supported"
+            },
+            "evidence_links": [
+              {
+                "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+                "role": "supports"
+              },
+              {
+                "evidence_ref": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133",
+                "role": "supports"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

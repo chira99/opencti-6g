@@ -587,11 +587,26 @@ export const setStoppingState = (state) => {
   platformState.stopping = state;
 };
 
-// Feature flags can be enabled in the configuration file
-export const ENABLED_FEATURE_FLAGS = nconf.get('app:enabled_dev_features') ?? [];
+// SSTIX 0.1.1 support feature flag (use isFeatureEnabled(SSTIX_FEATURE_FLAG) to check activation).
+// On by default in this fork; switch it off with APP__DISABLED_DEV_FEATURES='["SSTIX"]'.
+export const SSTIX_FEATURE_FLAG = 'SSTIX';
+// Feature flags that are enabled without any configuration
+export const DEFAULT_ENABLED_FEATURE_FLAGS = [SSTIX_FEATURE_FLAG];
 // a special flag name allows to enable all feature flags at once
 export const FEATURE_FLAG_ALL = '*';
-export const isFeatureEnabled = (feature) => ENABLED_FEATURE_FLAGS.includes(FEATURE_FLAG_ALL) || ENABLED_FEATURE_FLAGS.includes(feature);
+// Enabled flags = configured flags + default flags - disabled flags
+export const computeEnabledFeatureFlags = (configured, defaults, disabled) => {
+  const disabledFlags = disabled ?? [];
+  return [...new Set([...(configured ?? []), ...(defaults ?? [])])].filter((flag) => !disabledFlags.includes(flag));
+};
+// A disabled flag stays off even when all feature flags are enabled at once
+export const isFeatureEnabledIn = (enabled, disabled, feature) => {
+  return !disabled.includes(feature) && (enabled.includes(FEATURE_FLAG_ALL) || enabled.includes(feature));
+};
+// Feature flags can be enabled and disabled in the configuration file
+export const DISABLED_FEATURE_FLAGS = nconf.get('app:disabled_dev_features') ?? [];
+export const ENABLED_FEATURE_FLAGS = computeEnabledFeatureFlags(nconf.get('app:enabled_dev_features'), DEFAULT_ENABLED_FEATURE_FLAGS, DISABLED_FEATURE_FLAGS);
+export const isFeatureEnabled = (feature) => isFeatureEnabledIn(ENABLED_FEATURE_FLAGS, DISABLED_FEATURE_FLAGS, feature);
 
 // Custom fields feature flag (use isFeatureEnabled(CUSTOM_FIELDS_FEATURE_FLAG) to check activation)
 export const CUSTOM_FIELDS_FEATURE_FLAG = 'CUSTOM_FIELDS';

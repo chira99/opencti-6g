@@ -1,0 +1,104 @@
+{
+  "model": "SSTIX",
+  "version": "0.1.1",
+  "status": "unpublished executable research draft",
+  "created": "2026-11-17T00:00:00.000Z",
+  "producer_id": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+  "definition_bundle_id": "bundle--58f035b1-9716-4af5-8355-d38b9bfe3693",
+  "components": {
+    "E01": {
+      "id": "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c",
+      "title": "Evidence and assessments",
+      "extension_type": "property-extension",
+      "carriers": [
+        "note"
+      ],
+      "schema_file": "e01.schema.json",
+      "previous_definition_id": "extension-definition--296cb3ba-8c29-4793-9023-cccd24daad4c",
+      "schema_id": "urn:sstix:0.1.1:e01"
+    },
+    "E02": {
+      "id": "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e",
+      "title": "Scoped resource identifiers",
+      "extension_type": "property-extension",
+      "carriers": [
+        "infrastructure",
+        "identity"
+      ],
+      "schema_file": "e02.schema.json",
+      "previous_definition_id": "extension-definition--eb99bd94-efbf-4c98-8cdd-54ca327a16e4",
+      "schema_id": "urn:sstix:0.1.1:e02"
+    },
+    "E03": {
+      "id": "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499",
+      "title": "Source-recorded non-native observations",
+      "extension_type": "new-sco",
+      "carriers": [
+        "sstix-observation"
+      ],
+      "schema_file": "e03.schema.json",
+      "previous_definition_id": "extension-definition--3537dc4c-dda5-49ff-8496-9658fe831820",
+      "schema_id": "urn:sstix:0.1.1:e03"
+    }
+  },
+  "identity": {
+    "versioned_object_uuid": 4,
+    "relationship_object_uuid": [
+      4,
+      5
+    ],
+    "carrier_object_uuid": [
+      4,
+      5
+    ],
+    "carrier_namespace": "97bd0d34-7919-4cd5-bf27-1c821ac4eaff",
+    "carrier_identity": {
+      "canonicalization": "RFC 8785 JCS",
+      "identifier": "<carrier type>--UUIDv5(carrier_namespace, canonical JSON of the input object)",
+      "e01_record": {
+        "input": {
+          "created_by_ref": "Note created_by_ref, omitted when absent",
+          "record_key": "the record_key object"
+        },
+        "validator_recomputes": false
+      },
+      "e01_assertion": {
+        "input": {
+          "created_by_ref": "Note created_by_ref, omitted when absent",
+          "content": "Note content",
+          "object_refs": "Note object_refs",
+          "extension": "the whole E01 extension object"
+        },
+        "fixed_at": "first stored version",
+        "validator_recomputes": false
+      },
+      "e02_resource": {
+        "input_fields": [
+          "identifier_kind",
+          "identifier_value",
+          "namespace",
+          "scope_type",
+          "scope_contexts"
+        ],
+        "input_note": "One input object per eligible scoped identifier; scope_contexts is omitted when absent.",
+        "eligible": {
+          "temporary": "no",
+          "scope_type_not": "unknown"
+        },
+        "match": "any eligible identifier",
+        "validator_recomputes": true
+      },
+      "note": "UUIDv4 remains valid for every carrier. Relationships use UUIDv4 or UUIDv5 (relationship_object_uuid); a Relationship UUIDv5 is not recomputed by the validator. Extension Definitions use UUIDv4 only (versioned_object_uuid)."
+    },
+    "immutable_observation_uuid": 5,
+    "sco_namespace": "00abedb4-aa42-466c-9c01-fed23315a9b7",
+    "observation_identity_fields": [
+      "source_key",
+      "projection_key",
+      "interpretation_version"
+    ],
+    "canonicalization": "RFC 8785 JCS"
+  },
+  "schema_namespace": "urn:sstix:0.1.1:",
+  "release_decision": "Fresh definition IDs distinguish changed closed contracts from 0.1.0. Component families are retained; compatibility is not inferred from the version label."
+}

@@ -1,0 +1,584 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSTIX 0.1.1 source-recorded residual observation",
+  "description": "Direct source-recorded metric, occurrence or state that requires residual non-native structure. Native exact carriers are preferred. Shared fields remain domain-neutral.",
+  "x-sstix-field-groups": [
+    "F39"
+  ],
+  "x-sstix-marker-required": "E03",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "id",
+    "extensions",
+    "source_key",
+    "projection_key",
+    "interpretation_version",
+    "evidence_ref"
+  ],
+  "properties": {
+    "type": {
+      "const": "sstix-observation"
+    },
+    "spec_version": {
+      "const": "2.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^sstix-observation--[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv5 in the STIX SCO namespace over RFC 8785 canonical JSON of exactly source_key, projection_key and interpretation_version (V06)."
+    },
+    "extensions": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Must include the stable E03 Extension Definition key with extension_type new-sco; the package registry binds this key.",
+      "required": [
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499"
+      ],
+      "properties": {
+        "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+          "type": "object",
+          "properties": {
+            "extension_type": {
+              "const": "new-sco"
+            }
+          },
+          "required": [
+            "extension_type"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "source_key": {
+      "$ref": "urn:sstix:0.1.1:common#/$defs/record_key"
+    },
+    "projection_key": {
+      "$ref": "urn:sstix:0.1.1:common#/$defs/uri",
+      "description": "Stable URI scoped to the producer and the projection."
+    },
+    "interpretation_version": {
+      "$ref": "urn:sstix:0.1.1:common#/$defs/nonempty"
+    },
+    "evidence_ref": {
+      "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref",
+      "description": "E01 direct-record Note whose record_key equals source_key."
+    },
+    "source_times": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:sstix:0.1.1:common#/$defs/source_time"
+      },
+      "uniqueItems": true
+    },
+    "participants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:sstix:0.1.1:common#/$defs/participant"
+      },
+      "uniqueItems": true
+    },
+    "observed_identifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "urn:sstix:0.1.1:common#/$defs/scoped_identifier"
+      },
+      "uniqueItems": true
+    },
+    "metric": {
+      "$ref": "urn:sstix:0.1.1:common#/$defs/metric",
+      "x-sstix-field-groups": [
+        "F40"
+      ]
+    },
+    "occurrence": {
+      "$ref": "#/$defs/occurrence"
+    },
+    "state": {
+      "$ref": "#/$defs/state"
+    },
+    "defanged": {
+      "type": "boolean"
+    },
+    "object_marking_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^marking-definition--[0-9a-f-]{36}$"
+      }
+    },
+    "granular_markings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "selectors"
+        ],
+        "properties": {
+          "lang": {
+            "type": "string",
+            "minLength": 1
+          },
+          "marking_ref": {
+            "type": "string",
+            "pattern": "^marking-definition--[0-9a-f-]{36}$"
+          },
+          "selectors": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "lang"
+            ]
+          },
+          {
+            "required": [
+              "marking_ref"
+            ]
+          }
+        ]
+      }
+    },
+    "context": {
+      "$ref": "urn:sstix:0.1.1:common#/$defs/observation_context"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "metric"
+      ]
+    },
+    {
+      "required": [
+        "occurrence"
+      ]
+    },
+    {
+      "required": [
+        "state"
+      ]
+    }
+  ],
+  "$defs": {
+    "occurrence": {
+      "title": "Recorded event or action",
+      "x-sstix-field-groups": [
+        "F41"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_kind"
+      ],
+      "properties": {
+        "event_kind": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "procedure_code": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "procedure_phase": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "occurrence_detail": {
+          "$ref": "#/$defs/occurrence_detail"
+        },
+        "procedure_context": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/procedure_context"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_kind": {
+                "const": "request"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "occurrence_detail"
+            ],
+            "properties": {
+              "occurrence_detail": {
+                "$ref": "#/$defs/request"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_kind": {
+                "const": "decision"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "occurrence_detail"
+            ],
+            "properties": {
+              "occurrence_detail": {
+                "$ref": "#/$defs/decision"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_kind": {
+                "const": "effect"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "occurrence_detail"
+            ],
+            "properties": {
+              "occurrence_detail": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_kind": {
+                "const": "defence-execution"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "occurrence_detail"
+            ],
+            "properties": {
+              "occurrence_detail": {
+                "$ref": "#/$defs/defence_execution"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_kind": {
+                "enum": [
+                  "transmission",
+                  "receipt"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "occurrence_detail"
+            ],
+            "properties": {
+              "occurrence_detail": {
+                "$ref": "#/$defs/information_transfer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_kind": {
+                "const": "verification"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "occurrence_detail"
+            ],
+            "properties": {
+              "occurrence_detail": {
+                "$ref": "#/$defs/verification"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "event_kind"
+            ],
+            "properties": {
+              "event_kind": {
+                "const": "alarm-event"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "occurrence_detail"
+            ],
+            "properties": {
+              "occurrence_detail": {
+                "$ref": "urn:sstix:0.1.1:common#/$defs/alarm_detail"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_kind": {
+                "not": {
+                  "enum": [
+                    "request",
+                    "decision",
+                    "effect",
+                    "defence-execution",
+                    "transmission",
+                    "receipt",
+                    "verification",
+                    "alarm-event"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "occurrence_detail"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "state": {
+      "title": "Recorded state or transition",
+      "x-sstix-field-groups": [
+        "F42"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_code",
+        "current_value"
+      ],
+      "properties": {
+        "item_code": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "current_value": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/typed_value"
+        },
+        "prior_value": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/typed_value"
+        },
+        "prior_record_ref": {
+          "oneOf": [
+            {
+              "$ref": "urn:sstix:0.1.1:common#/$defs/record_ref"
+            },
+            {
+              "type": "string",
+              "pattern": "^sstix-observation--[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          ]
+        }
+      },
+      "description": "A prior value must be supported by the current source or a linked comparable prior record; this evidence condition is checked at bundle review. A prior sstix-observation reference must resolve to a state payload."
+    },
+    "occurrence_detail": {
+      "title": "Reusable recorded or reported occurrence detail",
+      "x-sstix-field-groups": [
+        "F43",
+        "F44",
+        "F49"
+      ],
+      "oneOf": [
+        {
+          "$ref": "#/$defs/request"
+        },
+        {
+          "$ref": "#/$defs/decision"
+        },
+        {
+          "$ref": "#/$defs/effect"
+        },
+        {
+          "$ref": "#/$defs/defence_execution"
+        },
+        {
+          "$ref": "#/$defs/information_transfer"
+        },
+        {
+          "$ref": "#/$defs/verification"
+        },
+        {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/alarm_detail"
+        }
+      ],
+      "description": "The containing event_kind selects the appropriate member. Shared by the E01 reported-event body and E03 occurrence; the schema union alone does not establish event-kind compatibility."
+    },
+    "request": {
+      "title": "Request detail",
+      "x-sstix-field-groups": [
+        "F43"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_code"
+      ],
+      "properties": {
+        "operation_code": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "requested_value": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/typed_value"
+        }
+      }
+    },
+    "decision": {
+      "title": "Enforcement decision detail",
+      "x-sstix-field-groups": [
+        "F43"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision"
+      ],
+      "properties": {
+        "request_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/stix_ref",
+          "description": "Must resolve to a recorded request or a reported request assertion; absence leaves correlation unresolved."
+        },
+        "decision": {
+          "enum": [
+            "granted",
+            "blocked",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "effect": {
+      "title": "Effective change detail",
+      "x-sstix-field-groups": [
+        "F44"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome"
+      ],
+      "properties": {
+        "trigger_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/stix_ref",
+          "description": "Must resolve to the event supported as the trigger."
+        },
+        "outcome": {
+          "enum": [
+            "effective",
+            "failed",
+            "unverified"
+          ]
+        },
+        "applied_value": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/typed_value"
+        }
+      }
+    },
+    "defence_execution": {
+      "title": "Defence execution detail",
+      "x-sstix-field-groups": [
+        "F44"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_ref",
+        "execution_status"
+      ],
+      "properties": {
+        "action_ref": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/coa_ref"
+        },
+        "execution_status": {
+          "enum": [
+            "executed",
+            "failed",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "information_transfer": {
+      "title": "Transmission or receipt detail",
+      "x-sstix-field-groups": [
+        "F44"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "information_category"
+      ],
+      "properties": {
+        "information_category": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "mechanism": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        }
+      },
+      "description": "The enclosing event_kind distinguishes transmission from receipt. Receipt needs evidence of acquisition."
+    },
+    "verification": {
+      "title": "Verification detail",
+      "x-sstix-field-groups": [
+        "F44"
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check_code",
+        "result"
+      ],
+      "properties": {
+        "check_code": {
+          "$ref": "urn:sstix:0.1.1:common#/$defs/code"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "undetermined"
+          ]
+        }
+      }
+    }
+  },
+  "$id": "urn:sstix:0.1.1:e03"
+}

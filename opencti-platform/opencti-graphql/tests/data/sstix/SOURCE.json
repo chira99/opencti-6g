@@ -1,0 +1,17 @@
+{
+  "model": "SSTIX",
+  "model_version": "0.1.1",
+  "package_revision": "revision-3",
+  "package_revision_date": "2026-11-24",
+  "package_manifest_sha256": "2baef656c211ba952156a71f683c207233f82f86d597b3856a48462961c903a9",
+  "copied_from": "SSTIX v0.1.1/examples/",
+  "copied_on": "2026-11-24",
+  "note": "Byte-for-byte copies. Do not edit. Re-run opencti-integration/tools/sync_package_copies.py after a package revision.",
+  "sha256": {
+    "assertion-catalogue.bundle.json": "6ad65f8498fba27033088b2a11ac8ec9b3fd2e625e67ee08aa0b9ab424e92004",
+    "authorization.bundle.json": "029391e56c1b2b685b6b41b6d4d249ce43f3ad4cd5a95fba29be82aae365e283",
+    "fact-acceptance.bundle.json": "8c313ed0f8df0f91c16a45a3a59e9be21e67b9d3ea7909f5bad09460f7da1e57",
+    "generic-service.bundle.json": "385dc1152fb5d1d2da8651a34b1fe8ea75b2447eff5817cb5503555d2921b1eb",
+    "rrc-storm.bundle.json": "0c23365c37e7c4e6703d263f5e1dd9b7359c84b6dfb8cd0d4ad9a1f15a8a8dff"
+  }
+}

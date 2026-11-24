@@ -1,0 +1,18 @@
+{
+  "model": "SSTIX",
+  "model_version": "0.1.1",
+  "package_revision": "revision-3",
+  "package_revision_date": "2026-11-24",
+  "package_manifest_sha256": "2baef656c211ba952156a71f683c207233f82f86d597b3856a48462961c903a9",
+  "copied_from": "SSTIX v0.1.1/schemas/",
+  "copied_on": "2026-11-24",
+  "note": "Byte-for-byte copies. Do not edit. Re-run opencti-integration/tools/sync_package_copies.py after a package revision.",
+  "sha256": {
+    "common.schema.json": "246a54d68cdf3afbf406201bb22ff2b1b224760dd007f23190931238c29c54d9",
+    "e01.schema.json": "f273fc7107a730ca135d7bf301eb22d31c625c21ebca44700ae5bc9c568a154f",
+    "e02.schema.json": "0567c6964a06674a54eb344f84f8561f45bb50e1a101ca89f42d2164b33b9f75",
+    "e03.schema.json": "054bdfbdfdac5eea45962c071ee20f23ff4a2c306321ed33d2c0f715c741aea4",
+    "extension-registry.json": "c01aa1c9f26757e61b52f801d3eae4778e5ec5b850f7c37cc21b0203d5deb7a9",
+    "extension-definitions.bundle.json": "32f14d58406959ac43cc7156cf4d09edbfae94324a0787dcb861ccf13da0d850"
+  }
+}
