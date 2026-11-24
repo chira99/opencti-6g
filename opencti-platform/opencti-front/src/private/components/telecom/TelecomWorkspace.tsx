@@ -9,35 +9,18 @@ import type { Theme } from '../../../components/Theme';
 import Security from '../../../utils/Security';
 import { KNOWLEDGE } from '../../../utils/hooks/useGranted';
 import useConnectedDocumentModifier from '../../../utils/hooks/useConnectedDocumentModifier';
-
-type ContextItem = 'source' | 'resource' | 'activity';
-
-// Presentation fixtures only. No provisional STIX type or model property is an API contract.
-const contextItems: Record<ContextItem, { label: string; title: string; facts: [string, string][] }> = {
-  source: {
-    label: 'Source evidence',
-    title: 'Demo source A',
-    facts: [['Evidence kind', 'Constructed example'], ['Identifier scope', 'demo-source'], ['Stored record', 'Not imported']],
-  },
-  resource: {
-    label: 'Recorded resource',
-    title: 'Cell label 7',
-    facts: [['Local identifier', '7'], ['Identifier scope', 'demo-source'], ['Global identity', 'Unknown'], ['DU association', 'Unknown']],
-  },
-  activity: {
-    label: 'Reported activity',
-    title: 'Connection attempts',
-    facts: [['Activity', 'Repeated connection attempts'], ['Event time', 'Unknown'], ['Technique attribution', 'Not assessed']],
-  },
-};
+import { telecomExamples, type ContextItem, type ExampleId } from './telecomExamples';
 
 const TelecomWorkspaceContent = () => {
   const { t_i18n } = useFormatter();
   const theme = useTheme<Theme>();
   const { setTitle } = useConnectedDocumentModifier();
   setTitle(t_i18n('Telecom Workspace'));
+  const [exampleId, setExampleId] = useState<ExampleId>('radio-review');
   const [selected, setSelected] = useState<ContextItem>('resource');
   const [activeTab, setActiveTab] = useState('investigation');
+  const example = telecomExamples[exampleId];
+  const contextItems = example.context;
   const item = contextItems[selected];
   const muted = { color: theme.palette.text.secondary };
   const headingStyle = { margin: 0 };
@@ -98,11 +81,25 @@ const TelecomWorkspaceContent = () => {
         <Button asChild priority="secondary"><Link to="/dashboard/events/incidents">{t_i18n('Browse stored incidents')}</Link></Button>
       </Box>
 
-      <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', borderBottom: 1, borderColor: 'divider', pb: 2 }}>
-        <Text variant="content-compact-bold">{t_i18n('Layout preview')}</Text>
-        <Text variant="content-compact" style={muted}>
-          {t_i18n('Constructed example. These records are not imported platform data.')}
-        </Text>
+      <Box sx={{ display: 'grid', gap: 2, borderBottom: 1, borderColor: 'divider', pb: 2 }}>
+        <Text variant="content-compact-bold">{t_i18n('Demonstration entries')}</Text>
+        <Box role="group" aria-label={t_i18n('Choose a demonstration entry')} sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+          {(Object.entries(telecomExamples) as [ExampleId, typeof example][]).map(([id, entry]) => (
+            <Button
+              key={id}
+              priority={exampleId === id ? 'primary' : 'secondary'}
+              aria-pressed={exampleId === id}
+              onClick={() => {
+                setExampleId(id);
+                setSelected('resource');
+                setActiveTab('investigation');
+              }}
+            >
+              {t_i18n(entry.title)}
+            </Button>
+          ))}
+        </Box>
+        <Text variant="content-compact" style={muted}>{t_i18n(example.boundary)}</Text>
       </Box>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -118,11 +115,11 @@ const TelecomWorkspaceContent = () => {
               <Box sx={{ display: 'grid', gap: 3 }}>
                 <Text as="h2" variant="title-sm" style={headingStyle}>{t_i18n('Investigation')}</Text>
                 <Box sx={{ borderLeft: 3, borderColor: 'primary.main', pl: 2 }}>
-                  <Text variant="content-base-bold">{t_i18n('Radio activity review')}</Text>
-                  <Text variant="content-compact" style={muted}>{t_i18n('Illustrative investigation')}</Text>
+                  <Text variant="content-base-bold">{t_i18n(example.title)}</Text>
+                  <Text variant="content-compact" style={muted}>{t_i18n(example.kind)}</Text>
                 </Box>
                 <Text variant="content-compact" style={muted}>
-                  {t_i18n('Examine what was recorded, where identifiers apply and which associations remain unknown.')}
+                  {t_i18n(example.purpose)}
                 </Text>
                 <Box sx={{ display: 'grid', gap: 1, borderTop: 1, borderColor: 'divider', pt: 2 }}>
                   <Text variant="content-caption" style={muted}>{t_i18n('Explore platform knowledge')}</Text>
@@ -140,21 +137,34 @@ const TelecomWorkspaceContent = () => {
                 </Box>
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr)' }, alignItems: 'center', gap: 2, py: 6 }}>
                   {contextButton('source', <SourceOutlined />)}
-                  <ArrowForwardOutlined aria-label={t_i18n('Example records')} sx={{ color: 'text.secondary', justifySelf: 'center', transform: { xs: 'rotate(90deg)', md: 'none' } }} />
+                  <ArrowForwardOutlined aria-label={t_i18n('Source records')} sx={{ color: 'text.secondary', justifySelf: 'center', transform: { xs: 'rotate(90deg)', md: 'none' } }} />
                   {contextButton('resource', <HubOutlined />)}
-                  <ArrowForwardOutlined aria-label={t_i18n('Example mentions')} sx={{ color: 'text.secondary', justifySelf: 'center', transform: { xs: 'rotate(90deg)', md: 'none' } }} />
+                  <ArrowForwardOutlined aria-label={t_i18n('Source mentions')} sx={{ color: 'text.secondary', justifySelf: 'center', transform: { xs: 'rotate(90deg)', md: 'none' } }} />
                   {contextButton('activity', <SchemaOutlined />)}
                 </Box>
                 <Text variant="content-compact" style={muted}>
                   {t_i18n('The diagram illustrates evidence associations. It does not assert physical topology or a causal relationship.')}
                 </Text>
               </Paper>
+              {example.knowledge && (
+                <Paper padding={24}>
+                  <Box sx={{ display: 'grid', gap: 2 }}>
+                    <Text as="h2" variant="title-sm" style={headingStyle}>{t_i18n('FiGHT knowledge alongside the alert')}</Text>
+                    <Text variant="content-base-bold">{example.knowledge.id} · {t_i18n(example.knowledge.title)}</Text>
+                    <Text variant="content-caption" style={muted}>{t_i18n('Manually selected reference · imported status: theoretical · no stored alert-to-technique link')}</Text>
+                    <Text variant="content-base">{t_i18n(example.knowledge.summary)}</Text>
+                    <Text variant="content-compact" style={muted}>{t_i18n(example.knowledge.detection)}</Text>
+                    <Text variant="content-compact" style={muted}>{t_i18n(example.knowledge.mitigation)}</Text>
+                    <Button asChild priority="secondary" style={{ maxWidth: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', height: 'auto', minHeight: 36 }}>
+                      <a href={example.knowledge.url} target="_blank" rel="noopener noreferrer">{t_i18n('Read the FiGHT technique (opens in a new tab)')}</a>
+                    </Button>
+                  </Box>
+                </Paper>
+              )}
               <Paper padding={24}>
                 <Text as="h2" variant="title-sm" style={headingStyle}>{t_i18n('Questions to resolve')}</Text>
                 <Box component="ul" sx={{ pl: 2, mb: 0, display: 'grid', gap: 2 }}>
-                  <li><Text variant="content-base">{t_i18n('Which resource is identified by this source?')}</Text></li>
-                  <li><Text variant="content-base">{t_i18n('What evidence supports the reported activity?')}</Text></li>
-                  <li><Text variant="content-base">{t_i18n('Which identities, times and associations remain unknown?')}</Text></li>
+                  {example.questions.map((question) => <li key={question}><Text variant="content-base">{t_i18n(question)}</Text></li>)}
                 </Box>
               </Paper>
             </Box>
@@ -167,14 +177,19 @@ const TelecomWorkspaceContent = () => {
             <Paper padding={24}>
               <Box sx={{ display: 'grid', gap: 3 }}>
                 <Text as="h2" variant="title-sm" style={headingStyle}>{t_i18n('Source evidence')}</Text>
-                <Text variant="content-base">{t_i18n('Demo source A')}</Text>
+                <Text variant="content-base">{t_i18n(example.evidence.title)}</Text>
                 <Text variant="content-base" style={muted}>
-                  {t_i18n('This constructed example records a local cell label and a description of connection attempts. It provides no verified global asset identity, DU association or event timestamp.')}
+                  {t_i18n(example.evidence.description)}
                 </Text>
+                {example.evidence.row && (
+                  <Box component="pre" sx={{ m: 0, p: 2, bgcolor: 'background.default', border: 1, borderColor: 'divider', borderRadius: 1, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontSize: 13 }}>
+                    {example.evidence.row}
+                  </Box>
+                )}
                 <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 3 }}>
                   <Text variant="content-compact-bold">{t_i18n('Evidence boundary')}</Text>
                   <Text variant="content-base" style={muted}>
-                    {t_i18n('No source file, dataset row or testbed observation is represented by this preview. Stored investigations will need independently traceable evidence.')}
+                    {t_i18n(example.evidence.boundary)}
                   </Text>
                 </Box>
                 <Button priority="secondary" onClick={() => setActiveTab('investigation')}>{t_i18n('Back to investigation')}</Button>
@@ -185,22 +200,43 @@ const TelecomWorkspaceContent = () => {
         </TabsContent>
 
         <TabsContent value="mapping">
-          <Paper padding={32} style={{ marginTop: theme.spacing(3) }}>
-            <Box sx={{ display: 'grid', gap: 3, justifyItems: 'start', maxWidth: 800 }}>
-              <SchemaOutlined sx={{ color: 'text.secondary' }} />
-              <Text as="h2" variant="title-sm" style={headingStyle}>{t_i18n('No stored mapping available')}</Text>
-              <Text variant="content-base" style={muted}>
-                {t_i18n('A verified mapping will connect source evidence to generated STIX objects, their stored identifiers and the platform export.')}
-              </Text>
-              <Box component="ol" sx={{ m: 0, pl: 2, display: 'grid', gap: 2 }}>
-                <li><Text variant="content-base">{t_i18n('Source record and mapping version')}</Text></li>
-                <li><Text variant="content-base">{t_i18n('Generated objects and relationships')}</Text></li>
-                <li><Text variant="content-base">{t_i18n('Stored records and exported STIX')}</Text></li>
+          {example.records ? (
+            <Paper padding={32} style={{ marginTop: theme.spacing(3) }}>
+              <Box sx={{ display: 'grid', gap: 3 }}>
+                <Text as="h2" variant="title-sm" style={headingStyle}>{t_i18n('Existing native records · snapshot')}</Text>
+                <Text variant="content-base" style={muted}>{t_i18n('These identifiers were read from the existing Community platform on 3 November 2026. They show the native connector representation, not output from the revised model. No Incident record or alert-to-FiGHT relationship is represented.')}</Text>
+                {example.records.map((record) => (
+                  <Box key={record.id} sx={{ display: 'grid', gap: 1, borderLeft: 3, borderColor: 'primary.main', pl: 2, minWidth: 0 }}>
+                    <Text variant="content-base-bold">{record.type}</Text>
+                    <Text variant="content-compact" style={{ overflowWrap: 'anywhere' }}>{record.id}</Text>
+                    <Text variant="content-base" style={muted}>{t_i18n(record.description)}</Text>
+                  </Box>
+                ))}
+                <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 3 }}>
+                  <Text variant="content-base-bold">{t_i18n('Revised-model mapping: pending implementation')}</Text>
+                  <Text variant="content-base" style={muted}>{t_i18n('Typed telecom context, source-to-object mapping lineage and verified export still need the agreed model and integration. This snapshot does not demonstrate them.')}</Text>
+                </Box>
+                <Button priority="secondary" onClick={() => setActiveTab('evidence')}>{t_i18n('Review evidence')}</Button>
               </Box>
-              <Text variant="content-compact" style={muted}>{t_i18n('The data model is under revision. This preview does not demonstrate model implementation.')}</Text>
-              <Button priority="secondary" onClick={() => setActiveTab('evidence')}>{t_i18n('Review evidence')}</Button>
-            </Box>
-          </Paper>
+            </Paper>
+          ) : (
+            <Paper padding={32} style={{ marginTop: theme.spacing(3) }}>
+              <Box sx={{ display: 'grid', gap: 3, justifyItems: 'start', maxWidth: 800 }}>
+                <SchemaOutlined sx={{ color: 'text.secondary' }} />
+                <Text as="h2" variant="title-sm" style={headingStyle}>{t_i18n('No stored mapping available')}</Text>
+                <Text variant="content-base" style={muted}>
+                  {t_i18n('A verified mapping will connect source evidence to generated STIX objects, their stored identifiers and the platform export.')}
+                </Text>
+                <Box component="ol" sx={{ m: 0, pl: 2, display: 'grid', gap: 2 }}>
+                  <li><Text variant="content-base">{t_i18n('Source record and mapping version')}</Text></li>
+                  <li><Text variant="content-base">{t_i18n('Generated objects and relationships')}</Text></li>
+                  <li><Text variant="content-base">{t_i18n('Stored records and exported STIX')}</Text></li>
+                </Box>
+                <Text variant="content-compact" style={muted}>{t_i18n('The data model is under revision. This preview does not demonstrate model implementation.')}</Text>
+                <Button priority="secondary" onClick={() => setActiveTab('evidence')}>{t_i18n('Review evidence')}</Button>
+              </Box>
+            </Paper>
+          )}
         </TabsContent>
       </Tabs>
     </Box>

@@ -1,15 +1,15 @@
 # 6G CTI Docker frontend release
 
-Release `7.261016.0-ui.20261103.1` is deployed at http://localhost:8080. The local image is `opencti-local/platform:7.261016.0-ui.20261103.1`, image digest `sha256:16bf4ed00c1d239237fa3fd045022d3f5ee9bd1494f0a3caf1743723cbc4ea2c`. It contains the production 6G CTI frontend on the exact previously running OpenCTI 7.261016.0 base (`opencti/platform@sha256:53221acc481844a9026bea52088783fbe982190984c957766389f2488b169a93`). The backend bundle hash matches the original. Workers/connectors retain their existing images; persistent data volumes are preserved.
+Release `7.261016.0-ui.20261103.3` is deployed at http://localhost:8080. The local image is `opencti-local/platform:7.261016.0-ui.20261103.3`, image digest `sha256:7bf895c885f45567af365ceb2341eb3ff456457986ee32e21bc25937b8594cd5`. It contains the production 6G CTI frontend on the exact previously running OpenCTI 7.261016.0 base (`opencti/platform@sha256:53221acc481844a9026bea52088783fbe982190984c957766389f2488b169a93`). The backend bundle hash matches the original. Workers/connectors retain their existing images; persistent data volumes are preserved.
 
-This is a frontend-only release. Telecom fixtures and the STIX mapping boundary retain their labels; the evolving model has not been implemented by this deployment. This image was built from the local working tree before its source commit; the sealed release manifest records the exact source fingerprint. The image exists locally, not in a published registry.
+This is a frontend-only release. The Telecom Workspace now offers the original constructed example and an Attach-storm alert snapshot from the lab CSV and verified native records, with a manually selected FiGHT reference. It is not a live query or confirmed technique match. Revised-model mapping remains pending. This image was built from local changes above commit 2c68214032; those new changes are not committed or pushed. The sealed release manifest records the exact frontend source fingerprint. The image exists locally, not in a published registry.
 
 ## Current operation
 
-The paths below describe the current Windows lab deployment; substitute your own checkout and deployment paths on another host. Compose project `xtm` is in `C:/Users/Chirantha/opencti/docker`. Its normal `docker-compose.override.yml` now sets only `services.opencti.image` to the custom tag. All previous override settings and custom connector definitions remain. The existing default Compose invocation therefore keeps the custom image:
+The paths below describe the current Windows lab deployment; substitute your own checkout and deployment paths on another host. Compose project `xtm` is in `C:/Users/Chirantha/Documents/Work/PhD Research/CTI Platform for 6G/deployment`. Its normal `docker-compose.override.yml` now sets only `services.opencti.image` to the custom tag. All previous override settings and custom connector definitions remain. The existing default Compose invocation therefore keeps the custom image:
 
 ```powershell
-Set-Location C:\Users\Chirantha\opencti\docker
+Set-Location -LiteralPath "C:\Users\Chirantha\Documents\Work\PhD Research\CTI Platform for 6G\deployment"
 docker compose -p xtm -f docker-compose.yml -f docker-compose.override.yml up -d --no-deps --pull never --wait --wait-timeout 180 opencti
 ```
 
@@ -20,7 +20,7 @@ The source development preview remains at http://localhost:3000. It is optional 
 Use a new release/tag and output directory each time. Do not reuse a release directory or overwrite an image that is needed for rollback. From the source fork, using the installed frontend dependencies:
 
 ```powershell
-Set-Location C:\Users\Chirantha\Documents\opencti-6g\opencti-platform\opencti-front
+Set-Location -LiteralPath "C:\Users\Chirantha\Documents\Work\PhD Research\CTI Platform for 6G\repositories\opencti-6g\opencti-platform\opencti-front"
 node node_modules/relay-compiler/cli.js relay.config.json
 node --max-old-space-size=8192 node_modules/vite/bin/vite.js build
 node node_modules/vitest/vitest.mjs run src/buildConfig.test.ts
@@ -31,9 +31,9 @@ Stop on a failed command. Keep the generated index placeholders: the backend sub
 For example, replace `ui.NEXT` with the new release identifier:
 
 ```powershell
-Set-Location C:\Users\Chirantha\Documents\opencti-6g
-python scripts/package-frontend-release.py --release 7.261016.0-ui.NEXT --image opencti-local/platform:7.261016.0-ui.NEXT --base-image opencti/platform@sha256:53221acc481844a9026bea52088783fbe982190984c957766389f2488b169a93 --output C:\Users\Chirantha\opencti\docker\6g-ui-releases\7.261016.0-ui.NEXT
-Set-Location C:\Users\Chirantha\opencti\docker\6g-ui-releases\7.261016.0-ui.NEXT
+Set-Location -LiteralPath "C:\Users\Chirantha\Documents\Work\PhD Research\CTI Platform for 6G\repositories\opencti-6g"
+python scripts/package-frontend-release.py --release 7.261016.0-ui.NEXT --image opencti-local/platform:7.261016.0-ui.NEXT --base-image opencti/platform@sha256:53221acc481844a9026bea52088783fbe982190984c957766389f2488b169a93 --output "C:\Users\Chirantha\Documents\Work\PhD Research\CTI Platform for 6G\deployment\releases\7.261016.0-ui.NEXT"
+Set-Location -LiteralPath "C:\Users\Chirantha\Documents\Work\PhD Research\CTI Platform for 6G\deployment\releases\7.261016.0-ui.NEXT"
 $release = Get-Content -Raw release-manifest.json | ConvertFrom-Json
 docker build --pull=false --build-arg "BASE_IMAGE=$($release.baseImage)" --build-arg "UI_RELEASE=$($release.release)" --build-arg "SOURCE_FINGERPRINT=$($release.sourceFingerprint)" -t $release.image .
 ```
@@ -46,12 +46,10 @@ After rollout, inspect health and the other container IDs, sign in on port 8080,
 
 ## Roll back this release
 
-The previous image is retained locally. A guarded rollback script is saved at:
+The previous image is `opencti-local/platform:7.261016.0-ui.20261103.2`. Review its archived manifest before selecting it. Historical rollback scripts in `releases/` preserve old paths and configuration guards and must not be executed directly after relocation. Preserve the current override, change only `services.opencti.image` to the reviewed previous image, validate configuration and use the targeted platform command above. This retains newer connector configuration. Rollback has not been executed as part of relocation.
 
-```powershell
-C:\Users\Chirantha\opencti\docker\6g-ui-releases\7.261016.0-ui.20261103.1\rollback.ps1
-```
+Release contexts and local configuration backups are under `releases/`, which is ignored by the deployment repository. No credentials are recorded in the verification files. Deployment verification is a bounded smoke check, not a complete test of every role, mutation or realtime subscription.
 
-It checks that the override has not changed since this deployment, restores the backed-up override and recreates only `opencti` with the original image. It refuses to overwrite later edits. If it refuses, preserve those edits and change only `services.opencti.image` to the original digest shown above, then validate and apply using the current-operation command. Rollback was prepared and reviewed; it was not executed after this successful deployment.
+## Relocation on 23 November 2026
 
-Release contexts and local configuration backups are under `6g-ui-releases/`, which is ignored by the deployment repository. Verification logs, screenshots, manifest copy and container/Compose comparisons are under the research project's `research-work/ui-development/deployment-20261103`. No credentials are recorded in the verification files. Deployment verification is a bounded smoke check, not a complete test of every role, mutation or realtime subscription.
+The deployment now lives in the sibling `deployment` folder. Archived rollback scripts retain historical paths and guards and must not be executed directly. Follow `../../deployment/README.md` for current operation and reviewed rollback. Connector source remains in the separate opencti-connectors checkout.

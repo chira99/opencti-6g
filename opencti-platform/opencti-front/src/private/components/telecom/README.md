@@ -2,7 +2,14 @@
 
 UI layout preview at `/dashboard/telecom`, available from the authenticated navigation for users with knowledge access. It inherits the platform theme and uses the Filigran Design System.
 
-The example is constructed, held in browser memory, and never imported into OpenCTI. Context selection and the Investigation, Evidence and STIX mapping tabs are functional. Mapping is an empty state until actual model-backed storage/query/export results exist. The model is being revised; the fixture is not a schema or an API contract.
+Two selectable demonstrations are held in browser memory and never imported by this page. Context selection and the Investigation, Evidence and STIX mapping tabs are functional. Changing entry resets the context and tab; reloading returns to the first entry.
+
+- **Radio activity review** is the original constructed layout example; its STIX mapping view remains empty.
+- **Attach-storm alert** is a snapshot of the lab sample `testbed-data/alerts.csv`, line 4, and native Indicator/System/Sighting records read from the local Community platform on 3 November 2026. It is not live telemetry or a live GraphQL view. Its mapping tab lists verified native STIX IDs and separately marks revised-model mapping as pending. The source has no stored Incident.
+
+The second entry displays the imported FiGHT technique FGT1498.501, Flooding Core Network Component, as a **manually selected reference**, with imported theoretical status and a summary of its detection guidance/mitigation relationship. No alert-to-technique attribution or relationship is asserted. The raw CSV wording/severity is distinguished from the current stored Indicator name. Missing measurement windows, counts, UE/IP identity bindings, core impact and DU associations remain explicit. Sighting count 1 is not an attach-request count.
+
+The model is being revised; neither example is a schema or API contract, and neither demonstrates the revised model's implementation or verified export. The snapshot must be replaced by an agreed authenticated query/view-model adapter for live data. Refresh its provenance if the source or stored data changes.
 
 ## Local development
 
