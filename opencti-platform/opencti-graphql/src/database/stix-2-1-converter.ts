@@ -127,6 +127,7 @@ import { assertType, cleanObject, convertObjectReferences, convertToStixDate, is
 import { type StoreRelationPir } from '../modules/pir/pir-types';
 import { pushAll } from '../utils/arrayUtil';
 import { flattenCustomFieldValuesForStix } from '../modules/customField/custom-field-stix-utils';
+import { sstixStixExtensions } from '../modules/sstix/sstix-export';
 
 export const isTrustedStixId = (stixId: string): boolean => {
   const segments = stixId.split('--');
@@ -295,6 +296,7 @@ export const buildStixDomain = (instance: StoreEntity | StoreRelation): S.StixDo
     created_by_ref: instance[INPUT_CREATED_BY]?.standard_id,
     external_references: buildExternalReferences(instance),
     extensions: {
+      ...sstixStixExtensions(instance),
       [STIX_EXT_OCTI]: cleanObject({
         ...stixObject.extensions[STIX_EXT_OCTI],
         ...flattenCustomFieldValuesForStix(customFieldValues),
@@ -362,6 +364,7 @@ export const convertIdentityToStix = (instance: StoreEntityIdentity, type: strin
     roles: instance.roles,
     sectors: instance.sectors,
     extensions: {
+      ...sstixStixExtensions(instance),
       [STIX_EXT_OCTI]: cleanObject({
         ...identity.extensions[STIX_EXT_OCTI],
         firstname: instance.x_opencti_firstname,

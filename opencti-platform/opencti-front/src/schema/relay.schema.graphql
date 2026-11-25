@@ -3659,6 +3659,7 @@ input IdentityAddInput {
   update: Boolean
   upsertOperations: [EditInput!]
   customFieldValues: [CustomFieldValueAddInput!]
+  x_sstix_e02: JSON
 }
 
 enum IndividualsOrdering {
@@ -3752,6 +3753,12 @@ type Individual implements BasicObject & StixObject & StixCoreObject & StixDomai
   isUser: Boolean
   pirInformation(pirId: ID!): PirInformation
   customFieldValues: [CustomFieldValue!]
+  x_sstix_id: String
+  x_sstix_e02: JSON
+  x_sstix_asset_kind: String
+  x_sstix_identifier_values: [String!]
+  x_sstix_identifier_kinds: [String!]
+  x_sstix_producer_modified: DateTime
 }
 
 input IndividualAddInput {
@@ -3789,6 +3796,7 @@ input IndividualAddInput {
   embedded: [Boolean]
   upsertOperations: [EditInput!]
   customFieldValues: [CustomFieldValueAddInput!]
+  x_sstix_e02: JSON
 }
 
 enum SectorsOrdering {
@@ -3883,6 +3891,12 @@ type Sector implements BasicObject & StixObject & StixCoreObject & StixDomainObj
   workflowInstance: WorkflowInstance
   pirInformation(pirId: ID!): PirInformation
   customFieldValues: [CustomFieldValue!]
+  x_sstix_id: String
+  x_sstix_e02: JSON
+  x_sstix_asset_kind: String
+  x_sstix_identifier_values: [String!]
+  x_sstix_identifier_kinds: [String!]
+  x_sstix_producer_modified: DateTime
 }
 
 input SectorAddInput {
@@ -3916,6 +3930,7 @@ input SectorAddInput {
   embedded: [Boolean]
   upsertOperations: [EditInput!]
   customFieldValues: [CustomFieldValueAddInput!]
+  x_sstix_e02: JSON
 }
 
 enum SystemsOrdering {
@@ -4008,6 +4023,12 @@ type System implements BasicObject & StixObject & StixCoreObject & StixDomainObj
   workflowInstance: WorkflowInstance
   pirInformation(pirId: ID!): PirInformation
   customFieldValues: [CustomFieldValue!]
+  x_sstix_id: String
+  x_sstix_e02: JSON
+  x_sstix_asset_kind: String
+  x_sstix_identifier_values: [String!]
+  x_sstix_identifier_kinds: [String!]
+  x_sstix_producer_modified: DateTime
 }
 
 input SystemAddInput {
@@ -4045,6 +4066,7 @@ input SystemAddInput {
   embedded: [Boolean]
   upsertOperations: [EditInput!]
   customFieldValues: [CustomFieldValueAddInput!]
+  x_sstix_e02: JSON
 }
 
 enum InfrastructuresOrdering {
@@ -4140,6 +4162,12 @@ type Infrastructure implements BasicObject & StixObject & StixCoreObject & StixD
   workflowInstance: WorkflowInstance
   pirInformation(pirId: ID!): PirInformation
   customFieldValues: [CustomFieldValue!]
+  x_sstix_id: String
+  x_sstix_e02: JSON
+  x_sstix_asset_kind: String
+  x_sstix_identifier_values: [String!]
+  x_sstix_identifier_kinds: [String!]
+  x_sstix_producer_modified: DateTime
 }
 
 input InfrastructureAddInput {
@@ -4176,6 +4204,7 @@ input InfrastructureAddInput {
   embedded: [Boolean]
   upsertOperations: [EditInput!]
   customFieldValues: [CustomFieldValueAddInput!]
+  x_sstix_e02: JSON
 }
 
 enum IntrusionSetsOrdering {
@@ -14760,6 +14789,12 @@ type Organization implements BasicObject & StixObject & StixCoreObject & StixDom
   workflowInstance: WorkflowInstance
   pirInformation(pirId: ID!): PirInformation
   customFieldValues: [CustomFieldValue!]
+  x_sstix_id: String
+  x_sstix_e02: JSON
+  x_sstix_asset_kind: String
+  x_sstix_identifier_values: [String!]
+  x_sstix_identifier_kinds: [String!]
+  x_sstix_producer_modified: DateTime
 }
 
 enum OrganizationsOrdering {
@@ -14821,6 +14856,7 @@ input OrganizationAddInput {
   embedded: [Boolean]
   upsertOperations: [EditInput!]
   customFieldValues: [CustomFieldValueAddInput!]
+  x_sstix_e02: JSON
 }
 
 type MeOrganization {

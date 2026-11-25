@@ -6,6 +6,7 @@ import uuid
 from stix2.canonicalization.Canonicalize import canonicalize
 
 from pycti.utils.constants import IdentityTypes
+from pycti.utils.sstix import get_sstix_e02
 
 
 class Identity:
@@ -521,6 +522,8 @@ class Identity:
         :param objectOrganization: (optional) list of organization IDs
         :param x_opencti_workflow_id: (optional) workflow ID
         :param x_opencti_modified_at: (optional) custom modification date
+        :param x_sstix_e02: (optional) SSTIX E02 extension object of the identity
+        :type x_sstix_e02: dict
         :param update: (optional) whether to update if exists (default: False)
         :type update: bool
         :param files: (optional) list of File objects to attach
@@ -565,6 +568,7 @@ class Identity:
         no_trigger_import = kwargs.get("noTriggerImport", None)
         embedded = kwargs.get("embedded", None)
         upsert_operations = kwargs.get("upsert_operations", None)
+        x_sstix_e02 = kwargs.get("x_sstix_e02", None)
 
         if type is not None and name is not None:
             self.opencti.app_logger.info("Creating Identity", {"name": name})
@@ -675,6 +679,14 @@ class Identity:
                 """
                 input_variables["type"] = type
                 result_data_field = "identityAdd"
+            # Sent only when present: a platform without SSTIX does not know this field
+            if x_sstix_e02 is not None:
+                if type == IdentityTypes.SECURITYPLATFORM.value:
+                    raise ValueError(
+                        "SSTIX E02 payload is not supported on identity type "
+                        + str(type)
+                    )
+                input_variables["x_sstix_e02"] = x_sstix_e02
             result = self.opencti.query(
                 query,
                 {
@@ -869,6 +881,7 @@ class Identity:
                 filesMarkings=extras.get("filesMarkings"),
                 noTriggerImport=extras.get("noTriggerImport", None),
                 embedded=extras.get("embedded", None),
+                x_sstix_e02=get_sstix_e02(stix_object),
                 upsert_operations=(
                     stix_object["opencti_upsert_operations"]
                     if "opencti_upsert_operations" in stix_object

@@ -216,6 +216,7 @@ import { validateInputCreation, validateInputUpdate } from '../schema/schema-val
 import { telemetry } from '../config/tracing';
 import { cleanMarkings, handleMarkingOperations } from '../utils/markingDefinition-utils';
 import { buildUpdatePatchForUpsert, generateInputsForUpsert } from '../utils/upsert-utils';
+import { assertSstixSingleMatch, prepareSstixCreateInput } from '../modules/sstix/sstix-carrier';
 import { buildChanges, generateCreateMessage, generateRestoreMessage } from './data-changes';
 import { authorizedMembers, authorizedMembersActivationDate, confidence, iAliasedIds, iAttributes, modified, type RefAttribute, updatedAt } from '../schema/attribute-definition';
 import { ENTITY_TYPE_INDICATOR } from '../modules/indicator/indicator-types';
@@ -3850,7 +3851,8 @@ const internalCreateEntityRaw = async (
   opts: CreateEntityRawOpts = {},
 ) => {
   // region confidence control
-  const input = { ...rawInput };
+  // An input with SSTIX content gets its payload validated and its identifiers computed (no-op otherwise)
+  const input = prepareSstixCreateInput(type, { ...rawInput });
   const { confidenceLevelToApply } = controlCreateInputWithUserConfidence(user, input as ObjectWithConfidence, type);
   input.confidence = confidenceLevelToApply; // confidence of new entity will be capped to user's confidence
   // authorized_members renaming
@@ -3957,6 +3959,8 @@ const internalCreateEntityRaw = async (
           throw UnsupportedError('Restricted entity already exists', { doc_code: 'RESTRICTED_ELEMENT' });
         }
       }
+      // An SSTIX resource is never merged on one description: several matches reject the input
+      assertSstixSingleMatch(resolvedInput, filteredEntities);
       // If inferred entity
       if (fromRule) {
         // Entity reference must be uniq to be upserted

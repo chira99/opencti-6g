@@ -21,6 +21,7 @@ import { FunctionalError } from '../config/errors';
 import { getDraftContext } from './draftContext';
 import { getDraftFilePrefix } from '../database/draft-utils';
 import { pushAll } from './arrayUtil';
+import { prepareSstixUpsertPatch } from '../modules/sstix/sstix-carrier';
 
 const ALIGN_OLDEST = 'oldest';
 const ALIGN_NEWEST = 'newest';
@@ -577,7 +578,9 @@ export const generateRefsInputsForUpsert = (context, user, resolvedElement, _typ
   return inputs;
 };
 
-export const generateInputsForUpsert = async (context, user, resolvedElement, type, updatePatch, confidenceForUpsert, validEnterpriseEdition) => {
+export const generateInputsForUpsert = async (context, user, resolvedElement, type, basePatch, confidenceForUpsert, validEnterpriseEdition) => {
+  // A patch with SSTIX content is merged with the stored payload and gets its identifiers (no-op otherwise)
+  const updatePatch = await prepareSstixUpsertPatch(context, user, resolvedElement, type, basePatch, confidenceForUpsert);
   const inputs = []; // All inputs impacted by modifications (+inner)
   // if file(s) in updatePatch, we need to upload them and update x_opencti_files
   // Files follow the same confidence-based conflict resolution as other fields

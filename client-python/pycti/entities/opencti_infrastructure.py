@@ -5,6 +5,8 @@ import uuid
 
 from stix2.canonicalization.Canonicalize import canonicalize
 
+from pycti.utils.sstix import get_sstix_e02
+
 
 class Infrastructure:
     """Main Infrastructure class for OpenCTI
@@ -528,6 +530,8 @@ class Infrastructure:
         :type x_opencti_workflow_id: str
         :param x_opencti_modified_at: (optional) custom modification date
         :type x_opencti_modified_at: str
+        :param x_sstix_e02: (optional) SSTIX E02 extension object of the infrastructure
+        :type x_sstix_e02: dict
         :param update: (optional) whether to update if exists (default: False)
         :type update: bool
         :param files: (optional) list of File objects to attach
@@ -567,6 +571,9 @@ class Infrastructure:
         no_trigger_import = kwargs.get("noTriggerImport", None)
         embedded = kwargs.get("embedded", None)
         upsert_operations = kwargs.get("upsert_operations", None)
+        # Sent only when present: a platform without SSTIX does not know this field
+        x_sstix_e02 = kwargs.get("x_sstix_e02", None)
+        sstix_input = {"x_sstix_e02": x_sstix_e02} if x_sstix_e02 is not None else {}
 
         if name is not None:
             self.opencti.app_logger.info("Creating Infrastructure", {"name": name})
@@ -612,6 +619,7 @@ class Infrastructure:
                         "noTriggerImport": no_trigger_import,
                         "embedded": embedded,
                         "upsertOperations": upsert_operations,
+                        **sstix_input,
                     }
                 },
             )
@@ -738,6 +746,7 @@ class Infrastructure:
                 filesMarkings=extras.get("filesMarkings"),
                 noTriggerImport=extras.get("noTriggerImport", None),
                 embedded=extras.get("embedded", None),
+                x_sstix_e02=get_sstix_e02(stix_object),
                 upsert_operations=(
                     stix_object["opencti_upsert_operations"]
                     if "opencti_upsert_operations" in stix_object

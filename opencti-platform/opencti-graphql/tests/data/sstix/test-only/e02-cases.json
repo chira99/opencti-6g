@@ -1,0 +1,903 @@
+{
+ "note": "Test-only. Not part of the SSTIX package. Built by opencti-integration/tools/build_step2_cases.py; do not edit by hand.",
+ "model_version": "0.1.1",
+ "package_revision": "revision-3",
+ "package_manifest_sha256": "2baef656c211ba952156a71f683c207233f82f86d597b3856a48462961c903a9",
+ "reference_ids_from": "validator/validate.py, carrier_resource_ids (rule V03)",
+ "main_id_rule": "platform rule: the computed ID whose canonical identity key sorts first",
+ "extension_id": "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e",
+ "producer": {
+  "type": "identity",
+  "spec_version": "2.1",
+  "id": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+  "created": "2026-11-11T00:00:00.000Z",
+  "modified": "2026-11-23T00:00:00.000Z",
+  "name": "SSTIX research draft producer",
+  "identity_class": "organization"
+ },
+ "cases": {
+  "r1": {
+   "purpose": "Packaged carrier: one eligible identifier (A).",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic gNB alpha",
+    "description": "Constructed resource, not a measured deployment.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-1",
+        "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "scope_type": "run",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ],
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+   ],
+   "main_id": "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+  },
+  "r2": {
+   "purpose": "A second resource with one eligible identifier (B).",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--4ecf5e50-36f5-51a3-a56e-061f61230fed",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic gNB alpha, serial view",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-alpha-serial-0001",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--4ecf5e50-36f5-51a3-a56e-061f61230fed"
+   ],
+   "main_id": "infrastructure--4ecf5e50-36f5-51a3-a56e-061f61230fed"
+  },
+  "r3-joins-r1-r2": {
+   "purpose": "Carries A and B. On a clean instance: two computed IDs. With r1 and r2 stored: matches both.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic gNB alpha, joined view",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-alpha-serial-0001",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       },
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-1",
+        "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "scope_type": "run",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ],
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--4ecf5e50-36f5-51a3-a56e-061f61230fed",
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+   ],
+   "main_id": "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+  },
+  "r1-adds-identifier": {
+   "purpose": "Same resource as r1 (A) with a new identifier (E) and a different asset_kind, later modified.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-18T00:00:00.000Z",
+    "name": "Synthetic gNB alpha",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "network-function",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-1",
+        "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "scope_type": "run",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ],
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       },
+       {
+        "identifier_kind": "network-function-instance",
+        "identifier_value": "gnb-alpha-nfi-01",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd",
+    "infrastructure--d48bfd32-e598-5ffd-b411-48e65f595309"
+   ],
+   "main_id": "infrastructure--d48bfd32-e598-5ffd-b411-48e65f595309"
+  },
+  "r1-older-change": {
+   "purpose": "Same identifier A with a changed property, modified earlier than r1: must not replace the stored entry.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-16T00:00:00.000Z",
+    "name": "Synthetic gNB alpha",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-1",
+        "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "scope_type": "run",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ],
+        "temporary": "no",
+        "instance_specific": "no",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+   ],
+   "main_id": "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+  },
+  "r1-newer-change": {
+   "purpose": "Same identifier A with a changed property, modified later than r1: replaces the stored entry.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-19T00:00:00.000Z",
+    "name": "Synthetic gNB alpha",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-1",
+        "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "scope_type": "run",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ],
+        "temporary": "no",
+        "instance_specific": "no",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+   ],
+   "main_id": "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+  },
+  "r1-fresh-id": {
+   "purpose": "Same content as r1 under a fresh random UUIDv4: must find r1 by its computed ID.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--7a9a5f0e-2c4b-4d8e-9f3a-1b6c0d2e4f51",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic gNB alpha",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-1",
+        "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "scope_type": "run",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ],
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+   ],
+   "main_id": "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+  },
+  "no-eligible-identifier": {
+   "purpose": "Only a temporary identifier and one with an unknown scope: no computed ID, keeps the incoming ID.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--5d0c6a0e-3f0b-4c4e-9d53-6f6f7a1b2c3d",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic transient attachment",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "ue-local",
+        "identifier_value": "rnti-4601",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "run",
+        "temporary": "yes",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ]
+       },
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-unscoped",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "unknown",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [],
+   "main_id": null
+  },
+  "mixed-eligibility": {
+   "purpose": "One eligible identifier (M) and one temporary identifier: exactly one computed ID.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--9af2bcae-3a2a-5e6b-9029-720240c076c1",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic gNB mixed",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "ue-local",
+        "identifier_value": "rnti-4601",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "run",
+        "temporary": "yes",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7",
+        "scope_contexts": [
+         {
+          "kind": "run",
+          "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+         }
+        ]
+       },
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-mixed",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--9af2bcae-3a2a-5e6b-9029-720240c076c1"
+   ],
+   "main_id": "infrastructure--9af2bcae-3a2a-5e6b-9029-720240c076c1"
+  },
+  "identity-organization": {
+   "purpose": "E02 on an Identity of class organization.",
+   "object": {
+    "type": "identity",
+    "spec_version": "2.1",
+    "id": "identity--42952839-dbac-53ad-b080-9b72810153d1",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic operator",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "operator",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "operator-1",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    },
+    "identity_class": "organization"
+   },
+   "reference_ids": [
+    "identity--42952839-dbac-53ad-b080-9b72810153d1"
+   ],
+   "main_id": "identity--42952839-dbac-53ad-b080-9b72810153d1"
+  },
+  "identity-system": {
+   "purpose": "E02 on an Identity of class system.",
+   "object": {
+    "type": "identity",
+    "spec_version": "2.1",
+    "id": "identity--4876aa3d-9c30-589b-8292-665a8bd60022",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic service account",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "service-principal",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "service-account-7",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    },
+    "identity_class": "system"
+   },
+   "reference_ids": [
+    "identity--4876aa3d-9c30-589b-8292-665a8bd60022"
+   ],
+   "main_id": "identity--4876aa3d-9c30-589b-8292-665a8bd60022"
+  },
+  "plain": {
+   "purpose": "An infrastructure without SSTIX content.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--c2b1d7a4-6e3f-4a50-8b9c-0d1e2f3a4b5c",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic gNB plain",
+    "description": "Test-only resource without SSTIX content."
+   },
+   "reference_ids": [],
+   "main_id": null
+  },
+  "plain-gains-sstix": {
+   "purpose": "The same STIX ID as plain, now with E02 (H): the stored plain object takes the computed ID.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--c2b1d7a4-6e3f-4a50-8b9c-0d1e2f3a4b5c",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-18T00:00:00.000Z",
+    "name": "Synthetic gNB plain",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "asset_kind": "ran-node",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-plain-then-sstix",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--8affa02c-acc5-55ce-a0c7-d8fa6722f7a6"
+   ],
+   "main_id": "infrastructure--8affa02c-acc5-55ce-a0c7-d8fa6722f7a6"
+  },
+  "invalid-payload": {
+   "purpose": "E02 without asset_kind: the payload does not match its JSON Schema.",
+   "object": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--9e8d7c6b-5a49-4382-b1a0-0f1e2d3c4b5a",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "name": "Synthetic invalid resource",
+    "description": "Test-only resource for the OpenCTI step 2 tests. Not a packaged SSTIX example.",
+    "extensions": {
+     "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e": {
+      "extension_type": "property-extension",
+      "scoped_identifiers": [
+       {
+        "identifier_kind": "resource-local",
+        "identifier_value": "gnb-invalid",
+        "namespace": "urn:sstix:test:opencti-step-2",
+        "scope_type": "source-local",
+        "temporary": "no",
+        "instance_specific": "yes",
+        "validity_status": "unknown",
+        "evidence_ref": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7"
+       }
+      ]
+     }
+    }
+   },
+   "reference_ids": [
+    "infrastructure--d219a05b-dfa1-5b1b-8c78-f8e907d327d7"
+   ],
+   "main_id": "infrastructure--d219a05b-dfa1-5b1b-8c78-f8e907d327d7"
+  }
+ },
+ "packaged_carriers": [
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--84468185-aede-5547-86bf-8ed0ee49107c"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--be3f0f2f-f6f0-5aad-bec6-074aa6d0854f"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--9ed42279-6cf2-5222-b272-ffc49b1812fa"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--187c317c-d0ab-5b07-a713-9887928d470f"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--62804c29-4c05-5e12-b3c2-614cdfd846ac"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--0e8a1b7d-5416-4543-883d-6a5404577b93",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--b6a124a0-52a4-5c0b-9c88-883abb5cf5df"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--7fe0fbc5-40f7-571a-b0f9-6f30781748e2"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--18aa8aee-26cd-4390-806b-1d85a1f31ed4",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--fac7971c-1cfc-5de3-9893-6c0a27b5be63"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--0cac7f8f-f155-41bf-a963-049c8eeca4e6",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--df8d8e14-5657-5d2b-b7f2-24a4dd22ce08"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--6ae32ba9-e9ff-4a88-8bea-29eba0440961",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--005cf50b-1791-5705-868d-160ef8f13d5f"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--ae94ac00-0991-4e1f-b285-997d864cfb93",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--1884533f-1326-5115-990f-9d2547d7db70"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--5747fb47-9e5d-4c2b-9e37-8f67ce7ede44",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--f22a012e-2cbf-5788-8f4b-b5393e0ac198"
+   ]
+  },
+  {
+   "bundle": "assertion-catalogue",
+   "id": "infrastructure--e0969e5a-f83a-4431-a8cb-e822d2c0b88d",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--235df878-c4bc-5dc9-8922-9f8a2e161c15"
+   ]
+  },
+  {
+   "bundle": "authorization",
+   "id": "infrastructure--2220d4b4-a379-4cfe-9e3e-ba62602299d7",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--7fe0fbc5-40f7-571a-b0f9-6f30781748e2"
+   ]
+  },
+  {
+   "bundle": "fact-acceptance",
+   "id": "infrastructure--0cac7f8f-f155-41bf-a963-049c8eeca4e6",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--df8d8e14-5657-5d2b-b7f2-24a4dd22ce08"
+   ]
+  },
+  {
+   "bundle": "fact-acceptance",
+   "id": "infrastructure--6ae32ba9-e9ff-4a88-8bea-29eba0440961",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--005cf50b-1791-5705-868d-160ef8f13d5f"
+   ]
+  },
+  {
+   "bundle": "fact-acceptance",
+   "id": "infrastructure--ae94ac00-0991-4e1f-b285-997d864cfb93",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--1884533f-1326-5115-990f-9d2547d7db70"
+   ]
+  },
+  {
+   "bundle": "fact-acceptance",
+   "id": "infrastructure--5747fb47-9e5d-4c2b-9e37-8f67ce7ede44",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--f22a012e-2cbf-5788-8f4b-b5393e0ac198"
+   ]
+  },
+  {
+   "bundle": "fact-acceptance",
+   "id": "infrastructure--e0969e5a-f83a-4431-a8cb-e822d2c0b88d",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--235df878-c4bc-5dc9-8922-9f8a2e161c15"
+   ]
+  },
+  {
+   "bundle": "generic-service",
+   "id": "infrastructure--0e8a1b7d-5416-4543-883d-6a5404577b93",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--b6a124a0-52a4-5c0b-9c88-883abb5cf5df"
+   ]
+  },
+  {
+   "bundle": "rrc-storm",
+   "id": "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--6725ae61-cfdb-5205-97f6-535de0cdbcbd"
+   ]
+  },
+  {
+   "bundle": "rrc-storm",
+   "id": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--84468185-aede-5547-86bf-8ed0ee49107c"
+   ]
+  },
+  {
+   "bundle": "rrc-storm",
+   "id": "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--be3f0f2f-f6f0-5aad-bec6-074aa6d0854f"
+   ]
+  },
+  {
+   "bundle": "rrc-storm",
+   "id": "infrastructure--7aa68474-2b5f-4a28-bf66-b8772c2efee2",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--9ed42279-6cf2-5222-b272-ffc49b1812fa"
+   ]
+  },
+  {
+   "bundle": "rrc-storm",
+   "id": "infrastructure--ef0d7c1b-5bbc-49d3-9973-d4042eec061d",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--187c317c-d0ab-5b07-a713-9887928d470f"
+   ]
+  },
+  {
+   "bundle": "rrc-storm",
+   "id": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+   "type": "infrastructure",
+   "reference_ids": [
+    "infrastructure--62804c29-4c05-5e12-b3c2-614cdfd846ac"
+   ]
+  }
+ ],
+ "identity_bundle": {
+  "file": "identity-carrier.bundle.json",
+  "built_from": "examples/generic-service.bundle.json",
+  "replaced_id": "infrastructure--0e8a1b7d-5416-4543-883d-6a5404577b93",
+  "identity_id": "identity--b6a124a0-52a4-5c0b-9c88-883abb5cf5df",
+  "validator_exit_code": 0,
+  "validator_report": [
+   {
+    "file": "identity-carrier.bundle.json",
+    "model_version": "0.1.1",
+    "structural_status": "valid",
+    "evidence_status": "not-reviewed",
+    "platform_status": "not-tested",
+    "errors": [],
+    "reviews": [
+     {
+      "rule": "V04",
+      "path": "/objects/5",
+      "message": "Review source identity, provenance, independence and actual source-to-record correspondence.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--ded90e20-bb60-43c6-a8f1-cd0ea5bddc98"
+      ]
+     },
+     {
+      "rule": "V04",
+      "path": "/objects/6",
+      "message": "Review source identity, provenance, independence and actual source-to-record correspondence.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--4a011181-2471-4d87-b18d-c1b199b55913"
+      ]
+     },
+     {
+      "rule": "V04",
+      "path": "/objects/8",
+      "message": "Review source identity, provenance, independence and actual source-to-record correspondence.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--f01bb72d-6d02-437d-97f8-45e578dad5ea"
+      ]
+     },
+     {
+      "rule": "V04",
+      "path": "/objects/10",
+      "message": "Review source identity, provenance, independence and actual source-to-record correspondence.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--0e1436c4-7cce-4f0f-8580-aa2ce13eeaed"
+      ]
+     },
+     {
+      "rule": "V04",
+      "path": "/objects/12",
+      "message": "Review source identity, provenance, independence and actual source-to-record correspondence.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--6100b0fd-36f6-4a88-9dbb-70289479d945"
+      ]
+     },
+     {
+      "rule": "V10",
+      "path": "/objects/7/extensions/extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e/scoped_identifiers/0",
+      "message": "Review scope, assigning authority, temporary/instance meaning and validity against source definitions; do not infer physical identity from a label.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--4a011181-2471-4d87-b18d-c1b199b55913"
+      ]
+     },
+     {
+      "rule": "V06",
+      "path": "/objects/9",
+      "message": "Review that the exact source record directly supports this projection, its scope and native-carrier choice; structural acceptance is not evidence clearance.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--f01bb72d-6d02-437d-97f8-45e578dad5ea"
+      ]
+     },
+     {
+      "rule": "V06",
+      "path": "/objects/11",
+      "message": "Review that the exact source record directly supports this projection, its scope and native-carrier choice; structural acceptance is not evidence clearance.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--0e1436c4-7cce-4f0f-8580-aa2ce13eeaed"
+      ]
+     },
+     {
+      "rule": "V06",
+      "path": "/objects/13",
+      "message": "Review that the exact source record directly supports this projection, its scope and native-carrier choice; structural acceptance is not evidence clearance.",
+      "evidence_status": "not-reviewed",
+      "refs": [
+       "note--6100b0fd-36f6-4a88-9dbb-70289479d945"
+      ]
+     }
+    ],
+    "registry_checked": false,
+    "limits": [
+     "Local structural/reference/consistency checks only.",
+     "Source truth, authority, causality and statistical validation need separate evidence review.",
+     "No OpenCTI import/query/export or third-party interoperability result."
+    ]
+   }
+  ]
+ }
+}

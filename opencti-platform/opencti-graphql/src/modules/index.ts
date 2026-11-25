@@ -104,6 +104,7 @@ import './vulnerability/vulnerability';
 import './attackPattern/attackPattern';
 import './courseOfAction/courseOfAction';
 import './customField/custom-field';
+import './sstix/sstix';
 // endregion
 // region graphql registration
 import './channel/channel-graphql';
@@ -180,6 +181,7 @@ import './user/user-graphql';
 import './userMerge/userMerge-graphql';
 import './workflow/api/workflow-graphql';
 import './customField/custom-field-graphql';
+import './sstix/sstix-graphql';
 // endregion
 
 // region modules static init

@@ -377,7 +377,12 @@ export const fieldsContributingToStandardId = (instance, keys) => {
   const targetKeys = R.map((k) => (k.includes('.') ? R.head(k.split('.')) : k), keys);
   return R.filter((p) => R.includes(p, targetKeys), allFields);
 };
+// An object with SSTIX content is identified by its SSTIX ID, computed once by the SSTIX module
+// (src/modules/sstix) from what the SSTIX model says identifies the object, not by its name.
+const SSTIX_ID_FIELD = 'x_sstix_id';
 export const isFieldContributingToStandardId = (instance, keys) => {
+  // Writing the SSTIX ID of an object for the first time changes its standard id
+  if (keys.includes(SSTIX_ID_FIELD)) return true;
   const keysIncluded = fieldsContributingToStandardId(instance, keys);
   return keysIncluded.length > 0;
 };
@@ -507,6 +512,7 @@ export const generateFileIndexId = (fileId) => {
   return uuidv5(fileId, OPENCTI_NAMESPACE);
 };
 export const generateStandardId = (type, data) => {
+  if (isNotEmptyField(data?.[SSTIX_ID_FIELD])) return data[SSTIX_ID_FIELD];
   // Entities
   if (isStixMetaObject(type)) return generateStixId(type, data);
   if (isStixDomainObject(type)) return generateStixId(type, data);

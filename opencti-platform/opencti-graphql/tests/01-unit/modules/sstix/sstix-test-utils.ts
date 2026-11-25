@@ -45,3 +45,26 @@ export const extractSstixPayloads = (objects: StixLikeObject[]): SstixFixturePay
   });
   return result;
 };
+
+// Test-only E02 cases (several identifiers, identifiers that cannot identify a resource,
+// E02 on an Identity). They are not part of the SSTIX package. The file is built by
+// opencti-integration/tools/build_step2_cases.py; its reference IDs come from the
+// package validator, not from the code under test.
+export interface SstixE02Case {
+  purpose: string;
+  object: StixLikeObject;
+  reference_ids: string[];
+  main_id: string | null;
+}
+
+export interface SstixE02Cases {
+  package_revision: string;
+  producer: StixLikeObject;
+  cases: Record<string, SstixE02Case>;
+  packaged_carriers: { bundle: SstixFixtureName; id: string; type: string; reference_ids: string[] }[];
+  identity_bundle: { file: string; identity_id: string; validator_exit_code: number; validator_report: any };
+}
+
+export const loadSstixE02Cases = (): SstixE02Cases => readJsonFile(`${SSTIX_FIXTURES_DIR}test-only/e02-cases.json`);
+
+export const e02PayloadOf = (object: StixLikeObject): any => structuredClone(object.extensions[STIX_EXT_SSTIX_E02]);

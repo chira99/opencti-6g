@@ -1,0 +1,76 @@
+# SSTIX 0.1.1 fields on existing types.
+#
+# Input: x_sstix_e02 is the E02 extension object of an infrastructure or an identity,
+# exactly as it appears in the STIX object. Input fields cannot carry the feature-flag
+# directive; the write path refuses the value when SSTIX is switched off.
+#
+# Output: read-only. With SSTIX switched off every field returns null.
+
+extend input InfrastructureAddInput {
+  x_sstix_e02: JSON
+}
+
+extend input IdentityAddInput {
+  x_sstix_e02: JSON
+}
+
+extend input IndividualAddInput {
+  x_sstix_e02: JSON
+}
+
+extend input OrganizationAddInput {
+  x_sstix_e02: JSON
+}
+
+extend input SectorAddInput {
+  x_sstix_e02: JSON
+}
+
+extend input SystemAddInput {
+  x_sstix_e02: JSON
+}
+
+extend type Infrastructure {
+  x_sstix_id: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e02: JSON @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_asset_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_values: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_kinds: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
+}
+
+extend type Individual {
+  x_sstix_id: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e02: JSON @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_asset_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_values: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_kinds: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
+}
+
+extend type Organization {
+  x_sstix_id: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e02: JSON @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_asset_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_values: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_kinds: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
+}
+
+extend type Sector {
+  x_sstix_id: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e02: JSON @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_asset_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_values: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_kinds: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
+}
+
+extend type System {
+  x_sstix_id: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e02: JSON @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_asset_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_values: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_identifier_kinds: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
+}
