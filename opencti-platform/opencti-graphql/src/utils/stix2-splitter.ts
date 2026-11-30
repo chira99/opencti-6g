@@ -6,7 +6,7 @@
 import { v4 as uuidv4, v5 as uuidv5 } from 'uuid';
 import jsonCanonicalize from 'canonicalize';
 import { OASIS_NAMESPACE } from '../schema/general';
-import { captureSstixReceived } from '../modules/sstix/sstix-received';
+import { captureSstixReceived, isSstixBodyKey } from '../modules/sstix/sstix-received';
 
 // Mirrors pycti's SUPPORTED_INTERNAL_OBJECTS (opencti_stix2_utils.py)
 const SUPPORTED_INTERNAL_OBJECTS = [
@@ -114,6 +114,7 @@ const STIX_CYBER_OBSERVABLE_TYPES = [
   'imei',
   'iccid',
   'imsi',
+  'sstix-observation',
 ];
 
 const SUPPORTED_TYPES = new Set([
@@ -209,7 +210,9 @@ export class Stix2Splitter {
     }
     for (const key of Object.keys(item)) {
       const value = item[key];
-      if (key.endsWith('_refs') && value !== null && value !== undefined) {
+      if (isSstixBodyKey(item, key)) {
+        // The body of an sstix-observation is left as received
+      } else if (key.endsWith('_refs') && value !== null && value !== undefined) {
         const toKeep: string[] = [];
         for (const elementRef of value as string[]) {
           const isMissingRef = !rawData.has(elementRef);

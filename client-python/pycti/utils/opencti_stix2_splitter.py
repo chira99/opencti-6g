@@ -13,7 +13,7 @@ from pycti.utils.opencti_stix2_utils import (
     SUPPORTED_INTERNAL_OBJECTS,
     SUPPORTED_STIX_ENTITY_OBJECTS,
 )
-from pycti.utils.sstix import capture_sstix_received
+from pycti.utils.sstix import capture_sstix_received, is_sstix_body_key
 
 OPENCTI_EXTENSION = "extension-definition--ea279b3e-5c71-4632-ac08-831c66a786ba"
 
@@ -109,6 +109,9 @@ class OpenCTIStix2Splitter:
             self.cache_refs[item_id] = []
         for key in list(item.keys()):
             value = item[key]
+            if is_sstix_body_key(item, key):
+                # The body of an sstix-observation is left as received
+                continue
             # Recursive enlist for every refs
             if key.endswith("_refs") and item[key] is not None:
                 to_keep = []

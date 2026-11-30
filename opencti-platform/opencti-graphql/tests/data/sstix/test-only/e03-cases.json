@@ -1,0 +1,1319 @@
+{
+ "generated_by": "opencti-integration/tools/build_step4_cases.py",
+ "package_revision": "revision-3",
+ "note": "Test-only. Not part of the SSTIX package. Computed IDs: this script's own implementation of the registry recipe.",
+ "extension_id": "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499",
+ "sco_namespace": "00abedb4-aa42-466c-9c01-fed23315a9b7",
+ "identity_fields": [
+  "source_key",
+  "projection_key",
+  "interpretation_version"
+ ],
+ "base_observation": "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced",
+ "packaged": {
+  "assertion-catalogue": [
+   {
+    "id": "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced",
+    "kind": "metric",
+    "computed_id": "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced"
+   },
+   {
+    "id": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+    "kind": "metric",
+    "computed_id": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d"
+   },
+   {
+    "id": "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3",
+    "kind": "metric",
+    "computed_id": "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3"
+   },
+   {
+    "id": "sstix-observation--808e336b-144c-5644-8130-9b248751bd7d",
+    "kind": "metric",
+    "computed_id": "sstix-observation--808e336b-144c-5644-8130-9b248751bd7d"
+   },
+   {
+    "id": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf"
+   },
+   {
+    "id": "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901"
+   },
+   {
+    "id": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b"
+   },
+   {
+    "id": "sstix-observation--c2facd3e-ed5e-5078-841a-9088f5d03771",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--c2facd3e-ed5e-5078-841a-9088f5d03771"
+   },
+   {
+    "id": "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381"
+   },
+   {
+    "id": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d"
+   },
+   {
+    "id": "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e",
+    "kind": "metric",
+    "computed_id": "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e"
+   },
+   {
+    "id": "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4",
+    "kind": "metric",
+    "computed_id": "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4"
+   },
+   {
+    "id": "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be"
+   },
+   {
+    "id": "sstix-observation--532d9003-5304-5d7c-8338-d17240da04ce",
+    "kind": "metric",
+    "computed_id": "sstix-observation--532d9003-5304-5d7c-8338-d17240da04ce"
+   },
+   {
+    "id": "sstix-observation--33eb1639-dd6e-5dd4-bb12-09badb8629fd",
+    "kind": "metric",
+    "computed_id": "sstix-observation--33eb1639-dd6e-5dd4-bb12-09badb8629fd"
+   },
+   {
+    "id": "sstix-observation--0391f53b-1982-5712-8f67-e79c6e722f5f",
+    "kind": "metric",
+    "computed_id": "sstix-observation--0391f53b-1982-5712-8f67-e79c6e722f5f"
+   },
+   {
+    "id": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba"
+   },
+   {
+    "id": "sstix-observation--cd528f58-0f9b-5553-a222-af9e8e42404c",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--cd528f58-0f9b-5553-a222-af9e8e42404c"
+   },
+   {
+    "id": "sstix-observation--6f103a8b-effa-543d-b80c-3634032a3b94",
+    "kind": "state",
+    "computed_id": "sstix-observation--6f103a8b-effa-543d-b80c-3634032a3b94"
+   },
+   {
+    "id": "sstix-observation--b02ab174-79df-5750-8f00-f247cc0be595",
+    "kind": "metric",
+    "computed_id": "sstix-observation--b02ab174-79df-5750-8f00-f247cc0be595"
+   },
+   {
+    "id": "sstix-observation--7ff63dd0-15b7-55c8-8f6e-2fa12754ad12",
+    "kind": "state",
+    "computed_id": "sstix-observation--7ff63dd0-15b7-55c8-8f6e-2fa12754ad12"
+   },
+   {
+    "id": "sstix-observation--5a52bafe-797c-516f-8733-3e3068e08d4d",
+    "kind": "state",
+    "computed_id": "sstix-observation--5a52bafe-797c-516f-8733-3e3068e08d4d"
+   },
+   {
+    "id": "sstix-observation--aab967cb-a38a-572e-a8cd-52bde722515b",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--aab967cb-a38a-572e-a8cd-52bde722515b"
+   },
+   {
+    "id": "sstix-observation--f0d79bcd-44fd-5434-bf6c-cf6ba1c2acf7",
+    "kind": "state",
+    "computed_id": "sstix-observation--f0d79bcd-44fd-5434-bf6c-cf6ba1c2acf7"
+   },
+   {
+    "id": "sstix-observation--384969ba-63f9-588c-ab05-8b2dacc5fbe9",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--384969ba-63f9-588c-ab05-8b2dacc5fbe9"
+   },
+   {
+    "id": "sstix-observation--0ea5b038-b955-5f74-a225-a8fd9f28736a",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--0ea5b038-b955-5f74-a225-a8fd9f28736a"
+   },
+   {
+    "id": "sstix-observation--207036fc-31a1-5466-90f1-082b9433a498",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--207036fc-31a1-5466-90f1-082b9433a498"
+   },
+   {
+    "id": "sstix-observation--07e03a36-1372-5ffb-bf79-188557aa37be",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--07e03a36-1372-5ffb-bf79-188557aa37be"
+   },
+   {
+    "id": "sstix-observation--149a5388-c589-5ee9-9598-9863bee6e1a1",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--149a5388-c589-5ee9-9598-9863bee6e1a1"
+   },
+   {
+    "id": "sstix-observation--c8182829-b000-528f-972c-8b5bfd07cf81",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--c8182829-b000-528f-972c-8b5bfd07cf81"
+   },
+   {
+    "id": "sstix-observation--54290a70-7bba-55c5-bfaf-154d81c342d5",
+    "kind": "metric",
+    "computed_id": "sstix-observation--54290a70-7bba-55c5-bfaf-154d81c342d5"
+   }
+  ],
+  "authorization": [
+   {
+    "id": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--b0f4770e-b28c-5175-9507-d558acfa2eba"
+   },
+   {
+    "id": "sstix-observation--cd528f58-0f9b-5553-a222-af9e8e42404c",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--cd528f58-0f9b-5553-a222-af9e8e42404c"
+   }
+  ],
+  "fact-acceptance": [
+   {
+    "id": "sstix-observation--7ff63dd0-15b7-55c8-8f6e-2fa12754ad12",
+    "kind": "state",
+    "computed_id": "sstix-observation--7ff63dd0-15b7-55c8-8f6e-2fa12754ad12"
+   },
+   {
+    "id": "sstix-observation--5a52bafe-797c-516f-8733-3e3068e08d4d",
+    "kind": "state",
+    "computed_id": "sstix-observation--5a52bafe-797c-516f-8733-3e3068e08d4d"
+   },
+   {
+    "id": "sstix-observation--aab967cb-a38a-572e-a8cd-52bde722515b",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--aab967cb-a38a-572e-a8cd-52bde722515b"
+   },
+   {
+    "id": "sstix-observation--f0d79bcd-44fd-5434-bf6c-cf6ba1c2acf7",
+    "kind": "state",
+    "computed_id": "sstix-observation--f0d79bcd-44fd-5434-bf6c-cf6ba1c2acf7"
+   },
+   {
+    "id": "sstix-observation--384969ba-63f9-588c-ab05-8b2dacc5fbe9",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--384969ba-63f9-588c-ab05-8b2dacc5fbe9"
+   },
+   {
+    "id": "sstix-observation--0ea5b038-b955-5f74-a225-a8fd9f28736a",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--0ea5b038-b955-5f74-a225-a8fd9f28736a"
+   },
+   {
+    "id": "sstix-observation--207036fc-31a1-5466-90f1-082b9433a498",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--207036fc-31a1-5466-90f1-082b9433a498"
+   },
+   {
+    "id": "sstix-observation--07e03a36-1372-5ffb-bf79-188557aa37be",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--07e03a36-1372-5ffb-bf79-188557aa37be"
+   },
+   {
+    "id": "sstix-observation--149a5388-c589-5ee9-9598-9863bee6e1a1",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--149a5388-c589-5ee9-9598-9863bee6e1a1"
+   },
+   {
+    "id": "sstix-observation--c8182829-b000-528f-972c-8b5bfd07cf81",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--c8182829-b000-528f-972c-8b5bfd07cf81"
+   },
+   {
+    "id": "sstix-observation--54290a70-7bba-55c5-bfaf-154d81c342d5",
+    "kind": "metric",
+    "computed_id": "sstix-observation--54290a70-7bba-55c5-bfaf-154d81c342d5"
+   }
+  ],
+  "generic-service": [
+   {
+    "id": "sstix-observation--532d9003-5304-5d7c-8338-d17240da04ce",
+    "kind": "metric",
+    "computed_id": "sstix-observation--532d9003-5304-5d7c-8338-d17240da04ce"
+   },
+   {
+    "id": "sstix-observation--33eb1639-dd6e-5dd4-bb12-09badb8629fd",
+    "kind": "metric",
+    "computed_id": "sstix-observation--33eb1639-dd6e-5dd4-bb12-09badb8629fd"
+   },
+   {
+    "id": "sstix-observation--0391f53b-1982-5712-8f67-e79c6e722f5f",
+    "kind": "metric",
+    "computed_id": "sstix-observation--0391f53b-1982-5712-8f67-e79c6e722f5f"
+   }
+  ],
+  "rrc-storm": [
+   {
+    "id": "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced",
+    "kind": "metric",
+    "computed_id": "sstix-observation--43592ea5-cd73-5499-b262-32a5a60b8ced"
+   },
+   {
+    "id": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d",
+    "kind": "metric",
+    "computed_id": "sstix-observation--5dc3d3fd-8d9c-5131-a6df-99acc279987d"
+   },
+   {
+    "id": "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3",
+    "kind": "metric",
+    "computed_id": "sstix-observation--7f6e38a3-964a-5dd4-ab02-8bc09a210dc3"
+   },
+   {
+    "id": "sstix-observation--808e336b-144c-5644-8130-9b248751bd7d",
+    "kind": "metric",
+    "computed_id": "sstix-observation--808e336b-144c-5644-8130-9b248751bd7d"
+   },
+   {
+    "id": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf"
+   },
+   {
+    "id": "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--cc369adc-8096-5204-adc9-3f3639249901"
+   },
+   {
+    "id": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b"
+   },
+   {
+    "id": "sstix-observation--c2facd3e-ed5e-5078-841a-9088f5d03771",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--c2facd3e-ed5e-5078-841a-9088f5d03771"
+   },
+   {
+    "id": "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381"
+   },
+   {
+    "id": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--9dc7a448-ee4f-5d4a-b9b1-43f94c559c1d"
+   },
+   {
+    "id": "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e",
+    "kind": "metric",
+    "computed_id": "sstix-observation--ebc5e616-89ae-5120-93c1-f04ef011de1e"
+   },
+   {
+    "id": "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4",
+    "kind": "metric",
+    "computed_id": "sstix-observation--53c59e1c-9d3b-5b0e-915c-f4e578775de4"
+   },
+   {
+    "id": "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be",
+    "kind": "occurrence",
+    "computed_id": "sstix-observation--30d55a27-0172-58fc-8f25-3eebea49a5be"
+   }
+  ]
+ },
+ "cases": {
+  "new": {
+   "purpose": "A new observation: stored under its computed ID.",
+   "object": {
+    "type": "sstix-observation",
+    "spec_version": "2.1",
+    "id": "sstix-observation--89a5ef41-943e-56dd-8144-9d90b336db9c",
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:a",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 100,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    }
+   },
+   "computed_id": "sstix-observation--89a5ef41-943e-56dd-8144-9d90b336db9c",
+   "expected": "stored",
+   "error": null
+  },
+  "same-again": {
+   "purpose": "The same observation again, key order reversed: nothing of its content changes.",
+   "object": {
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 100,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:a",
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "id": "sstix-observation--89a5ef41-943e-56dd-8144-9d90b336db9c",
+    "spec_version": "2.1",
+    "type": "sstix-observation"
+   },
+   "computed_id": "sstix-observation--89a5ef41-943e-56dd-8144-9d90b336db9c",
+   "expected": "unchanged",
+   "error": null
+  },
+  "same-id-other-content": {
+   "purpose": "The same identity properties, so the same ID, and another metric value: rejected, the stored observation is kept.",
+   "object": {
+    "type": "sstix-observation",
+    "spec_version": "2.1",
+    "id": "sstix-observation--89a5ef41-943e-56dd-8144-9d90b336db9c",
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:a",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 101,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    }
+   },
+   "computed_id": "sstix-observation--89a5ef41-943e-56dd-8144-9d90b336db9c",
+   "expected": "rejected",
+   "error": "SSTIX_OBSERVATION_CONFLICT"
+  },
+  "wrong-id": {
+   "purpose": "An observation that arrives under an ID that its identity properties do not give: rejected.",
+   "object": {
+    "type": "sstix-observation",
+    "spec_version": "2.1",
+    "id": "sstix-observation--89a5ef41-943e-56dd-8144-9d90b336db9c",
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:b",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 100,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    }
+   },
+   "computed_id": "sstix-observation--fbf4972d-f645-5719-8f15-278eb6ad4498",
+   "expected": "rejected",
+   "error": "SSTIX_OBSERVATION_ID_MISMATCH"
+  },
+  "invalid-unknown-property": {
+   "purpose": "A property that the JSON Schema of E03 does not declare: rejected.",
+   "object": {
+    "type": "sstix-observation",
+    "spec_version": "2.1",
+    "id": "sstix-observation--2d6b142b-9075-5632-9109-61fc4aa3e1d6",
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:c",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 100,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "severity": "high"
+   },
+   "computed_id": "sstix-observation--2d6b142b-9075-5632-9109-61fc4aa3e1d6",
+   "expected": "rejected",
+   "error": "FUNCTIONAL_ERROR"
+  },
+  "invalid-no-evidence": {
+   "purpose": "No evidence_ref, which the JSON Schema of E03 requires: rejected.",
+   "object": {
+    "type": "sstix-observation",
+    "spec_version": "2.1",
+    "id": "sstix-observation--4ce83c35-acf8-5249-9a2c-df5a06db77e0",
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:d",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 100,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    }
+   },
+   "computed_id": "sstix-observation--4ce83c35-acf8-5249-9a2c-df5a06db77e0",
+   "expected": "rejected",
+   "error": "FUNCTIONAL_ERROR"
+  },
+  "invalid-two-payloads": {
+   "purpose": "Both a metric and a state: the JSON Schema of E03 accepts exactly one payload. Rejected.",
+   "object": {
+    "type": "sstix-observation",
+    "spec_version": "2.1",
+    "id": "sstix-observation--f2a52732-7295-516d-b48d-dd39642a2a71",
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:e",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 100,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "state": {
+     "item_code": "urn:sstix:example:0.1.1:item_code:queue-limit",
+     "current_value": {
+      "value_kind": "scalar",
+      "scalar_type": "integer",
+      "value": 3
+     }
+    }
+   },
+   "computed_id": "sstix-observation--f2a52732-7295-516d-b48d-dd39642a2a71",
+   "expected": "rejected",
+   "error": "FUNCTIONAL_ERROR"
+  },
+  "for-flag-off": {
+   "purpose": "A second new observation, stored with the flag on before the instance is restarted with the flag off.",
+   "object": {
+    "type": "sstix-observation",
+    "spec_version": "2.1",
+    "id": "sstix-observation--848a810e-b250-53f9-b285-32e273e03da6",
+    "extensions": {
+     "extension-definition--fc5590d2-8f62-4913-885d-5fa6755ce499": {
+      "extension_type": "new-sco"
+     }
+    },
+    "source_key": {
+     "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+     "source_revision": "constructed-r2",
+     "locator_scheme": "json-pointer",
+     "record_locator": "/records/counter-normal"
+    },
+    "projection_key": "urn:sstix:example:0.1.1:projection:opencti-step-4:f",
+    "interpretation_version": "0.1.1-constructed-r2",
+    "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "source_times": [
+     {
+      "role": "measurement-window",
+      "extent": "interval",
+      "anchor": "start",
+      "start_status": "known",
+      "raw_start": "2026-11-17T10:00:00Z",
+      "format": "iso8601",
+      "basis": "utc",
+      "end_status": "known",
+      "raw_end": "2026-11-17T10:00:10Z",
+      "utc_start": "2026-11-17T10:00:00Z",
+      "utc_end": "2026-11-17T10:00:10Z"
+     }
+    ],
+    "participants": [
+     {
+      "role": "affected",
+      "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+     },
+     {
+      "role": "observer",
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     }
+    ],
+    "observed_identifiers": [
+     {
+      "identifier_kind": "ue-local",
+      "identifier_value": "17",
+      "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+      "scope_type": "run",
+      "scope_contexts": [
+       {
+        "kind": "run",
+        "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+       }
+      ],
+      "temporary": "unknown",
+      "instance_specific": "unknown",
+      "validity_status": "unknown",
+      "evidence_ref": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5"
+     }
+    ],
+    "context": {
+     "domain": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "radio",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "layer": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "RRC signalling",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "measurement_point": {
+      "resource_ref": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a"
+     },
+     "interface_kind": "class",
+     "interface": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "synthetic control interface",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "plane": {
+      "presence": "present",
+      "meaning_status": "documented",
+      "raw_value": "control",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    },
+    "metric": {
+     "metric_code": "rrc-request-count",
+     "availability": "available",
+     "value": 100,
+     "unit_status": "known",
+     "unit": "count",
+     "count_basis": "event",
+     "quality": {
+      "presence": "absent"
+     },
+     "production_interval": {
+      "value_status": "known",
+      "value": 1,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     },
+     "reporting_interval": {
+      "value_status": "known",
+      "value": 15,
+      "unit_status": "known",
+      "unit": "second",
+      "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     }
+    }
+   },
+   "computed_id": "sstix-observation--848a810e-b250-53f9-b285-32e273e03da6",
+   "expected": "stored",
+   "error": null
+  }
+ }
+}

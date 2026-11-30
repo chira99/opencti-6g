@@ -1,4 +1,4 @@
-import { STIX_EXT_SSTIX_E01 } from './sstix-constants';
+import { STIX_EXT_SSTIX_E01, STIX_TYPE_SSTIX_OBSERVATION } from './sstix-constants';
 
 // The identity recipes of an E01 note use its created_by_ref and its object_refs as the
 // producer sent them. A bundle splitter removes the references it cannot order (unknown
@@ -33,4 +33,14 @@ export const captureSstixReceived = (stixObject: Record<string, any>): void => {
     received.object_refs = [...stixObject.object_refs];
   }
   stixObject[SSTIX_RECEIVED_KEY] = received;
+};
+
+// An sstix-observation is stored and returned as its producer sent it. A bundle splitter
+// must not follow the references in it, nor blank or prune them (it would blank
+// evidence_ref whenever the note it names sorts after the observation). The markings are
+// the one exception: they are the platform's own, like on any object.
+// The same rule is in pycti/utils/sstix.py (is_sstix_body_key).
+const SSTIX_OBSERVATION_SPLITTER_KEYS = ['object_marking_refs'];
+export const isSstixBodyKey = (stixObject: Record<string, any>, key: string): boolean => {
+  return stixObject.type === STIX_TYPE_SSTIX_OBSERVATION && !SSTIX_OBSERVATION_SPLITTER_KEYS.includes(key);
 };

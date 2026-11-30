@@ -98,3 +98,171 @@ extend type Note {
   x_sstix_object_refs: [String!] @ff(flags: ["SSTIX"], softFail: true)
   x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
 }
+
+# The sstix-observation type (E03), an observable.
+#
+# The type is in the schema whatever the SSTIX flag says. Its fields are the fields of
+# every observable, copied from a stock observable type, and the read-only SSTIX fields.
+# x_sstix_e03 is the observation without type, id, spec_version, extensions and
+# object_marking_refs, as its producer sent it.
+type SstixObservation implements BasicObject & StixObject & StixCoreObject & StixCyberObservable {
+  id: ID! # internal_id
+  standard_id: String!
+  entity_type: String!
+  parent_types: [String!]!
+  metrics:[Metric]
+  # StixObject
+  representative: Representative!
+  x_opencti_stix_ids: [StixId]
+  is_inferred: Boolean!
+  spec_version: String!
+  created_at: DateTime!
+  updated_at: DateTime!
+  x_opencti_modified_at: DateTime
+  refreshed_at: DateTime
+  draftVersion: DraftVersion
+  # inferences
+  x_opencti_inferences: [Inference]
+  # StixCoreObject
+  createdBy: Identity
+  currentUserAccessRight: String
+  numberOfConnectedElement: Int!
+  objectMarking: [MarkingDefinition!]
+  objectOrganization: [Organization!]
+  objectLabel: [Label!]
+  externalReferences(first: Int): ExternalReferenceConnection
+  containersNumber: Number
+  containers(first: Int, entityTypes: [String!], elementId: [String]): ContainerConnection
+  reports(first: Int): ReportConnection
+  notes(first: Int): NoteConnection
+  opinions(first: Int): OpinionConnection
+  observedData(first: Int): ObservedDataConnection
+  groupings(first: Int): GroupingConnection
+  cases(first: Int): CaseConnection
+  stixCoreRelationships(
+    first: Int
+    after: ID
+    orderBy: StixCoreRelationshipsOrdering
+    orderMode: OrderingMode
+    fromId: StixRef
+    toId: StixRef
+    fromTypes: [String]
+    toTypes: [String]
+    relationship_type: String
+    startTimeStart: DateTime
+    startTimeStop: DateTime
+    stopTimeStart: DateTime
+    stopTimeStop: DateTime
+    firstSeenStart: DateTime
+    firstSeenStop: DateTime
+    lastSeenStart: DateTime
+    lastSeenStop: DateTime
+    confidences: [Int]
+    search: String
+    filters: FilterGroup
+    filterMode: FilterMode
+  ): StixCoreRelationshipConnection
+  stixCoreObjectsDistribution(
+    relationship_type: [String]
+    toTypes: [String]
+    field: String!
+    startDate: DateTime
+    endDate: DateTime
+    dateAttribute: String
+    operation: StatsOperation!
+    limit: Int
+    order: String
+    types: [String]
+    filters: FilterGroup
+    filterMode: FilterMode
+    search: String
+  ): [Distribution] @auth(for: [KNOWLEDGE, EXPLORE])
+  stixCoreRelationshipsDistribution(
+    field: String!
+    operation: StatsOperation!
+    startDate: DateTime
+    endDate: DateTime
+    dateAttribute: String
+    isTo: Boolean
+    limit: Int
+    order: String
+    elementWithTargetTypes: [String]
+    fromId: [String]
+    fromRole: String
+    fromTypes: [String]
+    toId: [String]
+    toRole: String
+    toTypes: [String]
+    relationship_type: [String]
+    confidences: [Int]
+    search: String
+    filters: FilterGroup
+    filterMode: FilterMode
+  ): [Distribution] @auth(for: [KNOWLEDGE, EXPLORE])
+  opinions_metrics: OpinionsMetrics
+  # StixCyberObservable
+  x_opencti_score: Int
+  x_opencti_description: String
+  observable_value: String!
+  indicators(first: Int): IndicatorConnection
+  # SstixObservation
+  x_sstix_id: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e03: JSON @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_source_namespace: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_source_revision: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_locator_scheme: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_record_locator: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_projection_key: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_interpretation_version: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_payload_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_code: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_metric_value: Float @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_time_start: DateTime @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_time_end: DateTime @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_display: String @ff(flags: ["SSTIX"], softFail: true)
+  # Technical
+  creators: [Creator!]
+  toStix(version: Version): String
+  importFiles(
+    first: Int
+    prefixMimeType: String
+    after: ID
+    orderBy: FileOrdering
+    orderMode: OrderingMode
+    search: String
+    filters: FilterGroup
+  ): FileConnection
+  pendingFiles(
+    first: Int
+    after: ID
+    orderBy: FileOrdering
+    orderMode: OrderingMode
+    search: String
+    filters: FilterGroup
+  ): FileConnection
+  exportFiles(first: Int): FileConnection
+  editContext: [EditUserContext!]
+  connectors(onlyAlive: Boolean): [Connector]
+  jobs(first: Int): [Work]
+}
+
+extend union StixObjectOrStixRelationshipOrCreator = SstixObservation
+extend union StixObjectOrStixRelationship = SstixObservation
+extend union StixCoreObjectOrStixCoreRelationship = SstixObservation
+
+# x_sstix_e03 is the whole sstix-observation object as its producer sent it. Its ID must be
+# the one that its source_key, projection_key and interpretation_version give. A stored
+# observation is never changed: the same object again changes nothing of its content,
+# and another object under the same ID is refused.
+input SstixObservationAddInput {
+  x_sstix_e03: JSON!
+  objectMarking: [String]
+  objectLabel: [String]
+  objectOrganization: [String]
+  externalReferences: [String]
+  update: Boolean
+}
+
+extend type Mutation {
+  sstixObservationAdd(input: SstixObservationAddInput!): SstixObservation @auth(for: [KNOWLEDGE_KNUPDATE])
+}

@@ -182,7 +182,7 @@ class TestSstixE01Helpers:
 class TestSstixE01Splitter:
     def test_splitter_keeps_the_received_references_of_an_sstix_note(self):
         result = split(bundle(note()), cleanup=True)[NOTE_ID]
-        # The splitter drops what it cannot order: an unknown type and a missing object
+        # The splitter drops what it cannot order: here two objects missing from the bundle
         assert result["object_refs"] == [INFRASTRUCTURE, PRODUCER]
         assert result[SSTIX_RECEIVED_KEY] == {
             "created_by_ref": PRODUCER,

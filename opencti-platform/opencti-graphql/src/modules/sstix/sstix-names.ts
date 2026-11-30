@@ -24,11 +24,34 @@ export const SSTIX_E01_DERIVED_ATTRIBUTES = [
   'x_sstix_record_locator',
 ];
 
+// E03, the sstix-observation type. The entity type exists whatever the SSTIX flag says.
+export const ENTITY_TYPE_SSTIX_OBSERVATION = 'Sstix-Observation';
+// The observation without type, id, spec_version, extensions and object_marking_refs
+export const SSTIX_E03_ATTRIBUTE = 'x_sstix_e03';
+// Derived from the observation
+export const SSTIX_DISPLAY_ATTRIBUTE = 'x_sstix_display';
+export const SSTIX_E03_DERIVED_ATTRIBUTES = [
+  'x_sstix_source_namespace',
+  'x_sstix_source_revision',
+  'x_sstix_locator_scheme',
+  'x_sstix_record_locator',
+  'x_sstix_projection_key',
+  'x_sstix_interpretation_version',
+  'x_sstix_payload_kind',
+  'x_sstix_code',
+  'x_sstix_metric_value',
+  'x_sstix_time_start',
+  'x_sstix_time_end',
+  SSTIX_DISPLAY_ATTRIBUTE,
+];
+
 // Errors: the incoming object is rejected and nothing is stored or changed
 export const SSTIX_RESOURCE_BINDING_CONFLICT = 'SSTIX_RESOURCE_BINDING_CONFLICT';
 export const SSTIX_NOTE_ID_CONFLICT = 'SSTIX_NOTE_ID_CONFLICT';
 export const SSTIX_RECORD_KEY_CONFLICT = 'SSTIX_RECORD_KEY_CONFLICT';
 export const SSTIX_E01_KIND_CONFLICT = 'SSTIX_E01_KIND_CONFLICT';
+export const SSTIX_OBSERVATION_ID_MISMATCH = 'SSTIX_OBSERVATION_ID_MISMATCH';
+export const SSTIX_OBSERVATION_CONFLICT = 'SSTIX_OBSERVATION_CONFLICT';
 
 // Messages: the incoming object is accepted, and a part of it was not applied
 export const SSTIX_FIELD_CONFLICT = 'SSTIX_FIELD_CONFLICT';

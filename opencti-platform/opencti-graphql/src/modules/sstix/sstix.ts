@@ -1,12 +1,20 @@
 import { SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { registerStixRepresentativeConverter } from '../../database/stix-2-1-converter';
 import type { AttributeDefinition } from '../../schema/attribute-definition';
+import { ABSTRACT_STIX_CYBER_OBSERVABLE } from '../../schema/general';
+import { registerModelIdentifier } from '../../schema/identifier';
 import { schemaAttributesDefinition } from '../../schema/schema-attributes';
+import { schemaTypesDefinition } from '../../schema/schema-types';
 import { ENTITY_TYPE_CONTAINER_NOTE } from '../../schema/stixDomainObject';
 import { SSTIX_E02_ENTITY_TYPES } from './sstix-carrier';
+import { observationBodyOf, observationDisplay } from './sstix-e03';
 import {
+  ENTITY_TYPE_SSTIX_OBSERVATION,
   SSTIX_CREATED_BY_REF_ATTRIBUTE,
+  SSTIX_DISPLAY_ATTRIBUTE,
   SSTIX_E01_ATTRIBUTE,
   SSTIX_E02_ATTRIBUTE,
+  SSTIX_E03_ATTRIBUTE,
   SSTIX_ID_ATTRIBUTE,
   SSTIX_OBJECT_REFS_ATTRIBUTE,
   SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
@@ -236,3 +244,94 @@ const sstixE01Attributes: AttributeDefinition[] = [
 ];
 
 schemaAttributesDefinition.registerAttributes(ENTITY_TYPE_CONTAINER_NOTE, sstixE01Attributes);
+
+// The sstix-observation type (E03), an observable.
+//
+// The type is registered whatever the SSTIX flag says: an instance that stored
+// observations with the flag on must still know their type when it is started with the
+// flag off, or reading them would fail. The flag gates the attributes below and the write
+// path (sstix-carrier.ts), so with the flag off no observation can be stored and the
+// index mapping has no SSTIX field.
+schemaTypesDefinition.add(ABSTRACT_STIX_CYBER_OBSERVABLE, ENTITY_TYPE_SSTIX_OBSERVATION);
+
+// The ID of an observation is computed by the write path and held in x_sstix_id; the
+// platform's ID generation returns that value (generateStandardId).
+registerModelIdentifier({
+  definition: { [ENTITY_TYPE_SSTIX_OBSERVATION]: [{ src: SSTIX_ID_ATTRIBUTE }] },
+  resolvers: {},
+});
+
+// An observation is stored once and never changed, so no attribute takes part in an upsert.
+const observationAttribute = (name: string, label: string): AttributeDefinition => ({
+  name,
+  label,
+  type: 'string',
+  format: 'short',
+  mandatoryType: 'no',
+  editDefault: false,
+  multiple: false,
+  update: false,
+  upsert: false,
+  isFilterable: false,
+  featureFlag: SSTIX_FEATURE_FLAG,
+});
+const observationDateAttribute = (name: string, label: string): AttributeDefinition => ({
+  name,
+  label,
+  type: 'date',
+  mandatoryType: 'no',
+  editDefault: false,
+  multiple: false,
+  update: false,
+  upsert: false,
+  isFilterable: false,
+  featureFlag: SSTIX_FEATURE_FLAG,
+});
+const sstixE03Attributes: AttributeDefinition[] = [
+  sstixId,
+  {
+    name: SSTIX_E03_ATTRIBUTE,
+    label: 'SSTIX observation',
+    type: 'string',
+    format: 'json',
+    mandatoryType: 'no',
+    editDefault: false,
+    multiple: false,
+    update: false,
+    upsert: false,
+    isFilterable: false,
+    featureFlag: SSTIX_FEATURE_FLAG,
+  },
+  // Same names and labels as on a note: the same source key properties
+  observationAttribute('x_sstix_source_namespace', 'SSTIX source namespace'),
+  observationAttribute('x_sstix_record_locator', 'SSTIX record locator'),
+  observationAttribute('x_sstix_source_revision', 'SSTIX source revision'),
+  observationAttribute('x_sstix_locator_scheme', 'SSTIX locator scheme'),
+  observationAttribute('x_sstix_projection_key', 'SSTIX projection key'),
+  observationAttribute('x_sstix_interpretation_version', 'SSTIX interpretation version'),
+  observationAttribute('x_sstix_payload_kind', 'SSTIX payload kind'),
+  observationAttribute('x_sstix_code', 'SSTIX code'),
+  {
+    name: 'x_sstix_metric_value',
+    label: 'SSTIX metric value',
+    type: 'numeric',
+    precision: 'float',
+    mandatoryType: 'no',
+    editDefault: false,
+    multiple: false,
+    update: false,
+    upsert: false,
+    isFilterable: false,
+    featureFlag: SSTIX_FEATURE_FLAG,
+  },
+  observationDateAttribute('x_sstix_time_start', 'SSTIX time start'),
+  observationDateAttribute('x_sstix_time_end', 'SSTIX time end'),
+  observationAttribute(SSTIX_DISPLAY_ATTRIBUTE, 'SSTIX display value'),
+];
+
+schemaAttributesDefinition.registerAttributes(ENTITY_TYPE_SSTIX_OBSERVATION, sstixE03Attributes);
+
+// What an exported observation is called in an event or a notification
+registerStixRepresentativeConverter(ENTITY_TYPE_SSTIX_OBSERVATION, (stix: Record<string, any>) => {
+  return observationDisplay(observationBodyOf(stix)) ?? stix.id ?? 'Unknown';
+});

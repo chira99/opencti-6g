@@ -69,6 +69,7 @@ class StixCyberObservableTypes(CaseInsensitiveEnum):
     IMEI = "IMEI"
     ICCID = "ICCID"
     IMSI = "IMSI"
+    SSTIX_OBSERVATION = "Sstix-Observation"
 
 
 class IdentityTypes(CaseInsensitiveEnum):

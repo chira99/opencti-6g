@@ -13,24 +13,29 @@ import { ENTITY_TYPE_IDENTITY_ORGANIZATION } from '../organization/organization-
 import { canonicalJson } from './sstix-canonical';
 import { computeResourceIds, deriveE02Attributes, mergeE02Payloads, type SstixE02Conflict, type SstixE02Payload } from './sstix-e02';
 import {
+  ENTITY_TYPE_SSTIX_OBSERVATION,
   hasValue,
   SSTIX_CREATED_BY_REF_ATTRIBUTE,
   SSTIX_E01_ATTRIBUTE,
   SSTIX_E02_ATTRIBUTE,
+  SSTIX_E03_ATTRIBUTE,
   SSTIX_FIELD_CONFLICT,
   SSTIX_ID_ATTRIBUTE,
   SSTIX_NOTE_ID_CONFLICT,
   SSTIX_OBJECT_REFS_ATTRIBUTE,
+  SSTIX_OBSERVATION_CONFLICT,
   SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
   SSTIX_RESOURCE_BINDING_CONFLICT,
   toTime,
 } from './sstix-names';
 import { assertNoteMatch, prepareNoteCreateInput, prepareNoteUpsertPatch } from './sstix-note';
+import { assertObservationMatch, prepareObservationCreateInput, prepareObservationUpsertPatch } from './sstix-observation';
 import { assertSstixPayload } from './sstix-validation';
 import { reportSstixWorkMessage } from './sstix-work';
 
 // Write path of SSTIX carriers: how an incoming payload becomes stored attributes and
-// identifiers. E02 (infrastructure, identity) is handled here, E01 (note) in sstix-note.ts.
+// identifiers. E02 (infrastructure, identity) is handled here, E01 (note) in sstix-note.ts
+// and E03 (the sstix-observation type) in sstix-observation.ts.
 // Three entry points are called from the platform's own code:
 //   prepareSstixCreateInput - on every creation, before the platform looks for an existing object
 //   assertSstixSingleMatch  - when existing objects were found, before the platform merges anything
@@ -53,7 +58,7 @@ export const SSTIX_E02_ENTITY_TYPES: Record<string, string> = {
 };
 
 export const hasSstixContent = (input: Record<string, any> | undefined | null): boolean => {
-  return hasValue(input?.[SSTIX_E02_ATTRIBUTE]) || hasValue(input?.[SSTIX_E01_ATTRIBUTE]);
+  return hasValue(input?.[SSTIX_E02_ATTRIBUTE]) || hasValue(input?.[SSTIX_E01_ATTRIBUTE]) || hasValue(input?.[SSTIX_E03_ATTRIBUTE]);
 };
 
 const readE02Payload = (raw: unknown): SstixE02Payload => {
@@ -80,11 +85,21 @@ export const prepareSstixCreateInput = (type: string, input: Record<string, any>
   if (!hasE01 && (hasValue(input[SSTIX_CREATED_BY_REF_ATTRIBUTE]) || hasValue(input[SSTIX_OBJECT_REFS_ATTRIBUTE]))) {
     throw FunctionalError(`${SSTIX_CREATED_BY_REF_ATTRIBUTE} and ${SSTIX_OBJECT_REFS_ATTRIBUTE} are accepted only together with ${SSTIX_E01_ATTRIBUTE}`, { type });
   }
-  if (!hasE01 && !hasE02) {
+  const isObservation = type === ENTITY_TYPE_SSTIX_OBSERVATION;
+  if (!isObservation && hasValue(input[SSTIX_E03_ATTRIBUTE])) {
+    throw FunctionalError(`${SSTIX_E03_ATTRIBUTE} is accepted on an sstix-observation only`, { type });
+  }
+  if (!hasE01 && !hasE02 && !isObservation) {
     return input;
   }
   if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
     throw UnsupportedError('Feature is disabled', { flag: SSTIX_FEATURE_FLAG });
+  }
+  if (isObservation) {
+    if (hasE01 || hasE02) {
+      throw FunctionalError('An sstix-observation carries neither E01 nor E02', { type });
+    }
+    return prepareObservationCreateInput(input);
   }
   if (hasE01) {
     if (type !== ENTITY_TYPE_CONTAINER_NOTE || hasE02) {
@@ -134,12 +149,17 @@ export const prepareSstixCreateInput = (type: string, input: Record<string, any>
 // SSTIX content is rejected too when one of its matches carries SSTIX content. This is
 // the one place where a plain object does not follow the platform's own behaviour, and
 // it applies only while the SSTIX flag is on.
-// An incoming E01 note that matches one stored SSTIX note is checked against it.
+// An incoming E01 note that matches one stored SSTIX note is checked against it, and so
+// is an incoming observation that matches a stored one.
 export const assertSstixSingleMatch = (input: Record<string, any>, matches: Array<Record<string, any>>): void => {
   const isNote = matches[0]?.entity_type === ENTITY_TYPE_CONTAINER_NOTE;
+  const isObservation = matches[0]?.entity_type === ENTITY_TYPE_SSTIX_OBSERVATION;
   if (matches.length < 2) {
     if (isNote && matches.length === 1 && hasValue(input[SSTIX_E01_ATTRIBUTE])) {
       assertNoteMatch(input, matches[0]);
+    }
+    if (isObservation && matches.length === 1) {
+      assertObservationMatch(input, matches[0]);
     }
     return;
   }
@@ -149,10 +169,15 @@ export const assertSstixSingleMatch = (input: Record<string, any>, matches: Arra
       return;
     }
   }
-  const name = isNote ? SSTIX_NOTE_ID_CONFLICT : SSTIX_RESOURCE_BINDING_CONFLICT;
+  let name = isNote ? SSTIX_NOTE_ID_CONFLICT : SSTIX_RESOURCE_BINDING_CONFLICT;
+  let kind = isNote ? 'note' : 'resource';
+  if (isObservation) {
+    name = SSTIX_OBSERVATION_CONFLICT;
+    kind = 'observation';
+  }
   const matchingIds = matches.map((match) => match.standard_id);
   const incomingId = input.stix_id ?? input[SSTIX_ID_ATTRIBUTE];
-  const message = `${name}: incoming ${isNote ? 'note' : 'resource'} ${incomingId} matches ${matches.length} stored objects (${matchingIds.join(', ')}). `
+  const message = `${name}: incoming ${kind} ${incomingId} matches ${matches.length} stored objects (${matchingIds.join(', ')}). `
     + 'Nothing was merged and no stored object was changed.';
   throw error(name, message, {
     http_status: 400,
@@ -185,6 +210,9 @@ export const prepareSstixUpsertPatch = async (
 ): Promise<Record<string, any>> => {
   if (type === ENTITY_TYPE_CONTAINER_NOTE) {
     return prepareNoteUpsertPatch(context, user, resolvedElement, updatePatch, confidenceForUpsert);
+  }
+  if (type === ENTITY_TYPE_SSTIX_OBSERVATION) {
+    return prepareObservationUpsertPatch(updatePatch);
   }
   if (!hasValue(updatePatch[SSTIX_E02_ATTRIBUTE])) {
     return updatePatch;

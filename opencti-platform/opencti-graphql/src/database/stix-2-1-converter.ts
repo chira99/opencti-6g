@@ -127,7 +127,8 @@ import { assertType, cleanObject, convertObjectReferences, convertToStixDate, is
 import { type StoreRelationPir } from '../modules/pir/pir-types';
 import { pushAll } from '../utils/arrayUtil';
 import { flattenCustomFieldValuesForStix } from '../modules/customField/custom-field-stix-utils';
-import { sstixStixExtensions } from '../modules/sstix/sstix-export';
+import { sstixObservationToStix, sstixStixExtensions } from '../modules/sstix/sstix-export';
+import { ENTITY_TYPE_SSTIX_OBSERVATION } from '../modules/sstix/sstix-names';
 
 export const isTrustedStixId = (stixId: string): boolean => {
   const segments = stixId.split('--');
@@ -1718,6 +1719,10 @@ const convertToStix_2_1 = (instance: StoreCommon): S.StixObject => {
     }
     if (ENTITY_AI_PROMPT === type) {
       return convertAIPromptToStix(cyber, type);
+    }
+    if (ENTITY_TYPE_SSTIX_OBSERVATION === type) {
+      // The stored body of an sstix-observation, on the object built for any observable
+      return sstixObservationToStix(buildStixCyberObservable(cyber), cyber);
     }
     // No converter_2_1 found
     throw UnsupportedError(`No observable converter available for ${type}`);

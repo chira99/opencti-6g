@@ -78,8 +78,10 @@ describe('SSTIX received references through the platform bundle splitter', () =>
         if (out?.object_refs.length !== object.object_refs.length) {
           pruned += 1;
         }
-        // The splitter cannot order an observation, so the reference is gone from the native list
-        expect(out?.object_refs.some((ref: string) => ref.startsWith(`${STIX_TYPE_SSTIX_OBSERVATION}--`)), `${name} ${object.id}`).toBe(false);
+        // An observation is a type the splitter knows, and nothing in its body is followed,
+        // so it never depends on the note: every reference to one stays in the native list
+        const isObservationRef = (ref: string) => ref.startsWith(`${STIX_TYPE_SSTIX_OBSERVATION}--`);
+        expect(new Set(out?.object_refs.filter(isObservationRef)), `${name} ${object.id}`).toEqual(new Set(object.object_refs.filter(isObservationRef)));
       });
     });
     expect(notes).toEqual(260);
@@ -92,5 +94,39 @@ describe('SSTIX received references through the platform bundle splitter', () =>
     split(objects).forEach((object) => {
       expect(SSTIX_RECEIVED_KEY in object, object.id).toBe(false);
     });
+  });
+});
+
+describe('SSTIX observation through the platform bundle splitter', () => {
+  it('should leave the body of every packaged observation as received', () => {
+    let observations = 0;
+    SSTIX_FIXTURE_NAMES.forEach((name) => {
+      const objects = loadSstixFixture(name);
+      const result = split(objects);
+      objects.filter((object) => object.type === STIX_TYPE_SSTIX_OBSERVATION).forEach((object) => {
+        observations += 1;
+        const { nb_deps: _deps, ...out } = result.get(object.id) as Record<string, any>;
+        expect(out, `${name} ${object.id}`).toEqual(object);
+        expect(out.evidence_ref, `${name} ${object.id}`).toEqual(object.evidence_ref);
+      });
+    });
+    expect(observations).toEqual(60);
+  });
+
+  it('should keep references in the body that name a missing or an unknown object', () => {
+    const [observation] = loadSstixFixture('rrc-storm').filter((object) => object.type === STIX_TYPE_SSTIX_OBSERVATION);
+    const alone = { ...structuredClone(observation), other_refs: ['x-unknown--1', observation.id], some_ref: observation.id };
+    const { nb_deps: deps, ...out } = split([alone]).get(observation.id) as Record<string, any>;
+    expect(out).toEqual(alone);
+    expect(deps).toEqual(1);
+  });
+
+  it('should still handle the markings of an observation like on any object', () => {
+    const [observation] = loadSstixFixture('rrc-storm').filter((object) => object.type === STIX_TYPE_SSTIX_OBSERVATION);
+    const marking = { type: 'marking-definition', id: 'marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9', name: 'TLP:CLEAR' } as StixLikeObject;
+    const marked = { ...structuredClone(observation), object_marking_refs: [marking.id, 'x-unknown--1'] };
+    const result = split([marked, marking]);
+    expect(result.get(observation.id)?.object_marking_refs).toEqual([marking.id]);
+    expect(result.get(observation.id)?.nb_deps).toBeGreaterThan(result.get(marking.id)?.nb_deps);
   });
 });

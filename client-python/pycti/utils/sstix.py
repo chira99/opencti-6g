@@ -12,6 +12,9 @@ STIX_EXT_SSTIX_E01: str = "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd
 # E02: SSTIX resource description on an infrastructure or an identity
 STIX_EXT_SSTIX_E02: str = "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e"
 
+# E03: the sstix-observation type, an observable of its own
+SSTIX_OBSERVATION_TYPE: str = "sstix-observation"
+
 # Property that carries ``created_by_ref`` and ``object_refs`` of an SSTIX note as
 # its producer sent them, from the bundle splitter to the note import. The name has
 # no ``x_`` prefix and no ``_ref`` or ``_refs`` suffix on purpose: such properties are
@@ -99,3 +102,116 @@ def get_sstix_note_inputs(stix_object: dict) -> dict:
         "x_sstix_created_by_ref": received.get("created_by_ref"),
         "x_sstix_object_refs": received.get("object_refs", []),
     }
+
+
+# Properties of an sstix-observation that the bundle splitter and the import handle
+# like on any other object. Everything else is its body.
+_SSTIX_OBSERVATION_PLATFORM_KEYS = ("object_marking_refs",)
+# Properties that the import path adds to an object while it travels
+_TRANSPORT_KEYS = ("nb_deps", "opencti_upsert_operations", SSTIX_RECEIVED_KEY)
+_TRANSPORT_PREFIX = "x_opencti_"
+
+
+def is_sstix_observation(stix_object: dict) -> bool:
+    """Tell whether a STIX object is an sstix-observation.
+
+    :param stix_object: the STIX object
+    :type stix_object: dict
+    :return: True for an object of type ``sstix-observation``
+    :rtype: bool
+    """
+    return stix_object.get("type") == SSTIX_OBSERVATION_TYPE
+
+
+def is_sstix_body_key(stix_object: dict, key: str) -> bool:
+    """Tell whether a property belongs to the body of an sstix-observation.
+
+    The platform stores and returns an sstix-observation as its producer sent it.
+    The bundle splitter must not follow the references in it, nor blank or prune
+    them (it would blank ``evidence_ref`` whenever the note it names sorts after the
+    observation). The markings are the one exception: they belong to the platform,
+    like on any object.
+
+    The same rule is in the splitter of the platform (isSstixBodyKey).
+
+    :param stix_object: the STIX object
+    :type stix_object: dict
+    :param key: name of one of its properties
+    :type key: str
+    :return: True when the object is an sstix-observation and the property is not
+        one that the platform handles itself
+    :rtype: bool
+    """
+    return (
+        is_sstix_observation(stix_object)
+        and key not in _SSTIX_OBSERVATION_PLATFORM_KEYS
+    )
+
+
+def get_sstix_observation_object(stix_object: dict) -> dict:
+    """Return an sstix-observation as its producer sent it.
+
+    The properties that the import path added while the object travelled are left
+    out, and so are the markings: they are sent to the platform as resolved markings,
+    and the splitter may have pruned the list.
+
+    :param stix_object: the STIX object as the import holds it
+    :type stix_object: dict
+    :return: the object to send to the platform, which checks it and computes its ID
+    :rtype: dict
+    """
+    return {
+        key: value
+        for key, value in stix_object.items()
+        if key not in _TRANSPORT_KEYS
+        and key not in _SSTIX_OBSERVATION_PLATFORM_KEYS
+        and not key.startswith(_TRANSPORT_PREFIX)
+    }
+
+
+def create_sstix_observation(opencti: Any, stix_object: dict, **kwargs) -> dict:
+    """Store an sstix-observation through the mutation the platform has for it.
+
+    The platform refuses an observation whose ID is not the one its identity
+    properties give, and one that has the ID of a stored observation and other
+    content. The same observation again changes nothing of its content.
+
+    :param opencti: the API client
+    :type opencti: OpenCTIApiClient
+    :param stix_object: the sstix-observation object
+    :type stix_object: dict
+    :param objectMarking: (optional) IDs of the marking definitions
+    :type objectMarking: list
+    :param objectLabel: (optional) IDs of the labels
+    :type objectLabel: list
+    :param externalReferences: (optional) IDs of the external references
+    :type externalReferences: list
+    :param objectOrganization: (optional) IDs of the organizations it is shared with
+    :type objectOrganization: list
+    :param update: (optional) the update flag of the import
+    :type update: bool
+    :return: ``id``, ``standard_id`` and ``entity_type`` of the stored observation
+    :rtype: dict
+    """
+    query = """
+        mutation SstixObservationAdd($input: SstixObservationAddInput!) {
+            sstixObservationAdd(input: $input) {
+                id
+                standard_id
+                entity_type
+                parent_types
+            }
+        }
+    """
+    variables = {
+        "input": {
+            "x_sstix_e03": get_sstix_observation_object(stix_object),
+            "objectMarking": kwargs.get("objectMarking", None),
+            "objectLabel": kwargs.get("objectLabel", None),
+            "externalReferences": kwargs.get("externalReferences", None),
+            "objectOrganization": kwargs.get("objectOrganization", None),
+            "update": kwargs.get("update", False),
+        }
+    }
+    result = opencti.query(query, variables)
+    return result["data"]["sstixObservationAdd"]

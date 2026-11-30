@@ -8,12 +8,15 @@ Backend support for SSTIX 0.1.1 (three STIX 2.1 extensions for telecom CTI):
 | E02 | Scoped resource identifiers | `infrastructure`, `identity` |
 | E03 | Source-recorded observations | new SCO `sstix-observation` |
 
-Everything is behind the feature flag `SSTIX` (`SSTIX_FEATURE_FLAG` in `src/config/conf.js`).
-The flag is on by default in this fork. Switch it off with
-`APP__DISABLED_DEV_FEATURES='["SSTIX"]'`.
+Everything is behind the feature flag `SSTIX` (`SSTIX_FEATURE_FLAG` in `src/config/conf.js`),
+with one exception: the entity type `Sstix-Observation` is registered whatever the flag
+says (see E03 below). The flag is on by default in this fork. Switch it off with
+`APP__DISABLED_DEV_FEATURES='["SSTIX"]'`. The flag is a development aid. Turning it off
+on an instance that already holds SSTIX data is not supported, apart from not failing as
+a whole.
 
-Implemented so far: E02 and E01. E03, the SSTIX relationship types, payload references and
-whole-bundle export are not implemented yet.
+Implemented so far: E02, E01 and E03. The SSTIX relationship types, references inside a
+payload and whole-bundle export are not implemented yet.
 
 ## Files
 
@@ -27,13 +30,16 @@ whole-bundle export are not implemented yet.
 | `sstix-names.ts` | Names of the internal attributes, of the errors and of the work messages |
 | `sstix-e02.ts` | E02 rules as pure functions: resource IDs, derived attributes, merge of two descriptions |
 | `sstix-e01.ts` | E01 rules as pure functions: kind, note ID, derived attributes |
+| `sstix-e03.ts` | E03 rules as pure functions: observation ID, stored body, derived attributes, display value |
 | `sstix-carrier.ts` | The three functions the platform's create and upsert code calls, and the write path of E02 carriers |
 | `sstix-note.ts` | Write path of E01 notes: creation, check against a matching stored note, upsert |
-| `sstix-received.ts` | Copy of a note's `created_by_ref` and `object_refs` as received, made by the bundle splitter |
+| `sstix-observation.ts` | Write path of observations: creation, check against the stored observation, upsert |
+| `sstix-observation-domain.ts` | The function behind the mutation `sstixObservationAdd` |
+| `sstix-received.ts` | What the bundle splitter does for SSTIX: the copy of a note's `created_by_ref` and `object_refs` as received, and the rule that leaves the body of an observation alone |
 | `sstix-work.ts` | Messages written into the importing work |
-| `sstix-export.ts` | SSTIX entries for the `extensions` of an exported STIX object |
-| `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note |
-| `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend` |
+| `sstix-export.ts` | SSTIX entries for the `extensions` of an exported STIX object, and the exported form of an observation |
+| `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events |
+| `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation |
 
 ## E02 on infrastructure and identity
 
@@ -96,6 +102,50 @@ A note with the E01 extension is a source record (`record`) or an assessment (`a
   it can change the content of an SSTIX note without its payload. The platform adds
   `object_refs` on an upsert and never removes one; the received list is exact. A note
   without `created_by_ref` gets the importing user as its creator, as any note does.
+
+## E03, the `sstix-observation` type
+
+An observation says what one source recorded: a metric, an occurrence or a state. It is an
+observable type of its own (`Sstix-Observation`), not an extension on an existing type.
+
+- **The type and the flag.** The type, its identity definition and its GraphQL type are
+  registered whatever the flag says, so that an instance that stored observations with
+  the flag on can still read its data when it is started with the flag off. The flag gates
+  the attributes (so the index mapping has no SSTIX field when it is off) and the write
+  path (no observation can be stored when it is off). With the flag off a stored
+  observation is listed and exported without its content.
+- **Input.** The mutation `sstixObservationAdd(input: { x_sstix_e03, objectMarking, ... })`,
+  defined in this module. `x_sstix_e03` is the whole `sstix-observation` object as its
+  producer sent it. The stock mutation `stixCyberObservableAdd` is not changed and does not
+  accept the type. pycti calls the module's mutation from its observable import.
+- **Storage.** The object without `type`, `id`, `spec_version`, `extensions` and
+  `object_marking_refs`, as canonical JSON in `x_sstix_e03`. Markings are the platform's
+  own references. Derived from the object: the four parts of the source key, projection
+  key, interpretation version, payload kind (`metric`, `occurrence`, `state`), code, the
+  metric value when it is a number, start and end of the first source time, and a display
+  value such as `rrc-request-count = 20000 count`. Nothing is rebuilt from derived values.
+- **ID.** `sstix-observation--UUIDv5(STIX SCO namespace, canonical JSON of source_key,
+  projection_key and interpretation_version)`, rule V06 of the model. The platform
+  computes it and accepts no other: an observation that arrives under another ID is
+  rejected with `SSTIX_OBSERVATION_ID_MISMATCH`.
+- **Same observation again.** Nothing of its content is written. An observation with the
+  same ID and other content is rejected with `SSTIX_OBSERVATION_CONFLICT`, which names the
+  properties that differ; the stored one is kept. Markings, labels and external
+  references follow the platform's rules: an arrival can add one and removes none.
+- **References in the body.** `evidence_ref`, `resource_ref`, `definition_ref`,
+  `prior_record_ref` and the like are stored and exported as received. They are not
+  resolved, not rewritten to the ID the platform gave their target, and not turned into
+  relationships. Both bundle splitters leave every property of an observation alone,
+  except `object_marking_refs`. `granular_markings` stay in the body and are not enforced.
+- **Export.** The object the platform builds for any observable (ID, type, markings, its
+  own extension entries), with the stored body laid over it and the E03 entry in
+  `extensions`. There is no STIX 2.0 form: `toStix(version: stix_2_0)` on an observation
+  fails for that object. Every bulk output of the platform uses STIX 2.1.
+- **Not covered.** pycti's own export (`prepare_export`, used by export connectors) reads
+  objects through GraphQL fragments per type and does not know the body. An edit of the
+  SSTIX attributes through the update API is refused by the attribute definitions
+  (`update: false`); score, description, labels and markings can be edited as on any
+  observable.
 
 ## Validation boundary
 

@@ -151,6 +151,7 @@ STIX_CYBER_OBSERVABLE_MAPPING = {
     "imei": "IMEI",
     "iccid": "ICCID",
     "imsi": "IMSI",
+    "sstix-observation": "Sstix-Observation",
 }
 
 STIX_OBJECTS = (

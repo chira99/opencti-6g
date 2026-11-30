@@ -20,6 +20,7 @@ import {
   ENTITY_WINDOWS_REGISTRY_KEY,
   ENTITY_WINDOWS_REGISTRY_VALUE_TYPE,
 } from '../schema/stixCyberObservable';
+import { ENTITY_TYPE_SSTIX_OBSERVATION, SSTIX_DISPLAY_ATTRIBUTE, SSTIX_ID_ATTRIBUTE } from '../modules/sstix/sstix-names';
 import { ValidationError } from '../config/errors';
 
 const DEFAULT_TRUNCATE_LIMIT = 64;
@@ -280,6 +281,9 @@ export const observableValue = (stixCyberObservable) => {
       return stixCyberObservable.persona_name || 'Unknown';
     case ENTITY_SSH_KEY:
       return stixCyberObservable.fingerprint_sha256 || stixCyberObservable.fingerprint_md5 || stixCyberObservable.key_type || 'Unknown';
+    case ENTITY_TYPE_SSTIX_OBSERVATION:
+      // Computed by the SSTIX module when the observation is stored
+      return stixCyberObservable[SSTIX_DISPLAY_ATTRIBUTE] || stixCyberObservable[SSTIX_ID_ATTRIBUTE] || stixCyberObservable.standard_id || 'Unknown';
     default:
       return stixCyberObservable.value || stixCyberObservable.name || 'Unknown';
   }

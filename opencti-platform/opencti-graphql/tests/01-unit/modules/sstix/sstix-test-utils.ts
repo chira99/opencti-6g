@@ -108,3 +108,29 @@ export const noteInputOf = (object: StixLikeObject): Record<string, any> => {
   }
   return input;
 };
+
+// Test-only E03 cases and the reference IDs of the packaged observations. The file is built
+// by opencti-integration/tools/build_step4_cases.py. Every packaged observation already has
+// its computed ID, which the package validator recomputes as well (rule V06).
+export interface SstixE03Case {
+  purpose: string;
+  object: StixLikeObject;
+  computed_id: string | null;
+  expected: 'stored' | 'unchanged' | 'rejected';
+  error: string | null;
+}
+
+export interface SstixE03Cases {
+  package_revision: string;
+  packaged: Record<SstixFixtureName, { id: string; kind: 'metric' | 'occurrence' | 'state'; computed_id: string }[]>;
+  cases: Record<string, SstixE03Case>;
+}
+
+export const loadSstixE03Cases = (): SstixE03Cases => readJsonFile(`${SSTIX_FIXTURES_DIR}test-only/e03-cases.json`);
+
+// Every packaged observation, with the bundle it comes from
+export const loadPackagedObservations = (): { bundle: SstixFixtureName; object: StixLikeObject }[] => {
+  return SSTIX_FIXTURE_NAMES.flatMap((bundle) => loadSstixFixture(bundle)
+    .filter((object) => object.type === STIX_TYPE_SSTIX_OBSERVATION)
+    .map((object) => ({ bundle, object })));
+};

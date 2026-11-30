@@ -41,6 +41,7 @@ from pycti.utils.opencti_stix2_utils import (
     STIX_META_OBJECTS,
     OpenCTIStix2Utils,
 )
+from pycti.utils.sstix import create_sstix_observation, is_sstix_observation
 
 utc = pytz.UTC
 
@@ -1545,6 +1546,26 @@ class OpenCTIStix2:
         upsert_operations = self.opencti.get_attribute_in_extension(
             "opencti_upsert_operations", stix_object
         )
+        if is_sstix_observation(stix_object):
+            # The platform stores an sstix-observation as received, through a mutation
+            # of its own. The references in its body are not turned into relationships.
+            sstix_observation_result = create_sstix_observation(
+                self.opencti,
+                stix_object,
+                objectMarking=extras["object_marking_ids"],
+                objectLabel=extras["object_label_ids"],
+                externalReferences=extras["external_references_ids"],
+                objectOrganization=extras["granted_refs_ids"],
+                update=update,
+            )
+            if sstix_observation_result is not None:
+                cached = {
+                    "id": sstix_observation_result["id"],
+                    "type": sstix_observation_result["entity_type"],
+                }
+                self.set_in_cache(stix_object["id"], cached)
+                self.set_in_cache(sstix_observation_result["id"], cached)
+            return None
         if stix_object["type"] == "simple-observable":
             stix_observable_result = self.opencti.stix_cyber_observable.create(
                 simple_observable_id=stix_object["id"],
