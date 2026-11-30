@@ -68,3 +68,43 @@ export interface SstixE02Cases {
 export const loadSstixE02Cases = (): SstixE02Cases => readJsonFile(`${SSTIX_FIXTURES_DIR}test-only/e02-cases.json`);
 
 export const e02PayloadOf = (object: StixLikeObject): any => structuredClone(object.extensions[STIX_EXT_SSTIX_E02]);
+
+// Test-only E01 cases and the reference IDs of the packaged E01 notes. The file is built by
+// opencti-integration/tools/build_step3_cases.py. The package validator does not recompute
+// note IDs, so the reference IDs come from that script's own implementation of the recipes.
+export interface SstixE01Case {
+  purpose: string;
+  object: StixLikeObject;
+  kind: 'record' | 'assertion' | null;
+  computed_id: string | null;
+  main_id_when_new: string | null;
+}
+
+export interface SstixE01Cases {
+  package_revision: string;
+  packaged: Record<SstixFixtureName, { id: string; kind: 'record' | 'assertion'; computed_id: string }[]>;
+  support: StixLikeObject[];
+  cases: Record<string, SstixE01Case>;
+}
+
+export const loadSstixE01Cases = (): SstixE01Cases => readJsonFile(`${SSTIX_FIXTURES_DIR}test-only/e01-cases.json`);
+
+export const e01PayloadOf = (object: StixLikeObject): any => structuredClone(object.extensions?.[STIX_EXT_SSTIX_E01]);
+
+// The creation input of a note as the import path builds it from a STIX object:
+// the references as received next to the payload, the text unchanged
+export const noteInputOf = (object: StixLikeObject): Record<string, any> => {
+  const input: Record<string, any> = {
+    stix_id: object.id,
+    content: object.content,
+    created: object.created,
+    modified: object.modified,
+  };
+  const payload = e01PayloadOf(object);
+  if (payload !== undefined) {
+    input.x_sstix_e01 = payload;
+    input.x_sstix_created_by_ref = object.created_by_ref;
+    input.x_sstix_object_refs = structuredClone(object.object_refs ?? []);
+  }
+  return input;
+};

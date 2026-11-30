@@ -1,0 +1,46 @@
+// Names shared by the SSTIX write path: internal attributes, named errors and the
+// prefixes of the messages written into an importing work.
+//
+// The x_sstix_* names are internal storage names. They are never exported.
+
+// On every carrier
+export const SSTIX_ID_ATTRIBUTE = 'x_sstix_id';
+export const SSTIX_PRODUCER_MODIFIED_ATTRIBUTE = 'x_sstix_producer_modified';
+
+// E02, on Infrastructure and Identity
+export const SSTIX_E02_ATTRIBUTE = 'x_sstix_e02';
+
+// E01, on Note
+export const SSTIX_E01_ATTRIBUTE = 'x_sstix_e01';
+// created_by_ref and object_refs of the note as the producer sent them
+export const SSTIX_CREATED_BY_REF_ATTRIBUTE = 'x_sstix_created_by_ref';
+export const SSTIX_OBJECT_REFS_ATTRIBUTE = 'x_sstix_object_refs';
+// Derived from the E01 payload
+export const SSTIX_E01_DERIVED_ATTRIBUTES = [
+  'x_sstix_e01_kind',
+  'x_sstix_assertion_kind',
+  'x_sstix_evidence_kind',
+  'x_sstix_source_namespace',
+  'x_sstix_record_locator',
+];
+
+// Errors: the incoming object is rejected and nothing is stored or changed
+export const SSTIX_RESOURCE_BINDING_CONFLICT = 'SSTIX_RESOURCE_BINDING_CONFLICT';
+export const SSTIX_NOTE_ID_CONFLICT = 'SSTIX_NOTE_ID_CONFLICT';
+export const SSTIX_RECORD_KEY_CONFLICT = 'SSTIX_RECORD_KEY_CONFLICT';
+export const SSTIX_E01_KIND_CONFLICT = 'SSTIX_E01_KIND_CONFLICT';
+
+// Messages: the incoming object is accepted, and a part of it was not applied
+export const SSTIX_FIELD_CONFLICT = 'SSTIX_FIELD_CONFLICT';
+export const SSTIX_VERSION_NOT_APPLIED = 'SSTIX_VERSION_NOT_APPLIED';
+export const SSTIX_PLAIN_UPDATE_NOT_APPLIED = 'SSTIX_PLAIN_UPDATE_NOT_APPLIED';
+
+export const hasValue = (value: unknown): boolean => value !== undefined && value !== null && value !== '';
+
+export const toTime = (value: unknown): number | undefined => {
+  if (!hasValue(value)) {
+    return undefined;
+  }
+  const time = new Date(value as string | Date).getTime();
+  return Number.isNaN(time) ? undefined : time;
+};

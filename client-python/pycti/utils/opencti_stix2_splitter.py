@@ -13,6 +13,7 @@ from pycti.utils.opencti_stix2_utils import (
     SUPPORTED_INTERNAL_OBJECTS,
     SUPPORTED_STIX_ENTITY_OBJECTS,
 )
+from pycti.utils.sstix import capture_sstix_received
 
 OPENCTI_EXTENSION = "extension-definition--ea279b3e-5c71-4632-ac08-831c66a786ba"
 
@@ -102,6 +103,8 @@ class OpenCTIStix2Splitter:
             return existing_item["nb_deps"]
 
         item = raw_data[item_id]
+        # An SSTIX note keeps its references as received: the loop below prunes them
+        capture_sstix_received(item)
         if self.cache_refs.get(item_id) is None:
             self.cache_refs[item_id] = []
         for key in list(item.keys()):

@@ -21616,6 +21616,16 @@ export type Note = BasicObject & Container & StixCoreObject & StixDomainObject &
   x_opencti_inferences?: Maybe<Array<Maybe<Inference>>>;
   x_opencti_modified_at?: Maybe<Scalars['DateTime']['output']>;
   x_opencti_stix_ids?: Maybe<Array<Maybe<Scalars['StixId']['output']>>>;
+  x_sstix_assertion_kind?: Maybe<Scalars['String']['output']>;
+  x_sstix_created_by_ref?: Maybe<Scalars['String']['output']>;
+  x_sstix_e01?: Maybe<Scalars['JSON']['output']>;
+  x_sstix_e01_kind?: Maybe<Scalars['String']['output']>;
+  x_sstix_evidence_kind?: Maybe<Scalars['String']['output']>;
+  x_sstix_id?: Maybe<Scalars['String']['output']>;
+  x_sstix_object_refs?: Maybe<Array<Scalars['String']['output']>>;
+  x_sstix_producer_modified?: Maybe<Scalars['DateTime']['output']>;
+  x_sstix_record_locator?: Maybe<Scalars['String']['output']>;
+  x_sstix_source_namespace?: Maybe<Scalars['String']['output']>;
 };
 
 
@@ -21834,6 +21844,9 @@ export type NoteAddInput = {
   x_opencti_modified_at?: InputMaybe<Scalars['DateTime']['input']>;
   x_opencti_stix_ids?: InputMaybe<Array<InputMaybe<Scalars['StixId']['input']>>>;
   x_opencti_workflow_id?: InputMaybe<Scalars['String']['input']>;
+  x_sstix_created_by_ref?: InputMaybe<Scalars['String']['input']>;
+  x_sstix_e01?: InputMaybe<Scalars['JSON']['input']>;
+  x_sstix_object_refs?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 export type NoteConnection = {
@@ -49914,6 +49927,16 @@ export type NoteResolvers<ContextType = any, ParentType extends ResolversParentT
   x_opencti_inferences?: Resolver<Maybe<Array<Maybe<ResolversTypes['Inference']>>>, ParentType, ContextType>;
   x_opencti_modified_at?: Resolver<Maybe<ResolversTypes['DateTime']>, ParentType, ContextType>;
   x_opencti_stix_ids?: Resolver<Maybe<Array<Maybe<ResolversTypes['StixId']>>>, ParentType, ContextType>;
+  x_sstix_assertion_kind?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  x_sstix_created_by_ref?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  x_sstix_e01?: Resolver<Maybe<ResolversTypes['JSON']>, ParentType, ContextType>;
+  x_sstix_e01_kind?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  x_sstix_evidence_kind?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  x_sstix_id?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  x_sstix_object_refs?: Resolver<Maybe<Array<ResolversTypes['String']>>, ParentType, ContextType>;
+  x_sstix_producer_modified?: Resolver<Maybe<ResolversTypes['DateTime']>, ParentType, ContextType>;
+  x_sstix_record_locator?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  x_sstix_source_namespace?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 

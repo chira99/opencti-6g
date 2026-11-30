@@ -6,6 +6,7 @@
 import { v4 as uuidv4, v5 as uuidv5 } from 'uuid';
 import jsonCanonicalize from 'canonicalize';
 import { OASIS_NAMESPACE } from '../schema/general';
+import { captureSstixReceived } from '../modules/sstix/sstix-received';
 
 // Mirrors pycti's SUPPORTED_INTERNAL_OBJECTS (opencti_stix2_utils.py)
 const SUPPORTED_INTERNAL_OBJECTS = [
@@ -201,6 +202,8 @@ export class Stix2Splitter {
     }
 
     const item = rawData.get(itemId) as StixObject;
+    // An SSTIX note keeps its references as received: the loop below prunes them
+    captureSstixReceived(item);
     if (!this.cacheRefs.has(itemId)) {
       this.cacheRefs.set(itemId, []);
     }

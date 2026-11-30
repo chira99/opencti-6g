@@ -598,6 +598,7 @@ const convertNoteToStix = (instance: StoreEntity, type: string): SDO.StixNote =>
     note_types: instance.note_types,
     likelihood: instance.likelihood,
     extensions: {
+      ...sstixStixExtensions(instance),
       [STIX_EXT_OCTI]: cleanObject({
         ...note.extensions[STIX_EXT_OCTI],
         extension_type: 'property-extension',

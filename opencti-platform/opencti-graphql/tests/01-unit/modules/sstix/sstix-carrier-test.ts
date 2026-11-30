@@ -197,6 +197,31 @@ describe('SSTIX resource matching two stored objects', () => {
     expect(thrown.message).toContain('matches 2 stored objects');
     expect(thrown.message).toContain('Nothing was merged');
   });
+
+  // Interim rule until the binding record exists: the one place where an object without
+  // SSTIX content does not follow the platform's own behaviour
+  it('should reject a plain resource that would merge a stored SSTIX resource with another object', () => {
+    const sstixStored = storedFrom('r1');
+    const plainStored = { internal_id: 'internal-plain', standard_id: 'infrastructure--plain', entity_type: ENTITY_TYPE_INFRASTRUCTURE };
+    const plainInput = { stix_id: cases.plain.object.id, name: 'Synthetic gNB plain' };
+    let thrown: any;
+    try {
+      assertSstixSingleMatch(plainInput, [sstixStored, plainStored]);
+    } catch (e) {
+      thrown = e;
+    }
+    expect(thrown).toBeDefined();
+    expect(thrown.extensions.code).toEqual(SSTIX_RESOURCE_BINDING_CONFLICT);
+    expect(thrown.extensions.data.incoming_id).toEqual(cases.plain.object.id);
+    expect(thrown.extensions.data.matching_ids).toEqual([ID_A, 'infrastructure--plain']);
+  });
+
+  it('should leave that plain resource to the platform when the flag is off', () => {
+    const sstixStored = storedFrom('r1');
+    const plainStored = { internal_id: 'internal-plain', standard_id: 'infrastructure--plain', entity_type: ENTITY_TYPE_INFRASTRUCTURE };
+    flag.enabled = false;
+    expect(() => assertSstixSingleMatch({ stix_id: cases.plain.object.id, name: 'Synthetic gNB plain' }, [sstixStored, plainStored])).not.toThrow();
+  });
 });
 
 describe('SSTIX carrier upsert into one stored object', () => {

@@ -1,8 +1,13 @@
 # SSTIX 0.1.1 fields on existing types.
 #
 # Input: x_sstix_e02 is the E02 extension object of an infrastructure or an identity,
-# exactly as it appears in the STIX object. Input fields cannot carry the feature-flag
-# directive; the write path refuses the value when SSTIX is switched off.
+# and x_sstix_e01 the E01 extension object of a note, exactly as they appear in the STIX
+# object. Input fields cannot carry the feature-flag directive; the write path refuses
+# the value when SSTIX is switched off.
+#
+# A note with x_sstix_e01 also gives created_by_ref and object_refs as its producer sent
+# them (STIX IDs, in order): the ID of the note is computed from them, and the native
+# createdBy and objects hold only what the platform could resolve.
 #
 # Output: read-only. With SSTIX switched off every field returns null.
 
@@ -72,5 +77,24 @@ extend type System {
   x_sstix_asset_kind: String @ff(flags: ["SSTIX"], softFail: true)
   x_sstix_identifier_values: [String!] @ff(flags: ["SSTIX"], softFail: true)
   x_sstix_identifier_kinds: [String!] @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
+}
+
+extend input NoteAddInput {
+  x_sstix_e01: JSON
+  x_sstix_created_by_ref: String
+  x_sstix_object_refs: [String!]
+}
+
+extend type Note {
+  x_sstix_id: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e01: JSON @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_e01_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_assertion_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_evidence_kind: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_source_namespace: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_record_locator: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_created_by_ref: String @ff(flags: ["SSTIX"], softFail: true)
+  x_sstix_object_refs: [String!] @ff(flags: ["SSTIX"], softFail: true)
   x_sstix_producer_modified: DateTime @ff(flags: ["SSTIX"], softFail: true)
 }

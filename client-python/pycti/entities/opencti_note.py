@@ -6,6 +6,8 @@ import uuid
 
 from stix2.canonicalization.Canonicalize import canonicalize
 
+from pycti.utils.sstix import get_sstix_note_inputs
+
 
 class Note:
     """Main Note class for OpenCTI
@@ -795,6 +797,14 @@ class Note:
         :type filesMarkings: list
         :param custom_properties: (optional) list of custom field name/value inputs
         :type custom_properties: list
+        :param x_sstix_e01: (optional) SSTIX E01 extension object of the note
+        :type x_sstix_e01: dict
+        :param x_sstix_created_by_ref: (optional) with x_sstix_e01, the created_by_ref
+            of the note as its producer sent it
+        :type x_sstix_created_by_ref: str
+        :param x_sstix_object_refs: (optional) with x_sstix_e01, the object_refs of the
+            note as its producer sent them
+        :type x_sstix_object_refs: list
         :return: Note object
         :rtype: dict or None
         """
@@ -825,6 +835,16 @@ class Note:
         no_trigger_import = kwargs.get("noTriggerImport", None)
         embedded = kwargs.get("embedded", None)
         upsert_operations = kwargs.get("upsert_operations", None)
+        x_sstix_e01 = kwargs.get("x_sstix_e01", None)
+        sstix_input = (
+            {
+                "x_sstix_e01": x_sstix_e01,
+                "x_sstix_created_by_ref": kwargs.get("x_sstix_created_by_ref", None),
+                "x_sstix_object_refs": kwargs.get("x_sstix_object_refs", None),
+            }
+            if x_sstix_e01 is not None
+            else {}
+        )
 
         if content is not None:
             self.opencti.app_logger.info("Creating Note", {"content": content})
@@ -866,6 +886,7 @@ class Note:
                 "noTriggerImport": no_trigger_import,
                 "embedded": embedded,
                 "upsertOperations": upsert_operations,
+                **sstix_input,
             }
             result = self.opencti.query(query, {"input": input_variables})
             return self.opencti.process_multiple_fields(result["data"]["noteAdd"])
@@ -1012,8 +1033,14 @@ class Note:
                     )
                 )
 
+            # The ID of an SSTIX note is computed from its text and its references as
+            # received, so the text is not rewritten for such a note
+            sstix_inputs = get_sstix_note_inputs(stix_object)
+            is_sstix_note = len(sstix_inputs) > 0
+
             return self.create(
                 custom_properties=extras.get("custom_properties", None),
+                **sstix_inputs,
                 stix_id=stix_object["id"],
                 createdBy=(
                     extras["created_by_id"] if "created_by_id" in extras else None
@@ -1040,12 +1067,22 @@ class Note:
                 created=stix_object["created"] if "created" in stix_object else None,
                 modified=stix_object["modified"] if "modified" in stix_object else None,
                 abstract=(
-                    self.opencti.stix2.convert_markdown(stix_object["abstract"])
+                    (
+                        stix_object["abstract"]
+                        if is_sstix_note
+                        else self.opencti.stix2.convert_markdown(
+                            stix_object["abstract"]
+                        )
+                    )
                     if "abstract" in stix_object
                     else None
                 ),
                 content=(
-                    self.opencti.stix2.convert_markdown(stix_object["content"])
+                    (
+                        stix_object["content"]
+                        if is_sstix_note
+                        else self.opencti.stix2.convert_markdown(stix_object["content"])
+                    )
                     if "content" in stix_object
                     else None
                 ),

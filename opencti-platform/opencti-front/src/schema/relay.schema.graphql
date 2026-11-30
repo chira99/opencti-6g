@@ -2935,6 +2935,16 @@ type Note implements BasicObject & StixObject & StixCoreObject & StixDomainObjec
   workflowInstance: WorkflowInstance
   pirInformation(pirId: ID!): PirInformation
   customFieldValues: [CustomFieldValue!]
+  x_sstix_id: String
+  x_sstix_e01: JSON
+  x_sstix_e01_kind: String
+  x_sstix_assertion_kind: String
+  x_sstix_evidence_kind: String
+  x_sstix_source_namespace: String
+  x_sstix_record_locator: String
+  x_sstix_created_by_ref: String
+  x_sstix_object_refs: [String!]
+  x_sstix_producer_modified: DateTime
 }
 
 input NoteAddInput {
@@ -2970,6 +2980,9 @@ input NoteAddInput {
   embedded: [Boolean]
   upsertOperations: [EditInput!]
   customFieldValues: [CustomFieldValueAddInput!]
+  x_sstix_e01: JSON
+  x_sstix_created_by_ref: String
+  x_sstix_object_refs: [String!]
 }
 
 input NoteUserAddInput {

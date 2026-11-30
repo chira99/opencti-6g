@@ -1,27 +1,44 @@
 import { v4 as uuidv4 } from 'uuid';
-import { isFeatureEnabled, logApp, SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
 import { error, FunctionalError, UnsupportedError } from '../../config/errors';
-import { ENTITY_TYPE_IDENTITY_INDIVIDUAL, ENTITY_TYPE_IDENTITY_SECTOR, ENTITY_TYPE_IDENTITY_SYSTEM, ENTITY_TYPE_INFRASTRUCTURE } from '../../schema/stixDomainObject';
+import {
+  ENTITY_TYPE_CONTAINER_NOTE,
+  ENTITY_TYPE_IDENTITY_INDIVIDUAL,
+  ENTITY_TYPE_IDENTITY_SECTOR,
+  ENTITY_TYPE_IDENTITY_SYSTEM,
+  ENTITY_TYPE_INFRASTRUCTURE,
+} from '../../schema/stixDomainObject';
 import type { AuthContext, AuthUser } from '../../types/user';
-import { now } from '../../utils/format';
 import { ENTITY_TYPE_IDENTITY_ORGANIZATION } from '../organization/organization-types';
 import { canonicalJson } from './sstix-canonical';
 import { computeResourceIds, deriveE02Attributes, mergeE02Payloads, type SstixE02Conflict, type SstixE02Payload } from './sstix-e02';
+import {
+  hasValue,
+  SSTIX_CREATED_BY_REF_ATTRIBUTE,
+  SSTIX_E01_ATTRIBUTE,
+  SSTIX_E02_ATTRIBUTE,
+  SSTIX_FIELD_CONFLICT,
+  SSTIX_ID_ATTRIBUTE,
+  SSTIX_NOTE_ID_CONFLICT,
+  SSTIX_OBJECT_REFS_ATTRIBUTE,
+  SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
+  SSTIX_RESOURCE_BINDING_CONFLICT,
+  toTime,
+} from './sstix-names';
+import { assertNoteMatch, prepareNoteCreateInput, prepareNoteUpsertPatch } from './sstix-note';
 import { assertSstixPayload } from './sstix-validation';
+import { reportSstixWorkMessage } from './sstix-work';
 
-// Write path of SSTIX carriers: how an incoming E02 payload becomes stored attributes
-// and identifiers. Three entry points are called from the platform's own code:
+// Write path of SSTIX carriers: how an incoming payload becomes stored attributes and
+// identifiers. E02 (infrastructure, identity) is handled here, E01 (note) in sstix-note.ts.
+// Three entry points are called from the platform's own code:
 //   prepareSstixCreateInput - on every creation, before the platform looks for an existing object
 //   assertSstixSingleMatch  - when existing objects were found, before the platform merges anything
 //   prepareSstixUpsertPatch - when the incoming object is applied to one existing object
-// An input without SSTIX content goes through all three unchanged.
+// An input without SSTIX content, for objects without SSTIX content, goes through all three unchanged.
 
-export const SSTIX_ID_ATTRIBUTE = 'x_sstix_id';
-export const SSTIX_E02_ATTRIBUTE = 'x_sstix_e02';
-export const SSTIX_PRODUCER_MODIFIED_ATTRIBUTE = 'x_sstix_producer_modified';
-
-export const SSTIX_RESOURCE_BINDING_CONFLICT = 'SSTIX_RESOURCE_BINDING_CONFLICT';
-export const SSTIX_FIELD_CONFLICT = 'SSTIX_FIELD_CONFLICT';
+export * from './sstix-names';
+export { sstixWorkMessages } from './sstix-work';
 
 const STIX_TYPE_INFRASTRUCTURE = 'infrastructure';
 const STIX_TYPE_IDENTITY = 'identity';
@@ -35,12 +52,8 @@ export const SSTIX_E02_ENTITY_TYPES: Record<string, string> = {
   [ENTITY_TYPE_IDENTITY_SYSTEM]: STIX_TYPE_IDENTITY,
 };
 
-const MAX_WORK_MESSAGES = 100;
-
-const hasValue = (value: unknown): boolean => value !== undefined && value !== null && value !== '';
-
 export const hasSstixContent = (input: Record<string, any> | undefined | null): boolean => {
-  return hasValue(input?.[SSTIX_E02_ATTRIBUTE]);
+  return hasValue(input?.[SSTIX_E02_ATTRIBUTE]) || hasValue(input?.[SSTIX_E01_ATTRIBUTE]);
 };
 
 const readE02Payload = (raw: unknown): SstixE02Payload => {
@@ -54,14 +67,6 @@ const readE02Payload = (raw: unknown): SstixE02Payload => {
   }
 };
 
-const toTime = (value: unknown): number | undefined => {
-  if (!hasValue(value)) {
-    return undefined;
-  }
-  const time = new Date(value as string | Date).getTime();
-  return Number.isNaN(time) ? undefined : time;
-};
-
 // Creation. Validates the payload, stores it in canonical form, derives the search
 // attributes and computes the identifiers:
 // - one ID per eligible scoped identifier; the first in canonical order is the main ID
@@ -70,11 +75,22 @@ const toTime = (value: unknown): number | undefined => {
 //   looks for an existing object, together with the ID the object arrived with
 // - without an eligible identifier the object keeps the ID it arrived with
 export const prepareSstixCreateInput = (type: string, input: Record<string, any>): Record<string, any> => {
-  if (!hasSstixContent(input)) {
+  const hasE01 = hasValue(input[SSTIX_E01_ATTRIBUTE]);
+  const hasE02 = hasValue(input[SSTIX_E02_ATTRIBUTE]);
+  if (!hasE01 && (hasValue(input[SSTIX_CREATED_BY_REF_ATTRIBUTE]) || hasValue(input[SSTIX_OBJECT_REFS_ATTRIBUTE]))) {
+    throw FunctionalError(`${SSTIX_CREATED_BY_REF_ATTRIBUTE} and ${SSTIX_OBJECT_REFS_ATTRIBUTE} are accepted only together with ${SSTIX_E01_ATTRIBUTE}`, { type });
+  }
+  if (!hasE01 && !hasE02) {
     return input;
   }
   if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
     throw UnsupportedError('Feature is disabled', { flag: SSTIX_FEATURE_FLAG });
+  }
+  if (hasE01) {
+    if (type !== ENTITY_TYPE_CONTAINER_NOTE || hasE02) {
+      throw FunctionalError('SSTIX E01 payload is supported on a note only, and never together with E02', { type });
+    }
+    return prepareNoteCreateInput(input);
   }
   const stixType = SSTIX_E02_ENTITY_TYPES[type];
   if (!stixType) {
@@ -110,54 +126,41 @@ export const prepareSstixCreateInput = (type: string, input: Record<string, any>
   return prepared;
 };
 
-// An incoming resource that matches two or more stored objects would join them. SSTIX
-// never merges resources on one description: the incoming object is rejected and the
-// stored objects are left as they are.
-export const assertSstixSingleMatch = (input: Record<string, any>, matches: Array<{ internal_id: string; standard_id: string }>): void => {
-  if (!hasSstixContent(input) || matches.length < 2) {
+// An incoming object that matches two or more stored objects would make the platform
+// merge them. An SSTIX carrier is never merged on one description: when the incoming
+// object or one of the matches carries SSTIX content, the incoming object is rejected
+// and the stored objects are left as they are.
+// Interim rule, until the binding record of stage 1a step 7: an incoming object WITHOUT
+// SSTIX content is rejected too when one of its matches carries SSTIX content. This is
+// the one place where a plain object does not follow the platform's own behaviour, and
+// it applies only while the SSTIX flag is on.
+// An incoming E01 note that matches one stored SSTIX note is checked against it.
+export const assertSstixSingleMatch = (input: Record<string, any>, matches: Array<Record<string, any>>): void => {
+  const isNote = matches[0]?.entity_type === ENTITY_TYPE_CONTAINER_NOTE;
+  if (matches.length < 2) {
+    if (isNote && matches.length === 1 && hasValue(input[SSTIX_E01_ATTRIBUTE])) {
+      assertNoteMatch(input, matches[0]);
+    }
     return;
   }
+  if (!hasSstixContent(input)) {
+    const aMatchCarriesSstix = matches.some((match) => hasValue(match[SSTIX_ID_ATTRIBUTE]));
+    if (!aMatchCarriesSstix || !isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
+      return;
+    }
+  }
+  const name = isNote ? SSTIX_NOTE_ID_CONFLICT : SSTIX_RESOURCE_BINDING_CONFLICT;
   const matchingIds = matches.map((match) => match.standard_id);
   const incomingId = input.stix_id ?? input[SSTIX_ID_ATTRIBUTE];
-  const message = `${SSTIX_RESOURCE_BINDING_CONFLICT}: incoming resource ${incomingId} matches ${matches.length} stored objects (${matchingIds.join(', ')}). `
+  const message = `${name}: incoming ${isNote ? 'note' : 'resource'} ${incomingId} matches ${matches.length} stored objects (${matchingIds.join(', ')}). `
     + 'Nothing was merged and no stored object was changed.';
-  throw error(SSTIX_RESOURCE_BINDING_CONFLICT, message, {
+  throw error(name, message, {
     http_status: 400,
     genre: 'BUSINESS',
     incoming_id: incomingId,
     matching_ids: matchingIds,
     matching_internal_ids: matches.map((match) => match.internal_id),
   });
-};
-
-// Writes one line into the messages of a work. Held in an object so that a test can
-// replace it: the real one needs the database.
-export const sstixWorkMessages = {
-  append: async (context: AuthContext, user: AuthUser, workId: string, message: string): Promise<void> => {
-    // Loaded on demand: these modules import the write path, which imports this file
-    const { loadWorkById } = await import('../../domain/work');
-    const { elUpdate } = await import('../../database/engine');
-    const work = await loadWorkById(context, user, workId);
-    if (work) {
-      const source = `if (ctx._source.messages == null) { ctx._source.messages = []; }
-        if (ctx._source.messages.length < ${MAX_WORK_MESSAGES}) { ctx._source.messages.add(["timestamp": params.now, "message": params.message]); }`;
-      await elUpdate(context, work._index, workId, { script: { source, lang: 'painless', params: { now: now(), message } } });
-    }
-  },
-};
-
-// Adds a line to the messages of the work that is importing the object. Reporting must
-// never fail an import, so every problem here ends in a log line.
-const reportSstixWorkMessage = async (context: AuthContext, user: AuthUser, message: string): Promise<void> => {
-  logApp.warn(`[SSTIX] ${message}`, { work_id: context.workId });
-  if (!context.workId) {
-    return;
-  }
-  try {
-    await sstixWorkMessages.append(context, user, context.workId, message);
-  } catch (e) {
-    logApp.warn('[SSTIX] Cannot add a message to the work', { work_id: context.workId, cause: e });
-  }
 };
 
 const describeConflict = (resourceId: string, incomingId: unknown, conflict: SstixE02Conflict): string => {
@@ -180,7 +183,10 @@ export const prepareSstixUpsertPatch = async (
   updatePatch: Record<string, any>,
   confidenceForUpsert: { isConfidenceMatch: boolean },
 ): Promise<Record<string, any>> => {
-  if (!hasSstixContent(updatePatch)) {
+  if (type === ENTITY_TYPE_CONTAINER_NOTE) {
+    return prepareNoteUpsertPatch(context, user, resolvedElement, updatePatch, confidenceForUpsert);
+  }
+  if (!hasValue(updatePatch[SSTIX_E02_ATTRIBUTE])) {
     return updatePatch;
   }
   const stixType = SSTIX_E02_ENTITY_TYPES[type];
@@ -191,7 +197,7 @@ export const prepareSstixUpsertPatch = async (
   const incomingTime = toTime(patch[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE]);
   const storedTime = toTime(resolvedElement[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE]);
   let merged = incoming;
-  if (hasSstixContent(resolvedElement)) {
+  if (hasValue(resolvedElement[SSTIX_E02_ATTRIBUTE])) {
     const stored = readE02Payload(resolvedElement[SSTIX_E02_ATTRIBUTE]);
     const incomingIsNotOlder = incomingTime === undefined || storedTime === undefined || incomingTime >= storedTime;
     const result = mergeE02Payloads(stored, incoming, incomingIsNotOlder && confidenceForUpsert.isConfidenceMatch);

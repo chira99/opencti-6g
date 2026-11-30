@@ -1,0 +1,2144 @@
+{
+ "generated_by": "opencti-integration/tools/build_step3_cases.py",
+ "package_revision": "revision-3",
+ "note": "Test-only. Not part of the SSTIX package. Computed IDs: this script's own implementation of the registry recipes.",
+ "extension_id": "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c",
+ "registry_recipes": {
+  "e01_record": {
+   "input": {
+    "created_by_ref": "Note created_by_ref, omitted when absent",
+    "record_key": "the record_key object"
+   },
+   "validator_recomputes": false
+  },
+  "e01_assertion": {
+   "input": {
+    "created_by_ref": "Note created_by_ref, omitted when absent",
+    "content": "Note content",
+    "object_refs": "Note object_refs",
+    "extension": "the whole E01 extension object"
+   },
+   "fixed_at": "first stored version",
+   "validator_recomputes": false
+  }
+ },
+ "packaged": {
+  "assertion-catalogue": [
+   {
+    "id": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0",
+    "kind": "record",
+    "computed_id": "note--61c3ffe1-a4e4-594a-ba23-319701e7ad1d"
+   },
+   {
+    "id": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7",
+    "kind": "record",
+    "computed_id": "note--78a8a25c-13ae-549b-820b-e7a25c3ce277"
+   },
+   {
+    "id": "note--ac518991-c2f3-490c-9e1a-698726bc376b",
+    "kind": "record",
+    "computed_id": "note--764164c9-8651-5193-b604-f36f9103d343"
+   },
+   {
+    "id": "note--36ceb69d-5955-49c4-b094-c29874836c24",
+    "kind": "record",
+    "computed_id": "note--2f1f8722-41a7-5437-a0cc-4faf6751bb17"
+   },
+   {
+    "id": "note--fea113ba-6528-4fa5-a36e-4ae75ecdde06",
+    "kind": "record",
+    "computed_id": "note--2278789b-7857-55e6-9fb0-9b94beaba5cc"
+   },
+   {
+    "id": "note--955f8531-16e4-458b-9cfd-6cf2337843f2",
+    "kind": "record",
+    "computed_id": "note--9ea89fbf-67a2-5a63-8a6e-afdf7401fb2e"
+   },
+   {
+    "id": "note--311b4a83-1f06-4a6d-9c2e-ac253f14302b",
+    "kind": "record",
+    "computed_id": "note--09b4d0e5-f26e-5aad-9afe-77e91213a82b"
+   },
+   {
+    "id": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+    "kind": "record",
+    "computed_id": "note--99c6f262-46b1-5420-852a-c2999043dfa9"
+   },
+   {
+    "id": "note--50e7cd72-2f38-4904-abf2-6e1f1d094615",
+    "kind": "assertion",
+    "computed_id": "note--f6c8ca0f-0db8-5065-9537-e03c9861b78b"
+   },
+   {
+    "id": "note--c32e280f-ea69-4c4d-b441-dc49baf3504e",
+    "kind": "assertion",
+    "computed_id": "note--42726321-94b1-5077-8cd1-165c455ded55"
+   },
+   {
+    "id": "note--9f0d4d6b-0f88-41fe-bfd0-11eb60a6b50c",
+    "kind": "assertion",
+    "computed_id": "note--16575661-9b43-51b1-ac44-1ddc5f66cf4a"
+   },
+   {
+    "id": "note--666b74fb-0a63-4416-b763-9c796ad30d1d",
+    "kind": "assertion",
+    "computed_id": "note--9531718c-91c2-53be-bad9-a33885aa416b"
+   },
+   {
+    "id": "note--5e086832-1766-4c75-a52b-8d2f209a7531",
+    "kind": "assertion",
+    "computed_id": "note--821fa331-e315-5b21-84cb-bbcc491f985e"
+   },
+   {
+    "id": "note--c2ae8129-40cd-4942-9684-1d3179854254",
+    "kind": "assertion",
+    "computed_id": "note--95828bc6-b59e-5b98-90c5-c4efbe90a88d"
+   },
+   {
+    "id": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "kind": "record",
+    "computed_id": "note--f18fd652-4bcb-5a66-9e1b-48584b315e0e"
+   },
+   {
+    "id": "note--ccc15881-ac76-4c3d-92c2-4b7d0a08b5c5",
+    "kind": "record",
+    "computed_id": "note--51eed01b-9871-58a7-84ff-83ef4e126604"
+   },
+   {
+    "id": "note--4aafe93c-bc21-4c72-b99d-ef8830d5be8d",
+    "kind": "record",
+    "computed_id": "note--64a11600-d022-57ab-9070-bd867c18a39c"
+   },
+   {
+    "id": "note--fbbc4c0b-dd5f-4533-81ae-6a8dea1bad0c",
+    "kind": "assertion",
+    "computed_id": "note--b349632a-ebda-5008-9192-5ff5f531fb0f"
+   },
+   {
+    "id": "note--f86ed629-1735-49c2-83b4-8e4de705e42c",
+    "kind": "assertion",
+    "computed_id": "note--ea2e644c-f0b1-52ff-99b7-181a99a462b7"
+   },
+   {
+    "id": "note--a85591b4-7238-4c2d-8611-8e8587ee607b",
+    "kind": "record",
+    "computed_id": "note--8346788e-c01f-5f6c-8ca2-0480c1544fb3"
+   },
+   {
+    "id": "note--56c735e3-1c12-41a7-8fc7-47a5391ff166",
+    "kind": "record",
+    "computed_id": "note--7b2c5228-425c-589c-a434-5ea7846b8469"
+   },
+   {
+    "id": "note--c7cd7410-ae96-4690-9e40-1e2a893e3530",
+    "kind": "record",
+    "computed_id": "note--161c9eb1-6c57-5923-b206-107135dbe5e9"
+   },
+   {
+    "id": "note--52ef2f9e-e5ab-4976-be9c-574d32b067ea",
+    "kind": "assertion",
+    "computed_id": "note--b871f5a7-197f-5778-9147-994e79da35b1"
+   },
+   {
+    "id": "note--a013232e-d07d-427e-b4af-c1747ed64841",
+    "kind": "record",
+    "computed_id": "note--0836b4fe-2774-52ba-8f05-77982037abc7"
+   },
+   {
+    "id": "note--aaf41786-f57d-4742-9613-5e42f2aa6438",
+    "kind": "assertion",
+    "computed_id": "note--91b2906d-c8af-5aef-b711-8f722897db85"
+   },
+   {
+    "id": "note--c9e274ec-ba3a-46f0-9cb9-97b0f933db2b",
+    "kind": "record",
+    "computed_id": "note--71cd0671-023a-54c5-818a-4ac113108d34"
+   },
+   {
+    "id": "note--a90d8675-4220-423d-b945-f89b068f0745",
+    "kind": "record",
+    "computed_id": "note--63ccf446-a2eb-5d81-8ef1-a38ea62aaff1"
+   },
+   {
+    "id": "note--79a807bf-c586-457d-a3db-1f898d246076",
+    "kind": "assertion",
+    "computed_id": "note--56fb2e0e-b3de-5733-ab28-e0e119cebe5b"
+   },
+   {
+    "id": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+    "kind": "record",
+    "computed_id": "note--c3ca21f4-d914-5b32-8d33-86df1cfe0781"
+   },
+   {
+    "id": "note--fe2c0fbd-3973-4819-8547-d65b98866488",
+    "kind": "record",
+    "computed_id": "note--ac3ae67b-3ea1-5849-89ee-373897a014f3"
+   },
+   {
+    "id": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133",
+    "kind": "record",
+    "computed_id": "note--0fe64c00-5a8e-5f79-84a3-da00fbe4fe69"
+   },
+   {
+    "id": "note--12ecc1a2-5f4a-4c5c-94dc-cb3e2ecd8a91",
+    "kind": "assertion",
+    "computed_id": "note--72881cc2-01c4-5fce-82c7-6f0e9e1864ba"
+   },
+   {
+    "id": "note--acb21a50-4c2c-4488-b5da-52e83fbe5ce6",
+    "kind": "record",
+    "computed_id": "note--6da2d823-e98c-5c20-b856-5286952233e0"
+   },
+   {
+    "id": "note--a5493ec7-0748-4da7-9566-c3b7d65655f8",
+    "kind": "record",
+    "computed_id": "note--0dccdeea-b386-5b15-9159-888b9536aa59"
+   },
+   {
+    "id": "note--60c32886-4656-4170-ae19-502c2b1b047a",
+    "kind": "record",
+    "computed_id": "note--cb8ee344-7e0f-5637-801c-883446ecb67c"
+   },
+   {
+    "id": "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+    "kind": "assertion",
+    "computed_id": "note--31a90c6a-6d8a-5d9d-b00c-ab07276b96e7"
+   },
+   {
+    "id": "note--536b7db4-25ab-4137-8325-48a0c676c619",
+    "kind": "assertion",
+    "computed_id": "note--213bd1de-823d-51af-a579-7ba7e1d1d4cb"
+   },
+   {
+    "id": "note--75de61ff-18cf-4016-90d5-fb682f062044",
+    "kind": "assertion",
+    "computed_id": "note--fcc64857-30c9-5802-ae3f-4b7a0c2dfead"
+   },
+   {
+    "id": "note--ae07ff87-5543-47ef-bfcc-ebb60d45fedd",
+    "kind": "record",
+    "computed_id": "note--78e417bb-0d49-5593-87cc-495c9d193e14"
+   },
+   {
+    "id": "note--796ce9c0-f79b-4437-955e-6160fde35910",
+    "kind": "assertion",
+    "computed_id": "note--96116a56-6469-5984-a09a-654e73d36c55"
+   },
+   {
+    "id": "note--d6051948-6339-4f52-9be6-ac0014687f48",
+    "kind": "assertion",
+    "computed_id": "note--3abc4494-4bfb-56bc-b920-fb5fca7d11b7"
+   },
+   {
+    "id": "note--ded90e20-bb60-43c6-a8f1-cd0ea5bddc98",
+    "kind": "record",
+    "computed_id": "note--b45fbcce-cebd-51c5-a67b-0df90ccd9861"
+   },
+   {
+    "id": "note--4a011181-2471-4d87-b18d-c1b199b55913",
+    "kind": "record",
+    "computed_id": "note--09b3c71c-0703-587d-bc0b-5b74d6c6bc45"
+   },
+   {
+    "id": "note--f01bb72d-6d02-437d-97f8-45e578dad5ea",
+    "kind": "record",
+    "computed_id": "note--b5b208e2-6086-5055-92d2-4625dfc0ef1b"
+   },
+   {
+    "id": "note--0e1436c4-7cce-4f0f-8580-aa2ce13eeaed",
+    "kind": "record",
+    "computed_id": "note--0fe50a0d-07f0-5ca1-971a-f579472d2040"
+   },
+   {
+    "id": "note--6100b0fd-36f6-4a88-9dbb-70289479d945",
+    "kind": "record",
+    "computed_id": "note--1a43b593-4383-5b8d-b42b-cf448f7eab1f"
+   },
+   {
+    "id": "note--e3656a5b-f8af-45a3-8dbc-66c2a38c902d",
+    "kind": "assertion",
+    "computed_id": "note--4d4c81e7-36ac-55c6-bd7f-e76fc2713563"
+   },
+   {
+    "id": "note--450a1ff7-4d56-4758-9951-94504ea15a47",
+    "kind": "record",
+    "computed_id": "note--97022748-e626-53b1-9c05-b6e666c8d64d"
+   },
+   {
+    "id": "note--4d256d5f-b52d-40cd-a193-b8ea29f0c0f5",
+    "kind": "record",
+    "computed_id": "note--2707b838-e829-569e-b121-a2a793f6ae21"
+   },
+   {
+    "id": "note--11a547a1-b2d9-4aab-b183-4f2c0bae7898",
+    "kind": "record",
+    "computed_id": "note--ec42b5e2-50a1-5c36-a83d-5789db4d17b2"
+   },
+   {
+    "id": "note--f6fb5357-cf33-4aa2-99a1-0f886952f1c2",
+    "kind": "assertion",
+    "computed_id": "note--b1a4dcb4-b370-51a6-be68-fdc6bc1900b6"
+   },
+   {
+    "id": "note--27faad30-9b23-40b7-b728-2c7880baed85",
+    "kind": "record",
+    "computed_id": "note--05bb9dde-9cbe-5f5a-81bf-3de515fecb3a"
+   },
+   {
+    "id": "note--eaa12306-b4dd-40a8-9bf1-3d8ce0cecd6b",
+    "kind": "record",
+    "computed_id": "note--11cbed66-6868-5f51-a941-b087d6312b82"
+   },
+   {
+    "id": "note--e33dbf6b-4524-47bf-8fb9-fea5b4f88414",
+    "kind": "assertion",
+    "computed_id": "note--943435f9-239f-5787-a628-e6e341864374"
+   },
+   {
+    "id": "note--5aa033e4-f3a5-47ee-b63e-2c02dcef906e",
+    "kind": "assertion",
+    "computed_id": "note--22834bb1-bdc4-591b-b66d-73ffc55f1993"
+   },
+   {
+    "id": "note--30c2973d-e829-41a0-89f4-ee4ca9bcda48",
+    "kind": "record",
+    "computed_id": "note--088366f4-c25d-5d18-a58a-18de25d351d4"
+   },
+   {
+    "id": "note--fb6e6e4b-bede-4190-9964-dbca60c4c0a1",
+    "kind": "record",
+    "computed_id": "note--9cdbf662-3862-52c4-bef0-dd2360a346aa"
+   },
+   {
+    "id": "note--5e2270ff-f0d4-4d66-b3b0-1663ecdc2029",
+    "kind": "record",
+    "computed_id": "note--a9c2d915-d8f7-5e1f-b9e5-1d803416c815"
+   },
+   {
+    "id": "note--41aa9783-5c46-4a3c-9979-8baffff7f0fb",
+    "kind": "record",
+    "computed_id": "note--b6a13b45-8d7d-5e74-95fa-b1a539aee057"
+   },
+   {
+    "id": "note--e68d56c9-c4ae-4dc3-9fa2-e9d5cd51a0d9",
+    "kind": "assertion",
+    "computed_id": "note--b06e4d74-6ce0-5708-8a8e-1c54c24b17ae"
+   },
+   {
+    "id": "note--837a5530-4e08-4910-b4e6-d9e1a213a023",
+    "kind": "assertion",
+    "computed_id": "note--3191bff4-a0f5-542c-8ea5-e578646a415e"
+   },
+   {
+    "id": "note--6b75876b-3739-4455-b1a0-f562e978359a",
+    "kind": "assertion",
+    "computed_id": "note--c3a0d3af-f5a6-5147-85ef-e06cff82bba4"
+   },
+   {
+    "id": "note--6bd5eda7-2a6f-4804-9b78-0be4fa9d59df",
+    "kind": "assertion",
+    "computed_id": "note--8d4a3829-2351-5b1f-9241-d87d10cd7b5e"
+   },
+   {
+    "id": "note--fe2a11fb-cf42-47c9-8159-8a2849663ddb",
+    "kind": "record",
+    "computed_id": "note--38480bdc-b0f8-5e62-975d-6a406d3a8610"
+   },
+   {
+    "id": "note--72fe64f1-7390-4fe7-a71e-d16c42a246de",
+    "kind": "assertion",
+    "computed_id": "note--05f86240-fc6f-5056-b091-1f388d69cfdd"
+   },
+   {
+    "id": "note--942f90c4-4603-47f4-977f-17c03f353185",
+    "kind": "record",
+    "computed_id": "note--2dc0d961-5141-5a3a-beeb-f4e8879ca3f8"
+   },
+   {
+    "id": "note--36eb5fc8-b3c2-41d3-9706-eab3df958b98",
+    "kind": "assertion",
+    "computed_id": "note--83cdebb4-4132-5909-8d31-1a6aff84eed7"
+   },
+   {
+    "id": "note--39a41afb-755e-4954-a442-8463665aecfb",
+    "kind": "assertion",
+    "computed_id": "note--73ff9d17-401d-56a0-bd7d-9d557c2d83bd"
+   },
+   {
+    "id": "note--7e7ca2a8-3686-41ff-b074-c609f029e98d",
+    "kind": "assertion",
+    "computed_id": "note--ca2036dc-10c1-5bac-8892-63fa96c0f181"
+   },
+   {
+    "id": "note--5f53965c-29ba-4835-8be6-1f7d61e00820",
+    "kind": "assertion",
+    "computed_id": "note--c5593534-b13b-57db-9d79-58cd144fc136"
+   },
+   {
+    "id": "note--159518bf-2729-4320-9f71-b58a61192c8d",
+    "kind": "assertion",
+    "computed_id": "note--61b52443-72f6-5e51-9a22-d456c6ed6e42"
+   },
+   {
+    "id": "note--c76b7ecd-e24e-4575-8bec-57222c5482d1",
+    "kind": "record",
+    "computed_id": "note--976e46b2-ff2f-5861-8fa3-34fe29af7f24"
+   },
+   {
+    "id": "note--589da0bd-50d2-4104-9201-c8f45dd28692",
+    "kind": "assertion",
+    "computed_id": "note--c21fe599-7fee-5724-a0c3-577eb3646dc8"
+   },
+   {
+    "id": "note--b313e729-307a-475c-b011-fc442f5743fd",
+    "kind": "assertion",
+    "computed_id": "note--83191cb6-ce81-554b-b420-46b49ed33ca7"
+   },
+   {
+    "id": "note--95cd628e-9ef2-4964-927e-a37c9bce0f5d",
+    "kind": "assertion",
+    "computed_id": "note--b78c0ae9-5e56-532e-8dc0-37d56c490a4c"
+   },
+   {
+    "id": "note--f259d7cc-ee9e-4858-bcd6-46dc804778a0",
+    "kind": "assertion",
+    "computed_id": "note--493f8acc-a7de-5862-ab89-b3f1750f2739"
+   },
+   {
+    "id": "note--be5ddd01-b866-4875-8a07-2b072d799208",
+    "kind": "assertion",
+    "computed_id": "note--f5b45af6-fdb8-5e54-abac-2d9eea2a37e5"
+   },
+   {
+    "id": "note--447d9ff9-85f0-4169-906a-b8f4d707b36c",
+    "kind": "record",
+    "computed_id": "note--cba9aeb3-748b-5573-9e71-3f75b5413aa9"
+   },
+   {
+    "id": "note--9c11fc6f-7dfd-44fa-8a8b-a001ef7f0aaf",
+    "kind": "assertion",
+    "computed_id": "note--46becae1-a91a-5a68-8883-dd1ae0d00409"
+   },
+   {
+    "id": "note--557b9d39-1454-4566-b2cb-c6a0a7d689e2",
+    "kind": "record",
+    "computed_id": "note--c46b117c-86f0-5a8b-a8a9-b5406f520295"
+   },
+   {
+    "id": "note--3da0a803-e707-4e59-9697-d86053176f7d",
+    "kind": "record",
+    "computed_id": "note--9924d56c-866c-57d9-b42c-6bec98810d41"
+   },
+   {
+    "id": "note--940c2c12-1fe1-488c-9cec-984b3aa1f141",
+    "kind": "record",
+    "computed_id": "note--194a0795-d66d-5f74-b7df-6d7fb9cf2f64"
+   },
+   {
+    "id": "note--97388869-4287-48fe-9bd3-92a3db718d50",
+    "kind": "record",
+    "computed_id": "note--272cc1cc-af50-5ff6-bcc1-5bc6ee9e2700"
+   },
+   {
+    "id": "note--5187bec9-40df-46cb-90d6-3a0262d4f4a3",
+    "kind": "record",
+    "computed_id": "note--9418bc3a-14fa-5990-8437-7172c5241f7a"
+   },
+   {
+    "id": "note--8eeca266-4d5f-4daa-8bcb-406ed3043680",
+    "kind": "record",
+    "computed_id": "note--8f97de6d-b671-5e8e-97d9-983ae43fdfc9"
+   },
+   {
+    "id": "note--7ee6ffcf-8095-4533-9c4e-bbf150c234e7",
+    "kind": "record",
+    "computed_id": "note--bbdad7ec-34af-5508-ba99-2806d324870a"
+   },
+   {
+    "id": "note--6e98340e-4a10-434c-91f8-8614cfca3be7",
+    "kind": "record",
+    "computed_id": "note--6a24ffe1-36da-5087-8e2d-1158e190828f"
+   },
+   {
+    "id": "note--a0bb67ef-ff94-4aa6-8066-31fd160ae962",
+    "kind": "record",
+    "computed_id": "note--f0db9c43-e45e-5b79-b0a4-10102a7ad8d1"
+   },
+   {
+    "id": "note--6ea4a946-1ca9-4deb-ae03-8ffd85d8821b",
+    "kind": "assertion",
+    "computed_id": "note--d40c952d-4332-5e87-b3b3-280378892df2"
+   },
+   {
+    "id": "note--e6c0c0d8-3b0c-46cc-b90f-9815d5bff320",
+    "kind": "record",
+    "computed_id": "note--82abfb9b-d722-5752-9cbf-9e81979b0fcf"
+   },
+   {
+    "id": "note--ca2e03c4-a215-404a-9354-93a6ac7bb369",
+    "kind": "record",
+    "computed_id": "note--6831cdc1-b311-5c0e-8833-2c61514fc296"
+   },
+   {
+    "id": "note--7539655a-a30d-469f-9e57-9de7f4b5649d",
+    "kind": "record",
+    "computed_id": "note--19e81083-95ff-50d4-9370-bdb8e1ee9729"
+   },
+   {
+    "id": "note--1da75b98-fbe7-4408-b387-159661188422",
+    "kind": "assertion",
+    "computed_id": "note--468cda25-aaf0-5c7c-aacc-0e13addc3c0a"
+   },
+   {
+    "id": "note--bc7cb368-b114-4de3-a247-8877304f3cb0",
+    "kind": "assertion",
+    "computed_id": "note--955f1b50-9be4-521f-8f40-a1add0e8ed36"
+   },
+   {
+    "id": "note--72b8ca96-f66e-480c-b44e-5662cd23f705",
+    "kind": "assertion",
+    "computed_id": "note--c59ab1fc-9215-50e2-9873-9d290af0d5b0"
+   },
+   {
+    "id": "note--4ec14bd3-7137-455e-bad1-bf6476d212f4",
+    "kind": "assertion",
+    "computed_id": "note--18af6d14-690a-537e-8c83-95154e2bd854"
+   },
+   {
+    "id": "note--7d5a8616-fb09-4698-a4ee-83dfe3fda8a7",
+    "kind": "assertion",
+    "computed_id": "note--7f365e58-4a82-585a-8d51-8730a1a1283a"
+   },
+   {
+    "id": "note--b352e10f-7e03-420a-8bb5-2faca5078fa7",
+    "kind": "assertion",
+    "computed_id": "note--3798e45a-dd77-5ed7-85ca-bd128bf4f9c6"
+   },
+   {
+    "id": "note--06559912-bd00-4a29-bfd5-dfbe5ac160fd",
+    "kind": "assertion",
+    "computed_id": "note--08596099-b021-5be1-9eed-d01bb9f2adb4"
+   },
+   {
+    "id": "note--af918f43-d174-43b9-b381-2df7ad08ddd3",
+    "kind": "record",
+    "computed_id": "note--78eb4d5c-a308-5862-bba0-dfd46c778af5"
+   },
+   {
+    "id": "note--46064bca-9b68-4c8e-b117-d2532cc72404",
+    "kind": "record",
+    "computed_id": "note--659c15f9-fbcb-5591-82e0-c116676975af"
+   },
+   {
+    "id": "note--e560b607-0224-46ea-8dde-dab37c1c7435",
+    "kind": "record",
+    "computed_id": "note--0e4e858d-f2ab-5a3d-9700-1614fc645d5d"
+   },
+   {
+    "id": "note--b9da5439-7891-4b7a-af3a-6f030528f92c",
+    "kind": "record",
+    "computed_id": "note--1e895d70-61fa-5277-b682-0fc09482dcf4"
+   },
+   {
+    "id": "note--283efe6c-3fec-4bb9-aa88-1b4cf1d6b496",
+    "kind": "assertion",
+    "computed_id": "note--5593baf4-d75b-5b8d-8e24-542ec6cc116d"
+   },
+   {
+    "id": "note--3bf76b68-644d-4e28-ae40-94c6d0343a15",
+    "kind": "assertion",
+    "computed_id": "note--65b202c0-dda1-5cc8-9016-ba955d16788b"
+   },
+   {
+    "id": "note--e5d2f5fc-2d0c-438f-b9cf-6b0d48ef641b",
+    "kind": "assertion",
+    "computed_id": "note--45c04fe2-5b6f-5956-9daa-d9bfc7b3b9f0"
+   },
+   {
+    "id": "note--4e71af98-f4cb-4eae-a31d-b439111df80c",
+    "kind": "record",
+    "computed_id": "note--98608e7d-cc02-5409-b4d4-d24ab2990fcc"
+   },
+   {
+    "id": "note--5ae9576d-796d-4f8e-9bf1-df9d4b6ce9e4",
+    "kind": "assertion",
+    "computed_id": "note--4338857a-8421-5bb0-83a2-dc9e27036771"
+   },
+   {
+    "id": "note--048ae5b5-5694-43e5-b973-00bd82698c12",
+    "kind": "record",
+    "computed_id": "note--fbf61d66-c5fb-5a75-94f1-1cb7e7f64982"
+   },
+   {
+    "id": "note--e5811e1a-240e-43ed-9275-df1f0a0b4603",
+    "kind": "record",
+    "computed_id": "note--3de54fa5-ed53-572a-9c3e-267de188b568"
+   },
+   {
+    "id": "note--281db861-d61a-402f-8679-5b0d71d7f1c3",
+    "kind": "assertion",
+    "computed_id": "note--222c0db9-ac27-5860-9735-4fa9ab4d906a"
+   },
+   {
+    "id": "note--1fbfbc4b-cbd3-47ad-9fe4-e6a7c10c7090",
+    "kind": "assertion",
+    "computed_id": "note--bd02cdd9-365e-52cc-ba5c-981aec2c366d"
+   },
+   {
+    "id": "note--34b75423-b071-45f5-817a-d45424b1cdae",
+    "kind": "record",
+    "computed_id": "note--7728adc1-3753-5891-aacc-c60d2905decc"
+   },
+   {
+    "id": "note--1fc77a85-42b5-48a8-a27c-9906f6397e00",
+    "kind": "assertion",
+    "computed_id": "note--66d8689e-21b5-5f90-ad3e-00a9f3834ef2"
+   },
+   {
+    "id": "note--6639807e-3e13-4f20-810c-bc1a1064194e",
+    "kind": "assertion",
+    "computed_id": "note--c601c38a-df99-5a33-a032-625772df939e"
+   },
+   {
+    "id": "note--56576488-f6a1-493a-bcb2-dff3cceb081b",
+    "kind": "assertion",
+    "computed_id": "note--858a5e06-0cc9-5f75-b82c-5c1b6f662cf9"
+   },
+   {
+    "id": "note--496fd87f-8685-4dc7-97e4-48aa611056b7",
+    "kind": "record",
+    "computed_id": "note--cd76e573-3a3a-55f8-98a6-812c2fdadfdc"
+   },
+   {
+    "id": "note--99334b68-7e49-499c-968e-474711527ee8",
+    "kind": "assertion",
+    "computed_id": "note--d0357728-7d2e-5a8f-8ddf-371fe19d5da1"
+   },
+   {
+    "id": "note--2d776dab-b240-4a15-929c-5a5cdc1252af",
+    "kind": "record",
+    "computed_id": "note--c55f3537-0253-55b0-8273-345f2f524d68"
+   },
+   {
+    "id": "note--0f579dcd-f160-4878-828e-c86a10745cf3",
+    "kind": "assertion",
+    "computed_id": "note--c90fe61d-d09b-52e8-a3f5-02cd6378abf7"
+   },
+   {
+    "id": "note--6abebcc9-90e5-4cdc-ae90-0eb22a000083",
+    "kind": "record",
+    "computed_id": "note--bb99bccd-9823-50d7-ab87-c8e6c9f3cc79"
+   },
+   {
+    "id": "note--fc43c53f-58c5-42c3-aa1b-a1ff5c01ef31",
+    "kind": "assertion",
+    "computed_id": "note--ed413c17-2608-5614-b69a-21e561518380"
+   },
+   {
+    "id": "note--ad8f9ae4-3c49-46b1-9346-fbcdb10d7859",
+    "kind": "assertion",
+    "computed_id": "note--5caa1574-289e-509e-8285-f5d0e8ce32a6"
+   },
+   {
+    "id": "note--8e09d983-d941-49fa-ba00-72cc27ce81e4",
+    "kind": "record",
+    "computed_id": "note--efb902f8-1b48-5d5d-80bd-3ea82e2f61d9"
+   },
+   {
+    "id": "note--1cb2744e-86ce-4f78-9b63-0a37dc75b9af",
+    "kind": "record",
+    "computed_id": "note--3cb54d34-0432-5e0a-ba41-ef7ebc2feb6f"
+   },
+   {
+    "id": "note--6f93b2ef-82b3-4864-a75d-a4a75be03ad8",
+    "kind": "assertion",
+    "computed_id": "note--d1dc394c-e4eb-5a48-80e4-70b0d428c9ea"
+   },
+   {
+    "id": "note--a6168e8b-227f-4bdb-88aa-87ca08844821",
+    "kind": "assertion",
+    "computed_id": "note--fd1333cd-c632-5f34-b5cd-dcc14763d76c"
+   },
+   {
+    "id": "note--69f2b085-8b12-45ee-bc4b-519d33bc4fff",
+    "kind": "record",
+    "computed_id": "note--5e16ae54-9fe2-579d-a92d-9a9135a3a210"
+   },
+   {
+    "id": "note--98b38514-91de-4e6a-84c0-245c62c8e18e",
+    "kind": "assertion",
+    "computed_id": "note--be45d968-edce-59cd-af5c-b5adc5e56b55"
+   },
+   {
+    "id": "note--3f76775c-684b-4239-bbdc-bd82119bcbce",
+    "kind": "record",
+    "computed_id": "note--eae9f66b-454a-59d6-9091-a2f1807e58c6"
+   },
+   {
+    "id": "note--d2e2d6ef-72e4-456a-ae88-9cf49e8e066c",
+    "kind": "assertion",
+    "computed_id": "note--848cfd87-0b0f-5373-bbcf-1f2e603fd135"
+   },
+   {
+    "id": "note--25b8791a-02ba-459a-b915-6a90b6a7be63",
+    "kind": "assertion",
+    "computed_id": "note--6f448fa0-0764-509e-b880-5cd4c0111b06"
+   },
+   {
+    "id": "note--4d1f3196-e0c7-48f3-838b-1e8c95614c94",
+    "kind": "assertion",
+    "computed_id": "note--53a0350b-7c06-5179-9543-718b2bde3c82"
+   },
+   {
+    "id": "note--fc4cdb9a-eb41-4788-97ec-e59f075f2451",
+    "kind": "record",
+    "computed_id": "note--6dd7c1db-1d5b-582e-a315-81b9779ddc89"
+   },
+   {
+    "id": "note--5c3484f1-d688-45fe-8a72-bd8105bc3c78",
+    "kind": "record",
+    "computed_id": "note--f1109a38-7656-50c6-b653-cac7fe0081a3"
+   },
+   {
+    "id": "note--d8d60a0d-35f2-450f-a6d5-740d81e47413",
+    "kind": "record",
+    "computed_id": "note--45b18a68-8fb5-5ebf-bf69-20281e23a09f"
+   },
+   {
+    "id": "note--1fb7814f-b490-444b-8c6e-5003844de6a6",
+    "kind": "assertion",
+    "computed_id": "note--86f5758d-1b14-500b-bd16-00d62eaef64f"
+   },
+   {
+    "id": "note--addc3ab5-f8de-441c-85a9-c6f822f3cea4",
+    "kind": "record",
+    "computed_id": "note--51359e96-e1fa-5553-a97f-3d7a880b5299"
+   },
+   {
+    "id": "note--f7f6e352-256f-4acf-a5e1-2751e1c40db9",
+    "kind": "assertion",
+    "computed_id": "note--edd80052-5d63-5eb3-a5c2-31b45ec16dd6"
+   },
+   {
+    "id": "note--797e31e8-94d8-4ed7-a364-cc1a3ed1eb28",
+    "kind": "record",
+    "computed_id": "note--3d154968-e7cc-503d-a60a-ce212e41fbb0"
+   },
+   {
+    "id": "note--9f17be6a-948c-4a64-9db5-515800dfacbd",
+    "kind": "assertion",
+    "computed_id": "note--8e5aca65-f04e-5bda-90d5-6ec6591b7349"
+   },
+   {
+    "id": "note--3836dd71-2e9e-423d-9edb-0e62916a78c4",
+    "kind": "assertion",
+    "computed_id": "note--4ca2ed0e-0e50-5122-9867-0ce395bb81d8"
+   }
+  ],
+  "authorization": [
+   {
+    "id": "note--450a1ff7-4d56-4758-9951-94504ea15a47",
+    "kind": "record",
+    "computed_id": "note--97022748-e626-53b1-9c05-b6e666c8d64d"
+   },
+   {
+    "id": "note--4d256d5f-b52d-40cd-a193-b8ea29f0c0f5",
+    "kind": "record",
+    "computed_id": "note--2707b838-e829-569e-b121-a2a793f6ae21"
+   },
+   {
+    "id": "note--11a547a1-b2d9-4aab-b183-4f2c0bae7898",
+    "kind": "record",
+    "computed_id": "note--ec42b5e2-50a1-5c36-a83d-5789db4d17b2"
+   },
+   {
+    "id": "note--f6fb5357-cf33-4aa2-99a1-0f886952f1c2",
+    "kind": "assertion",
+    "computed_id": "note--b1a4dcb4-b370-51a6-be68-fdc6bc1900b6"
+   },
+   {
+    "id": "note--27faad30-9b23-40b7-b728-2c7880baed85",
+    "kind": "record",
+    "computed_id": "note--05bb9dde-9cbe-5f5a-81bf-3de515fecb3a"
+   },
+   {
+    "id": "note--eaa12306-b4dd-40a8-9bf1-3d8ce0cecd6b",
+    "kind": "record",
+    "computed_id": "note--11cbed66-6868-5f51-a941-b087d6312b82"
+   },
+   {
+    "id": "note--e33dbf6b-4524-47bf-8fb9-fea5b4f88414",
+    "kind": "assertion",
+    "computed_id": "note--943435f9-239f-5787-a628-e6e341864374"
+   },
+   {
+    "id": "note--5aa033e4-f3a5-47ee-b63e-2c02dcef906e",
+    "kind": "assertion",
+    "computed_id": "note--22834bb1-bdc4-591b-b66d-73ffc55f1993"
+   }
+  ],
+  "fact-acceptance": [
+   {
+    "id": "note--557b9d39-1454-4566-b2cb-c6a0a7d689e2",
+    "kind": "record",
+    "computed_id": "note--c46b117c-86f0-5a8b-a8a9-b5406f520295"
+   },
+   {
+    "id": "note--3da0a803-e707-4e59-9697-d86053176f7d",
+    "kind": "record",
+    "computed_id": "note--9924d56c-866c-57d9-b42c-6bec98810d41"
+   },
+   {
+    "id": "note--940c2c12-1fe1-488c-9cec-984b3aa1f141",
+    "kind": "record",
+    "computed_id": "note--194a0795-d66d-5f74-b7df-6d7fb9cf2f64"
+   },
+   {
+    "id": "note--97388869-4287-48fe-9bd3-92a3db718d50",
+    "kind": "record",
+    "computed_id": "note--272cc1cc-af50-5ff6-bcc1-5bc6ee9e2700"
+   },
+   {
+    "id": "note--5187bec9-40df-46cb-90d6-3a0262d4f4a3",
+    "kind": "record",
+    "computed_id": "note--9418bc3a-14fa-5990-8437-7172c5241f7a"
+   },
+   {
+    "id": "note--8eeca266-4d5f-4daa-8bcb-406ed3043680",
+    "kind": "record",
+    "computed_id": "note--8f97de6d-b671-5e8e-97d9-983ae43fdfc9"
+   },
+   {
+    "id": "note--7ee6ffcf-8095-4533-9c4e-bbf150c234e7",
+    "kind": "record",
+    "computed_id": "note--bbdad7ec-34af-5508-ba99-2806d324870a"
+   },
+   {
+    "id": "note--6e98340e-4a10-434c-91f8-8614cfca3be7",
+    "kind": "record",
+    "computed_id": "note--6a24ffe1-36da-5087-8e2d-1158e190828f"
+   },
+   {
+    "id": "note--a0bb67ef-ff94-4aa6-8066-31fd160ae962",
+    "kind": "record",
+    "computed_id": "note--f0db9c43-e45e-5b79-b0a4-10102a7ad8d1"
+   },
+   {
+    "id": "note--6ea4a946-1ca9-4deb-ae03-8ffd85d8821b",
+    "kind": "assertion",
+    "computed_id": "note--d40c952d-4332-5e87-b3b3-280378892df2"
+   },
+   {
+    "id": "note--e6c0c0d8-3b0c-46cc-b90f-9815d5bff320",
+    "kind": "record",
+    "computed_id": "note--82abfb9b-d722-5752-9cbf-9e81979b0fcf"
+   },
+   {
+    "id": "note--ca2e03c4-a215-404a-9354-93a6ac7bb369",
+    "kind": "record",
+    "computed_id": "note--6831cdc1-b311-5c0e-8833-2c61514fc296"
+   },
+   {
+    "id": "note--7539655a-a30d-469f-9e57-9de7f4b5649d",
+    "kind": "record",
+    "computed_id": "note--19e81083-95ff-50d4-9370-bdb8e1ee9729"
+   },
+   {
+    "id": "note--1da75b98-fbe7-4408-b387-159661188422",
+    "kind": "assertion",
+    "computed_id": "note--468cda25-aaf0-5c7c-aacc-0e13addc3c0a"
+   },
+   {
+    "id": "note--bc7cb368-b114-4de3-a247-8877304f3cb0",
+    "kind": "assertion",
+    "computed_id": "note--955f1b50-9be4-521f-8f40-a1add0e8ed36"
+   },
+   {
+    "id": "note--72b8ca96-f66e-480c-b44e-5662cd23f705",
+    "kind": "assertion",
+    "computed_id": "note--c59ab1fc-9215-50e2-9873-9d290af0d5b0"
+   },
+   {
+    "id": "note--4ec14bd3-7137-455e-bad1-bf6476d212f4",
+    "kind": "assertion",
+    "computed_id": "note--18af6d14-690a-537e-8c83-95154e2bd854"
+   },
+   {
+    "id": "note--7d5a8616-fb09-4698-a4ee-83dfe3fda8a7",
+    "kind": "assertion",
+    "computed_id": "note--7f365e58-4a82-585a-8d51-8730a1a1283a"
+   },
+   {
+    "id": "note--b352e10f-7e03-420a-8bb5-2faca5078fa7",
+    "kind": "assertion",
+    "computed_id": "note--3798e45a-dd77-5ed7-85ca-bd128bf4f9c6"
+   },
+   {
+    "id": "note--06559912-bd00-4a29-bfd5-dfbe5ac160fd",
+    "kind": "assertion",
+    "computed_id": "note--08596099-b021-5be1-9eed-d01bb9f2adb4"
+   },
+   {
+    "id": "note--af918f43-d174-43b9-b381-2df7ad08ddd3",
+    "kind": "record",
+    "computed_id": "note--78eb4d5c-a308-5862-bba0-dfd46c778af5"
+   },
+   {
+    "id": "note--46064bca-9b68-4c8e-b117-d2532cc72404",
+    "kind": "record",
+    "computed_id": "note--659c15f9-fbcb-5591-82e0-c116676975af"
+   },
+   {
+    "id": "note--e560b607-0224-46ea-8dde-dab37c1c7435",
+    "kind": "record",
+    "computed_id": "note--0e4e858d-f2ab-5a3d-9700-1614fc645d5d"
+   },
+   {
+    "id": "note--b9da5439-7891-4b7a-af3a-6f030528f92c",
+    "kind": "record",
+    "computed_id": "note--1e895d70-61fa-5277-b682-0fc09482dcf4"
+   },
+   {
+    "id": "note--283efe6c-3fec-4bb9-aa88-1b4cf1d6b496",
+    "kind": "assertion",
+    "computed_id": "note--5593baf4-d75b-5b8d-8e24-542ec6cc116d"
+   },
+   {
+    "id": "note--3bf76b68-644d-4e28-ae40-94c6d0343a15",
+    "kind": "assertion",
+    "computed_id": "note--65b202c0-dda1-5cc8-9016-ba955d16788b"
+   },
+   {
+    "id": "note--e5d2f5fc-2d0c-438f-b9cf-6b0d48ef641b",
+    "kind": "assertion",
+    "computed_id": "note--45c04fe2-5b6f-5956-9daa-d9bfc7b3b9f0"
+   },
+   {
+    "id": "note--4e71af98-f4cb-4eae-a31d-b439111df80c",
+    "kind": "record",
+    "computed_id": "note--98608e7d-cc02-5409-b4d4-d24ab2990fcc"
+   },
+   {
+    "id": "note--5ae9576d-796d-4f8e-9bf1-df9d4b6ce9e4",
+    "kind": "assertion",
+    "computed_id": "note--4338857a-8421-5bb0-83a2-dc9e27036771"
+   },
+   {
+    "id": "note--048ae5b5-5694-43e5-b973-00bd82698c12",
+    "kind": "record",
+    "computed_id": "note--fbf61d66-c5fb-5a75-94f1-1cb7e7f64982"
+   },
+   {
+    "id": "note--e5811e1a-240e-43ed-9275-df1f0a0b4603",
+    "kind": "record",
+    "computed_id": "note--3de54fa5-ed53-572a-9c3e-267de188b568"
+   },
+   {
+    "id": "note--281db861-d61a-402f-8679-5b0d71d7f1c3",
+    "kind": "assertion",
+    "computed_id": "note--222c0db9-ac27-5860-9735-4fa9ab4d906a"
+   },
+   {
+    "id": "note--1fbfbc4b-cbd3-47ad-9fe4-e6a7c10c7090",
+    "kind": "assertion",
+    "computed_id": "note--bd02cdd9-365e-52cc-ba5c-981aec2c366d"
+   },
+   {
+    "id": "note--34b75423-b071-45f5-817a-d45424b1cdae",
+    "kind": "record",
+    "computed_id": "note--7728adc1-3753-5891-aacc-c60d2905decc"
+   },
+   {
+    "id": "note--1fc77a85-42b5-48a8-a27c-9906f6397e00",
+    "kind": "assertion",
+    "computed_id": "note--66d8689e-21b5-5f90-ad3e-00a9f3834ef2"
+   },
+   {
+    "id": "note--6639807e-3e13-4f20-810c-bc1a1064194e",
+    "kind": "assertion",
+    "computed_id": "note--c601c38a-df99-5a33-a032-625772df939e"
+   },
+   {
+    "id": "note--56576488-f6a1-493a-bcb2-dff3cceb081b",
+    "kind": "assertion",
+    "computed_id": "note--858a5e06-0cc9-5f75-b82c-5c1b6f662cf9"
+   },
+   {
+    "id": "note--496fd87f-8685-4dc7-97e4-48aa611056b7",
+    "kind": "record",
+    "computed_id": "note--cd76e573-3a3a-55f8-98a6-812c2fdadfdc"
+   },
+   {
+    "id": "note--99334b68-7e49-499c-968e-474711527ee8",
+    "kind": "assertion",
+    "computed_id": "note--d0357728-7d2e-5a8f-8ddf-371fe19d5da1"
+   },
+   {
+    "id": "note--2d776dab-b240-4a15-929c-5a5cdc1252af",
+    "kind": "record",
+    "computed_id": "note--c55f3537-0253-55b0-8273-345f2f524d68"
+   },
+   {
+    "id": "note--0f579dcd-f160-4878-828e-c86a10745cf3",
+    "kind": "assertion",
+    "computed_id": "note--c90fe61d-d09b-52e8-a3f5-02cd6378abf7"
+   },
+   {
+    "id": "note--6abebcc9-90e5-4cdc-ae90-0eb22a000083",
+    "kind": "record",
+    "computed_id": "note--bb99bccd-9823-50d7-ab87-c8e6c9f3cc79"
+   },
+   {
+    "id": "note--fc43c53f-58c5-42c3-aa1b-a1ff5c01ef31",
+    "kind": "assertion",
+    "computed_id": "note--ed413c17-2608-5614-b69a-21e561518380"
+   },
+   {
+    "id": "note--ad8f9ae4-3c49-46b1-9346-fbcdb10d7859",
+    "kind": "assertion",
+    "computed_id": "note--5caa1574-289e-509e-8285-f5d0e8ce32a6"
+   },
+   {
+    "id": "note--8e09d983-d941-49fa-ba00-72cc27ce81e4",
+    "kind": "record",
+    "computed_id": "note--efb902f8-1b48-5d5d-80bd-3ea82e2f61d9"
+   },
+   {
+    "id": "note--1cb2744e-86ce-4f78-9b63-0a37dc75b9af",
+    "kind": "record",
+    "computed_id": "note--3cb54d34-0432-5e0a-ba41-ef7ebc2feb6f"
+   },
+   {
+    "id": "note--6f93b2ef-82b3-4864-a75d-a4a75be03ad8",
+    "kind": "assertion",
+    "computed_id": "note--d1dc394c-e4eb-5a48-80e4-70b0d428c9ea"
+   },
+   {
+    "id": "note--a6168e8b-227f-4bdb-88aa-87ca08844821",
+    "kind": "assertion",
+    "computed_id": "note--fd1333cd-c632-5f34-b5cd-dcc14763d76c"
+   },
+   {
+    "id": "note--69f2b085-8b12-45ee-bc4b-519d33bc4fff",
+    "kind": "record",
+    "computed_id": "note--5e16ae54-9fe2-579d-a92d-9a9135a3a210"
+   },
+   {
+    "id": "note--98b38514-91de-4e6a-84c0-245c62c8e18e",
+    "kind": "assertion",
+    "computed_id": "note--be45d968-edce-59cd-af5c-b5adc5e56b55"
+   },
+   {
+    "id": "note--3f76775c-684b-4239-bbdc-bd82119bcbce",
+    "kind": "record",
+    "computed_id": "note--eae9f66b-454a-59d6-9091-a2f1807e58c6"
+   },
+   {
+    "id": "note--d2e2d6ef-72e4-456a-ae88-9cf49e8e066c",
+    "kind": "assertion",
+    "computed_id": "note--848cfd87-0b0f-5373-bbcf-1f2e603fd135"
+   },
+   {
+    "id": "note--25b8791a-02ba-459a-b915-6a90b6a7be63",
+    "kind": "assertion",
+    "computed_id": "note--6f448fa0-0764-509e-b880-5cd4c0111b06"
+   },
+   {
+    "id": "note--4d1f3196-e0c7-48f3-838b-1e8c95614c94",
+    "kind": "assertion",
+    "computed_id": "note--53a0350b-7c06-5179-9543-718b2bde3c82"
+   },
+   {
+    "id": "note--fc4cdb9a-eb41-4788-97ec-e59f075f2451",
+    "kind": "record",
+    "computed_id": "note--6dd7c1db-1d5b-582e-a315-81b9779ddc89"
+   },
+   {
+    "id": "note--5c3484f1-d688-45fe-8a72-bd8105bc3c78",
+    "kind": "record",
+    "computed_id": "note--f1109a38-7656-50c6-b653-cac7fe0081a3"
+   },
+   {
+    "id": "note--d8d60a0d-35f2-450f-a6d5-740d81e47413",
+    "kind": "record",
+    "computed_id": "note--45b18a68-8fb5-5ebf-bf69-20281e23a09f"
+   },
+   {
+    "id": "note--1fb7814f-b490-444b-8c6e-5003844de6a6",
+    "kind": "assertion",
+    "computed_id": "note--86f5758d-1b14-500b-bd16-00d62eaef64f"
+   },
+   {
+    "id": "note--addc3ab5-f8de-441c-85a9-c6f822f3cea4",
+    "kind": "record",
+    "computed_id": "note--51359e96-e1fa-5553-a97f-3d7a880b5299"
+   },
+   {
+    "id": "note--f7f6e352-256f-4acf-a5e1-2751e1c40db9",
+    "kind": "assertion",
+    "computed_id": "note--edd80052-5d63-5eb3-a5c2-31b45ec16dd6"
+   },
+   {
+    "id": "note--797e31e8-94d8-4ed7-a364-cc1a3ed1eb28",
+    "kind": "record",
+    "computed_id": "note--3d154968-e7cc-503d-a60a-ce212e41fbb0"
+   },
+   {
+    "id": "note--9f17be6a-948c-4a64-9db5-515800dfacbd",
+    "kind": "assertion",
+    "computed_id": "note--8e5aca65-f04e-5bda-90d5-6ec6591b7349"
+   },
+   {
+    "id": "note--3836dd71-2e9e-423d-9edb-0e62916a78c4",
+    "kind": "assertion",
+    "computed_id": "note--4ca2ed0e-0e50-5122-9867-0ce395bb81d8"
+   }
+  ],
+  "generic-service": [
+   {
+    "id": "note--ded90e20-bb60-43c6-a8f1-cd0ea5bddc98",
+    "kind": "record",
+    "computed_id": "note--b45fbcce-cebd-51c5-a67b-0df90ccd9861"
+   },
+   {
+    "id": "note--4a011181-2471-4d87-b18d-c1b199b55913",
+    "kind": "record",
+    "computed_id": "note--09b3c71c-0703-587d-bc0b-5b74d6c6bc45"
+   },
+   {
+    "id": "note--f01bb72d-6d02-437d-97f8-45e578dad5ea",
+    "kind": "record",
+    "computed_id": "note--b5b208e2-6086-5055-92d2-4625dfc0ef1b"
+   },
+   {
+    "id": "note--0e1436c4-7cce-4f0f-8580-aa2ce13eeaed",
+    "kind": "record",
+    "computed_id": "note--0fe50a0d-07f0-5ca1-971a-f579472d2040"
+   },
+   {
+    "id": "note--6100b0fd-36f6-4a88-9dbb-70289479d945",
+    "kind": "record",
+    "computed_id": "note--1a43b593-4383-5b8d-b42b-cf448f7eab1f"
+   },
+   {
+    "id": "note--e3656a5b-f8af-45a3-8dbc-66c2a38c902d",
+    "kind": "assertion",
+    "computed_id": "note--4d4c81e7-36ac-55c6-bd7f-e76fc2713563"
+   }
+  ],
+  "rrc-storm": [
+   {
+    "id": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0",
+    "kind": "record",
+    "computed_id": "note--61c3ffe1-a4e4-594a-ba23-319701e7ad1d"
+   },
+   {
+    "id": "note--6b89b91d-750e-4994-9b91-f0e57a8afdf7",
+    "kind": "record",
+    "computed_id": "note--78a8a25c-13ae-549b-820b-e7a25c3ce277"
+   },
+   {
+    "id": "note--ac518991-c2f3-490c-9e1a-698726bc376b",
+    "kind": "record",
+    "computed_id": "note--764164c9-8651-5193-b604-f36f9103d343"
+   },
+   {
+    "id": "note--36ceb69d-5955-49c4-b094-c29874836c24",
+    "kind": "record",
+    "computed_id": "note--2f1f8722-41a7-5437-a0cc-4faf6751bb17"
+   },
+   {
+    "id": "note--fea113ba-6528-4fa5-a36e-4ae75ecdde06",
+    "kind": "record",
+    "computed_id": "note--2278789b-7857-55e6-9fb0-9b94beaba5cc"
+   },
+   {
+    "id": "note--955f8531-16e4-458b-9cfd-6cf2337843f2",
+    "kind": "record",
+    "computed_id": "note--9ea89fbf-67a2-5a63-8a6e-afdf7401fb2e"
+   },
+   {
+    "id": "note--311b4a83-1f06-4a6d-9c2e-ac253f14302b",
+    "kind": "record",
+    "computed_id": "note--09b4d0e5-f26e-5aad-9afe-77e91213a82b"
+   },
+   {
+    "id": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+    "kind": "record",
+    "computed_id": "note--99c6f262-46b1-5420-852a-c2999043dfa9"
+   },
+   {
+    "id": "note--50e7cd72-2f38-4904-abf2-6e1f1d094615",
+    "kind": "assertion",
+    "computed_id": "note--f6c8ca0f-0db8-5065-9537-e03c9861b78b"
+   },
+   {
+    "id": "note--c32e280f-ea69-4c4d-b441-dc49baf3504e",
+    "kind": "assertion",
+    "computed_id": "note--42726321-94b1-5077-8cd1-165c455ded55"
+   },
+   {
+    "id": "note--9f0d4d6b-0f88-41fe-bfd0-11eb60a6b50c",
+    "kind": "assertion",
+    "computed_id": "note--16575661-9b43-51b1-ac44-1ddc5f66cf4a"
+   },
+   {
+    "id": "note--666b74fb-0a63-4416-b763-9c796ad30d1d",
+    "kind": "assertion",
+    "computed_id": "note--9531718c-91c2-53be-bad9-a33885aa416b"
+   },
+   {
+    "id": "note--5e086832-1766-4c75-a52b-8d2f209a7531",
+    "kind": "assertion",
+    "computed_id": "note--821fa331-e315-5b21-84cb-bbcc491f985e"
+   },
+   {
+    "id": "note--c2ae8129-40cd-4942-9684-1d3179854254",
+    "kind": "assertion",
+    "computed_id": "note--95828bc6-b59e-5b98-90c5-c4efbe90a88d"
+   },
+   {
+    "id": "note--d9c5ae77-db2b-43ec-ae5f-e80e521dd5e5",
+    "kind": "record",
+    "computed_id": "note--f18fd652-4bcb-5a66-9e1b-48584b315e0e"
+   },
+   {
+    "id": "note--ccc15881-ac76-4c3d-92c2-4b7d0a08b5c5",
+    "kind": "record",
+    "computed_id": "note--51eed01b-9871-58a7-84ff-83ef4e126604"
+   },
+   {
+    "id": "note--4aafe93c-bc21-4c72-b99d-ef8830d5be8d",
+    "kind": "record",
+    "computed_id": "note--64a11600-d022-57ab-9070-bd867c18a39c"
+   },
+   {
+    "id": "note--fbbc4c0b-dd5f-4533-81ae-6a8dea1bad0c",
+    "kind": "assertion",
+    "computed_id": "note--b349632a-ebda-5008-9192-5ff5f531fb0f"
+   },
+   {
+    "id": "note--f86ed629-1735-49c2-83b4-8e4de705e42c",
+    "kind": "assertion",
+    "computed_id": "note--ea2e644c-f0b1-52ff-99b7-181a99a462b7"
+   },
+   {
+    "id": "note--a85591b4-7238-4c2d-8611-8e8587ee607b",
+    "kind": "record",
+    "computed_id": "note--8346788e-c01f-5f6c-8ca2-0480c1544fb3"
+   },
+   {
+    "id": "note--56c735e3-1c12-41a7-8fc7-47a5391ff166",
+    "kind": "record",
+    "computed_id": "note--7b2c5228-425c-589c-a434-5ea7846b8469"
+   },
+   {
+    "id": "note--c7cd7410-ae96-4690-9e40-1e2a893e3530",
+    "kind": "record",
+    "computed_id": "note--161c9eb1-6c57-5923-b206-107135dbe5e9"
+   },
+   {
+    "id": "note--52ef2f9e-e5ab-4976-be9c-574d32b067ea",
+    "kind": "assertion",
+    "computed_id": "note--b871f5a7-197f-5778-9147-994e79da35b1"
+   },
+   {
+    "id": "note--a013232e-d07d-427e-b4af-c1747ed64841",
+    "kind": "record",
+    "computed_id": "note--0836b4fe-2774-52ba-8f05-77982037abc7"
+   },
+   {
+    "id": "note--aaf41786-f57d-4742-9613-5e42f2aa6438",
+    "kind": "assertion",
+    "computed_id": "note--91b2906d-c8af-5aef-b711-8f722897db85"
+   },
+   {
+    "id": "note--c9e274ec-ba3a-46f0-9cb9-97b0f933db2b",
+    "kind": "record",
+    "computed_id": "note--71cd0671-023a-54c5-818a-4ac113108d34"
+   },
+   {
+    "id": "note--a90d8675-4220-423d-b945-f89b068f0745",
+    "kind": "record",
+    "computed_id": "note--63ccf446-a2eb-5d81-8ef1-a38ea62aaff1"
+   },
+   {
+    "id": "note--79a807bf-c586-457d-a3db-1f898d246076",
+    "kind": "assertion",
+    "computed_id": "note--56fb2e0e-b3de-5733-ab28-e0e119cebe5b"
+   },
+   {
+    "id": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+    "kind": "record",
+    "computed_id": "note--c3ca21f4-d914-5b32-8d33-86df1cfe0781"
+   },
+   {
+    "id": "note--fe2c0fbd-3973-4819-8547-d65b98866488",
+    "kind": "record",
+    "computed_id": "note--ac3ae67b-3ea1-5849-89ee-373897a014f3"
+   },
+   {
+    "id": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133",
+    "kind": "record",
+    "computed_id": "note--0fe64c00-5a8e-5f79-84a3-da00fbe4fe69"
+   },
+   {
+    "id": "note--12ecc1a2-5f4a-4c5c-94dc-cb3e2ecd8a91",
+    "kind": "assertion",
+    "computed_id": "note--72881cc2-01c4-5fce-82c7-6f0e9e1864ba"
+   },
+   {
+    "id": "note--acb21a50-4c2c-4488-b5da-52e83fbe5ce6",
+    "kind": "record",
+    "computed_id": "note--6da2d823-e98c-5c20-b856-5286952233e0"
+   },
+   {
+    "id": "note--a5493ec7-0748-4da7-9566-c3b7d65655f8",
+    "kind": "record",
+    "computed_id": "note--0dccdeea-b386-5b15-9159-888b9536aa59"
+   },
+   {
+    "id": "note--60c32886-4656-4170-ae19-502c2b1b047a",
+    "kind": "record",
+    "computed_id": "note--cb8ee344-7e0f-5637-801c-883446ecb67c"
+   },
+   {
+    "id": "note--e4e79690-f152-430f-b2c9-66efb256fa44",
+    "kind": "assertion",
+    "computed_id": "note--31a90c6a-6d8a-5d9d-b00c-ab07276b96e7"
+   },
+   {
+    "id": "note--536b7db4-25ab-4137-8325-48a0c676c619",
+    "kind": "assertion",
+    "computed_id": "note--213bd1de-823d-51af-a579-7ba7e1d1d4cb"
+   },
+   {
+    "id": "note--75de61ff-18cf-4016-90d5-fb682f062044",
+    "kind": "assertion",
+    "computed_id": "note--fcc64857-30c9-5802-ae3f-4b7a0c2dfead"
+   },
+   {
+    "id": "note--ae07ff87-5543-47ef-bfcc-ebb60d45fedd",
+    "kind": "record",
+    "computed_id": "note--78e417bb-0d49-5593-87cc-495c9d193e14"
+   },
+   {
+    "id": "note--796ce9c0-f79b-4437-955e-6160fde35910",
+    "kind": "assertion",
+    "computed_id": "note--96116a56-6469-5984-a09a-654e73d36c55"
+   },
+   {
+    "id": "note--d6051948-6339-4f52-9be6-ac0014687f48",
+    "kind": "assertion",
+    "computed_id": "note--3abc4494-4bfb-56bc-b920-fb5fca7d11b7"
+   }
+  ]
+ },
+ "support": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--50a74cff-026f-4c84-aa8f-f5f8d837115f",
+   "created": "2026-11-17T00:00:00.000Z",
+   "modified": "2026-11-17T00:00:00.000Z",
+   "name": "SSTIX test second producer",
+   "description": "Test-only identity for the OpenCTI step 3 tests. Not a packaged SSTIX example.",
+   "identity_class": "organization"
+  }
+ ],
+ "cases": {
+  "record-a": {
+   "purpose": "A source record with a random ID.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--f11fc8de-3eb4-49c8-8f8d-e0e973e1d036",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record a.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/a"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--401716c7-cf22-536f-8339-5d93877aab9b",
+   "main_id_when_new": "note--401716c7-cf22-536f-8339-5d93877aab9b"
+  },
+  "record-a-fresh-id": {
+   "purpose": "The same source record under another random ID: found by its computed ID.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--2e7abed5-658e-430d-8569-80bb0977e471",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record a.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/a"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--401716c7-cf22-536f-8339-5d93877aab9b",
+   "main_id_when_new": "note--401716c7-cf22-536f-8339-5d93877aab9b"
+  },
+  "record-a-other-producer": {
+   "purpose": "The same record key from another producer: another computed ID, a separate note.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--f99e6ae5-c3c7-4558-bad3-67d4ab3e1d35",
+    "created_by_ref": "identity--50a74cff-026f-4c84-aa8f-f5f8d837115f",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record a.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/a"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--26d7d67d-06d9-5a02-a807-800d646dbb10",
+   "main_id_when_new": "note--26d7d67d-06d9-5a02-a807-800d646dbb10"
+  },
+  "record-a-other-key": {
+   "purpose": "The ID of record-a with another record key: rejected (SSTIX_RECORD_KEY_CONFLICT).",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--f11fc8de-3eb4-49c8-8f8d-e0e973e1d036",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record b.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/b"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--3fb827ef-f31e-5d22-bdc0-b267faafc117",
+   "main_id_when_new": "note--3fb827ef-f31e-5d22-bdc0-b267faafc117"
+  },
+  "assessment-a-v1": {
+   "purpose": "An assessment with a random ID, first version.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--9fddb5fe-f121-4709-8c1d-5c6a1f99f50d",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-19T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Assessment: first version.",
+    "object_refs": [
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+     "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "assertion": {
+       "assertion_kind": "relationship-evidence",
+       "subject_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+       ],
+       "body": {
+        "relationship_ref": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+        "basis": "reported",
+        "result": "supported"
+       },
+       "evidence_links": [
+        {
+         "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+         "role": "supports"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "kind": "assertion",
+   "computed_id": "note--e545e0ac-429b-5f9a-bc0a-4d14a4abfb7d",
+   "main_id_when_new": "note--e545e0ac-429b-5f9a-bc0a-4d14a4abfb7d"
+  },
+  "assessment-a-v2": {
+   "purpose": "The same ID, changed text, later modified: replaces the stored version.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--9fddb5fe-f121-4709-8c1d-5c6a1f99f50d",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-20T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Assessment: second version.",
+    "object_refs": [
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+     "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "assertion": {
+       "assertion_kind": "relationship-evidence",
+       "subject_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+       ],
+       "body": {
+        "relationship_ref": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+        "basis": "reported",
+        "result": "supported"
+       },
+       "evidence_links": [
+        {
+         "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+         "role": "supports"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "kind": "assertion",
+   "computed_id": "note--93c6200f-a887-5281-96de-2729c3857c97",
+   "main_id_when_new": "note--93c6200f-a887-5281-96de-2729c3857c97"
+  },
+  "assessment-a-v0": {
+   "purpose": "The same ID, changed text, earlier modified: not applied (SSTIX_VERSION_NOT_APPLIED).",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--9fddb5fe-f121-4709-8c1d-5c6a1f99f50d",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-18T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Assessment: an older version.",
+    "object_refs": [
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+     "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "assertion": {
+       "assertion_kind": "relationship-evidence",
+       "subject_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+       ],
+       "body": {
+        "relationship_ref": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+        "basis": "reported",
+        "result": "supported"
+       },
+       "evidence_links": [
+        {
+         "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+         "role": "supports"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "kind": "assertion",
+   "computed_id": "note--2e63f3e1-8fbd-516d-bd2b-14e08a6ba65d",
+   "main_id_when_new": "note--2e63f3e1-8fbd-516d-bd2b-14e08a6ba65d"
+  },
+  "assessment-a-v2-fresh-id": {
+   "purpose": "The second version under another random ID: found by its computed ID.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--0dd6a32c-c059-4534-97bf-c82d73d9c869",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-20T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Assessment: second version.",
+    "object_refs": [
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+     "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "assertion": {
+       "assertion_kind": "relationship-evidence",
+       "subject_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+       ],
+       "body": {
+        "relationship_ref": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+        "basis": "reported",
+        "result": "supported"
+       },
+       "evidence_links": [
+        {
+         "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+         "role": "supports"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "kind": "assertion",
+   "computed_id": "note--93c6200f-a887-5281-96de-2729c3857c97",
+   "main_id_when_new": "note--93c6200f-a887-5281-96de-2729c3857c97"
+  },
+  "kind-conflict": {
+   "purpose": "An assessment under the ID of record-a: rejected (SSTIX_E01_KIND_CONFLICT).",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--f11fc8de-3eb4-49c8-8f8d-e0e973e1d036",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-19T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Assessment: under the ID of a source record.",
+    "object_refs": [
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+     "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "assertion": {
+       "assertion_kind": "relationship-evidence",
+       "subject_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+       ],
+       "body": {
+        "relationship_ref": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+        "basis": "reported",
+        "result": "supported"
+       },
+       "evidence_links": [
+        {
+         "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+         "role": "supports"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "kind": "assertion",
+   "computed_id": "note--4600d383-0108-59d4-ad87-4dd7f9d74a58",
+   "main_id_when_new": "note--4600d383-0108-59d4-ad87-4dd7f9d74a58"
+  },
+  "two-matches": {
+   "purpose": "record-a under the ID of assessment-a: matches both stored notes, rejected (SSTIX_NOTE_ID_CONFLICT).",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--9fddb5fe-f121-4709-8c1d-5c6a1f99f50d",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record a.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/a"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--401716c7-cf22-536f-8339-5d93877aab9b",
+   "main_id_when_new": "note--401716c7-cf22-536f-8339-5d93877aab9b"
+  },
+  "invalid-e01": {
+   "purpose": "A source record without evidence_kind: rejected by the JSON Schema.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--d9f0b7c0-e6f6-4abf-9c86-269bdefda9aa",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record invalid.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/invalid"
+       },
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": null,
+   "main_id_when_new": null
+  },
+  "plain-a": {
+   "purpose": "A note without SSTIX content.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--dd1c84e4-4fa9-40d7-81ac-e0d9a2729d41",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). A plain note.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ]
+   },
+   "kind": null,
+   "computed_id": null,
+   "main_id_when_new": null
+  },
+  "plain-a-gains-e01": {
+   "purpose": "The ID of plain-a with E01: the note takes the computed ID and keeps its previous IDs as aliases.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--dd1c84e4-4fa9-40d7-81ac-e0d9a2729d41",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record c.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/c"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--a42c9ab0-5791-51bf-bffe-8e666817a54d",
+   "main_id_when_new": "note--a42c9ab0-5791-51bf-bffe-8e666817a54d"
+  },
+  "plain-same-content-as-record-a": {
+   "purpose": "A plain note with the content and created time of record-a: stays a separate note.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--0b1f3790-be06-42fd-9aaf-6ec4a380626b",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record a.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ]
+   },
+   "kind": null,
+   "computed_id": null,
+   "main_id_when_new": null
+  },
+  "plain-for-record-a": {
+   "purpose": "A plain note under the ID of record-a: content and object_refs are not applied, the label is (SSTIX_PLAIN_UPDATE_NOT_APPLIED).",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--f11fc8de-3eb4-49c8-8f8d-e0e973e1d036",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). A plain note sent under the ID of an SSTIX source record.",
+    "object_refs": [
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "labels": [
+     "sstix-step-3-plain-update"
+    ]
+   },
+   "kind": null,
+   "computed_id": null,
+   "main_id_when_new": null
+  },
+  "assessment-code-tag": {
+   "purpose": "An assessment whose text holds a code tag, which the stock import rewrites: stored as received.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--ea3d9d20-48ec-4042-9e19-cfdf06744ffa",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-19T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Assessment: the value <code>rrc.setup</code> is kept as received.",
+    "object_refs": [
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+     "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "assertion": {
+       "assertion_kind": "relationship-evidence",
+       "subject_refs": [
+        "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+        "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+       ],
+       "body": {
+        "relationship_ref": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+        "basis": "reported",
+        "result": "supported"
+       },
+       "evidence_links": [
+        {
+         "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+         "role": "supports"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "kind": "assertion",
+   "computed_id": "note--afa9fcb3-c505-594b-a8a5-ff2bced83496",
+   "main_id_when_new": "note--afa9fcb3-c505-594b-a8a5-ff2bced83496"
+  },
+  "record-no-creator": {
+   "purpose": "A source record without created_by_ref: the recipe input has no created_by_ref.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--2d4579fe-90cf-4f1d-a7e3-deeab99a14f8",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record no-creator.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/no-creator"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--a7cfd8e3-51ea-5e83-a34b-2b0e53275eb6",
+   "main_id_when_new": "note--a7cfd8e3-51ea-5e83-a34b-2b0e53275eb6"
+  },
+  "record-fixed-id": {
+   "purpose": "A source record that arrives with a name-based ID: the ID is kept, the computed ID is an alias.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--0e1dea99-dfd3-5d54-afab-e799c491dca4",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record d.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/d"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--a8866297-f50d-57ff-ab07-cba847fde233",
+   "main_id_when_new": "note--0e1dea99-dfd3-5d54-afab-e799c491dca4"
+  },
+  "record-fixed-id-fresh": {
+   "purpose": "The same source record under a random ID: found by its computed ID, the main ID does not change.",
+   "object": {
+    "type": "note",
+    "spec_version": "2.1",
+    "id": "note--46d1d9af-3dd4-40f3-951b-c8cc9eddb5e7",
+    "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+    "created": "2026-11-17T00:00:00.000Z",
+    "modified": "2026-11-17T00:00:00.000Z",
+    "content": "TEST ONLY (OpenCTI step 3). Source record d.",
+    "object_refs": [
+     "artifact--c1682612-c0a3-49e3-8532-ce5906f20cab",
+     "infrastructure--4e2cfc35-459d-4fd6-8277-4639829b9f91",
+     "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92"
+    ],
+    "extensions": {
+     "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+      "extension_type": "property-extension",
+      "record": {
+       "record_key": {
+        "source_namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+        "source_revision": "constructed-r2",
+        "locator_scheme": "json-pointer",
+        "record_locator": "/records/opencti-step-3/d"
+       },
+       "evidence_kind": "direct-record",
+       "origin_roles": [
+        {
+         "role": "collector",
+         "origin_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+         "sensor_id": "rrc-storm-fixture-generator"
+        }
+       ]
+      }
+     }
+    },
+    "external_references": [
+     {
+      "source_name": "Constructed SSTIX 0.1.1 fixture",
+      "external_id": "/records/inventory-gnb-1"
+     }
+    ]
+   },
+   "kind": "record",
+   "computed_id": "note--a8866297-f50d-57ff-ab07-cba847fde233",
+   "main_id_when_new": "note--a8866297-f50d-57ff-ab07-cba847fde233"
+  }
+ }
+}
