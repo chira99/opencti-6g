@@ -16,8 +16,8 @@ says. The flag is on by default in this fork. Switch it off with
 on an instance that already holds SSTIX data is not supported, apart from not failing as
 a whole.
 
-Implemented so far: E02, E01, E03 and the relationship types. References inside a
-payload and whole-bundle export are not implemented yet.
+Implemented so far: E02, E01, E03, the relationship types and the export (references
+inside a payload, the exchange bundle).
 
 ## Files
 
@@ -39,9 +39,12 @@ payload and whole-bundle export are not implemented yet.
 | `sstix-relationships.ts` | The four SSTIX relationship types, the pairs of types they join, the added `targets` pair, and the check that refuses their creation when the flag is off |
 | `sstix-received.ts` | What the bundle splitter does for SSTIX: the copy of a note's `created_by_ref` and `object_refs` as received, and the rule that leaves the body of an observation alone |
 | `sstix-work.ts` | Messages written into the importing work |
-| `sstix-export.ts` | SSTIX entries for the `extensions` of an exported STIX object, and the exported form of an observation |
+| `sstix-export.ts` | What the STIX converter emits for SSTIX: the entries for `extensions`, the exported form of an observation, `object_refs` of a note, the form of a marking definition, and the exchange bundle. No database access |
+| `sstix-references.ts` | References inside a payload: how one is recognised, collected and replaced, and the data the loader attaches to a loaded object for the converter |
+| `sstix-loader.ts` | The one function the platform's loader calls: looks up the targets of the references and, when asked, reads the bytes of an Artifact |
+| `sstix-bundle-domain.ts` | The function behind the query `sstixExchangeBundle` |
 | `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events |
-| `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation |
+| `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation; the query `sstixExchangeBundle` |
 
 ## E02 on infrastructure and identity
 
@@ -135,9 +138,8 @@ observable type of its own (`Sstix-Observation`), not an extension on an existin
   properties that differ; the stored one is kept. Markings, labels and external
   references follow the platform's rules: an arrival can add one and removes none.
 - **References in the body.** `evidence_ref`, `resource_ref`, `definition_ref`,
-  `prior_record_ref` and the like are stored and exported as received. They are not
-  resolved, not rewritten to the ID the platform gave their target, and not turned into
-  relationships. Both bundle splitters leave every property of an observation alone,
+  `prior_record_ref` and the like are stored as received and are not turned into
+  relationships. An export writes each one as the current ID of its target (see Export). Both bundle splitters leave every property of an observation alone,
   except `object_marking_refs`. `granular_markings` stay in the body and are not enforced.
 - **Export.** The object the platform builds for any observable (ID, type, markings, its
   own extension entries), with the stored body laid over it and the E03 entry in
@@ -197,6 +199,74 @@ between a pair of types that STIX does not list for it.
   (`schemaRelationsTypesMapping`) and has no translation for the four names; how it
   shows these relationships has not been checked. pycti has no list of relationship
   types and is not changed.
+
+## Export
+
+What follows applies to every STIX 2.1 output the platform builds from stored objects,
+unless a line says otherwise. An export never changes what is stored.
+
+- **Where.** `loadElementsWithDependencies` in `src/database/middleware.ts` calls
+  `attachSstixExportData` (`sstix-loader.ts`) on the objects it has loaded. That call is
+  the one line this module adds to that file. It looks up what the converter needs and
+  attaches it to each loaded object under a JavaScript symbol, which no index, queue or
+  serialised event can carry. The converter (`src/database/stix-2-1-converter.ts`) has no
+  database access and reads what was attached through `sstix-export.ts`. With the flag off
+  the call returns at once. A failure of the lookup is logged and the load goes on: the
+  export then carries the references as stored.
+- **References inside a payload.** A payload names other objects by the ID its producer
+  gave them, and the platform gives most objects another ID. On export every reference in
+  an E01 or E02 entry and in the body of an observation is written as the current
+  standard ID of its target. A reference is any string of the form `<type>--<UUID>`, at
+  any depth. Nothing under an identity property is touched (`source_key`,
+  `projection_key`, `interpretation_version`, the five fields of a scoped identifier,
+  `record_key`): IDs are computed from these, and they hold URIs and codes, not
+  references. The target is looked up among internal IDs, standard IDs and the IDs an
+  object arrived with, with the rights of the requesting user. A reference stays as it was
+  stored when its target is not in the platform, when the user may not see it, or when two
+  stored objects answer to it (logged as a warning).
+- **`object_refs` of a note with an E01 entry.** The list the producer sent
+  (`x_sstix_object_refs`) is the record. It is exported in the producer's order, each
+  entry as the current ID of its target. An entry whose target is absent, or not visible
+  to the requesting user, is left out, as the platform leaves out any such link. The
+  lookup is the platform's own, by ID and markings: a relationship the user may read stays
+  in the list even when the platform does not export it to that user because one of its
+  ends is hidden, as it stays in the platform's own list. Objects
+  linked to the note on the platform after import follow at the end. A note that lists
+  itself keeps that entry, which the platform cannot hold as a link. A consequence: a link
+  of the producer's list that is removed on the platform is still exported while its
+  target is stored; a later version from the producer replaces the list. Without the
+  loader's data (an event built at write time), with the flag off, and for any other
+  note, the platform's own list is exported.
+- **Marking definition.** Exported without `modified`, which STIX 2.1 does not define
+  for this type. A statement also carries its text as `definition.statement`; `name`
+  stays. With the flag off the platform's own form is exported.
+- **Artifact.** The platform stores the bytes of an Artifact as a file and exports the
+  Artifact without `payload_bin`. The exchange bundle puts the bytes back. Its load asks
+  for them with the option `sstixArtifactPayload`, and the loader reads the file when the
+  Artifact has a SHA-256 and a stored file whose size is at most the cap, whose markings
+  the user may see, and whose bytes have that SHA-256. At most three files of an Artifact
+  are tried. The cap is `sstix:artifact_payload_max_bytes` (environment
+  `SSTIX__ARTIFACT_PAYLOAD_MAX_BYTES`), 5 MiB by default. An Artifact above the cap, or
+  one that fails a condition, is exported as the platform exports it: without
+  `payload_bin` and without `url`, which a STIX validator rejects. No other output
+  (`stix`, `toStix`, events, streams) carries the bytes.
+- **Exchange bundle.** `sstixExchangeBundle(ids: [String!]!): String`, with the capability
+  `KNOWLEDGE` and the flag `SSTIX`, in `sstix-bundle-domain.ts`. It returns a STIX 2.1
+  bundle as JSON text: the objects the user may see, in the order asked for. An ID may be
+  an internal ID, a standard ID or an ID the object arrived with. An ID that names
+  nothing, or an object the user may not see, is left out without an error; an object
+  named twice is exported once. At most 5,000 IDs. When an object carries SSTIX content,
+  the three Extension Definitions and the Identity of their producer are appended as the
+  package ships them, unless an object with the same ID is already there. Only the objects
+  asked for are exported: nothing they refer to is added. The query is not wired to
+  streams, TAXII, the export connectors or the user interface.
+- **Not covered.** OpenCTI adds its own extension entries to every exported object. The
+  SSTIX profile is closed, so the package validator rejects them, and the platform does
+  not remove them; `opencti-integration/tools/strip_opencti_additions.py` in the SSTIX
+  model workspace removes them for a test. pycti's own export (`prepare_export`) does not
+  use this path. An exchange bundle reads the file of every Artifact it holds, so it gets
+  slower as their number and size grow. A reference to an object the user may not see is
+  exported as the producer's ID, which that user can already read in the stored payload.
 
 ## Validation boundary
 

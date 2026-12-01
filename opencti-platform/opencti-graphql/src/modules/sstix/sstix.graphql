@@ -266,3 +266,12 @@ input SstixObservationAddInput {
 extend type Mutation {
   sstixObservationAdd(input: SstixObservationAddInput!): SstixObservation @auth(for: [KNOWLEDGE_KNUPDATE])
 }
+
+# The exchange bundle of a set of objects, as JSON text: a STIX 2.1 bundle of the objects
+# the user may see, in the order asked for, with every reference inside an SSTIX payload
+# written as the current ID of its target and the bytes of an Artifact as payload_bin.
+# When an object carries SSTIX content the three SSTIX Extension Definitions and the
+# Identity of their producer are appended. IDs: internal, standard or any known STIX ID.
+extend type Query {
+  sstixExchangeBundle(ids: [String!]!): String @auth(for: [KNOWLEDGE]) @ff(flags: ["SSTIX"])
+}

@@ -1,5 +1,6 @@
 import { registerGraphqlSchema } from '../../graphql/schema';
 import type { AuthContext, AuthUser } from '../../types/user';
+import { sstixExchangeBundleByIds } from './sstix-bundle-domain';
 import { SSTIX_E01_ATTRIBUTE, SSTIX_E02_ATTRIBUTE, SSTIX_E03_ATTRIBUTE } from './sstix-names';
 import { addSstixObservation, type SstixObservationAddInput } from './sstix-observation-domain';
 import sstixTypeDefs from './sstix.graphql';
@@ -31,6 +32,11 @@ const sstixResolvers = {
   System: carrierResolvers,
   Note: noteResolvers,
   SstixObservation: observationResolvers,
+  Query: {
+    sstixExchangeBundle: (_: unknown, { ids }: { ids: string[] }, context: AuthContext) => {
+      return sstixExchangeBundleByIds(context, context.user as AuthUser, ids);
+    },
+  },
   Mutation: {
     sstixObservationAdd: (_: unknown, { input }: { input: SstixObservationAddInput }, context: AuthContext) => {
       return addSstixObservation(context, context.user as AuthUser, input);

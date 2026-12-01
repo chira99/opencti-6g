@@ -127,7 +127,7 @@ import { assertType, cleanObject, convertObjectReferences, convertToStixDate, is
 import { type StoreRelationPir } from '../modules/pir/pir-types';
 import { pushAll } from '../utils/arrayUtil';
 import { flattenCustomFieldValuesForStix } from '../modules/customField/custom-field-stix-utils';
-import { sstixObservationToStix, sstixStixExtensions } from '../modules/sstix/sstix-export';
+import { sstixArtifactPayloadBin, sstixMarkingToStix, sstixNoteObjectRefs, sstixObservationToStix, sstixStixExtensions } from '../modules/sstix/sstix-export';
 import { ENTITY_TYPE_SSTIX_OBSERVATION } from '../modules/sstix/sstix-names';
 
 export const isTrustedStixId = (stixId: string): boolean => {
@@ -595,7 +595,7 @@ const convertNoteToStix = (instance: StoreEntity, type: string): SDO.StixNote =>
     abstract: instance.attribute_abstract,
     content: instance.content,
     authors: instance.authors,
-    object_refs: convertObjectReferences(instance),
+    object_refs: sstixNoteObjectRefs(instance, convertObjectReferences(instance)),
     note_types: instance.note_types,
     likelihood: instance.likelihood,
     extensions: {
@@ -659,7 +659,7 @@ const convertArtifactToStix = (instance: StoreCyberObservable, type: string): SC
   return {
     ...stixCyberObject,
     mime_type: instance.mime_type,
-    payload_bin: instance.payload_bin,
+    payload_bin: instance.payload_bin ?? sstixArtifactPayloadBin(instance),
     url: instance.url,
     hashes: instance.hashes ?? {}, // TODO JRI Find a way to make that mandatory
     encryption_algorithm: instance.encryption_algorithm,
@@ -1384,7 +1384,7 @@ const convertInPirRelToStix = (instance: StoreRelationPir): SRO.StixRelation => 
 // SMO - SDO
 const convertMarkingToStix = (instance: StoreEntity): SMO.StixMarkingDefinition => {
   const marking = buildStixMarkings(instance);
-  return {
+  return sstixMarkingToStix({
     ...marking,
     name: instance.definition,
     definition_type: instance.definition_type,
@@ -1395,7 +1395,7 @@ const convertMarkingToStix = (instance: StoreEntity): SMO.StixMarkingDefinition 
         color: instance.x_opencti_color,
       }),
     },
-  };
+  });
 };
 const convertLabelToStix = (instance: StoreEntity): SMO.StixLabel => {
   const label = buildStixObject(instance);

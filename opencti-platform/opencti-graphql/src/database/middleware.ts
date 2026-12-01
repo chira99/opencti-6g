@@ -217,6 +217,7 @@ import { telemetry } from '../config/tracing';
 import { cleanMarkings, handleMarkingOperations } from '../utils/markingDefinition-utils';
 import { buildUpdatePatchForUpsert, generateInputsForUpsert } from '../utils/upsert-utils';
 import { assertSstixSingleMatch, prepareSstixCreateInput } from '../modules/sstix/sstix-carrier';
+import { attachSstixExportData } from '../modules/sstix/sstix-loader';
 import { buildChanges, generateCreateMessage, generateRestoreMessage } from './data-changes';
 import { authorizedMembers, authorizedMembersActivationDate, confidence, iAliasedIds, iAttributes, modified, type RefAttribute, updatedAt } from '../schema/attribute-definition';
 import { ENTITY_TYPE_INDICATOR } from '../modules/indicator/indicator-types';
@@ -578,6 +579,8 @@ export const loadElementsWithDependencies = async (
       loadedElements.push(R.mergeRight(element, { ...deps }));
     }
   }
+  // SSTIX payload references are resolved here for the converter, which has no database access (no-op otherwise)
+  await attachSstixExportData(context, user, loadedElements, opts);
   return loadedElements;
 };
 type LoadByIdsWithDependeciesOpts = ElFindByIdsOpts & {
