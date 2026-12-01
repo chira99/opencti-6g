@@ -19,6 +19,7 @@ import {
   SSTIX_OBJECT_REFS_ATTRIBUTE,
   SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
 } from './sstix-names';
+import { registerSstixRelationships } from './sstix-relationships';
 
 // Storage attributes of SSTIX carriers. They are added to entity types that other files
 // define, so this file must be imported after those definitions and before any use of
@@ -335,3 +336,7 @@ schemaAttributesDefinition.registerAttributes(ENTITY_TYPE_SSTIX_OBSERVATION, sst
 registerStixRepresentativeConverter(ENTITY_TYPE_SSTIX_OBSERVATION, (stix: Record<string, any>) => {
   return observationDisplay(observationBodyOf(stix)) ?? stix.id ?? 'Unknown';
 });
+
+// The SSTIX relationship types and the pair added to "targets": see sstix-relationships.ts.
+// Registered whatever the flag says, like the observation type.
+registerSstixRelationships();

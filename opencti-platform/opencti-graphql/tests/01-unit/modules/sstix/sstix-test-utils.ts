@@ -134,3 +134,16 @@ export const loadPackagedObservations = (): { bundle: SstixFixtureName; object: 
     .filter((object) => object.type === STIX_TYPE_SSTIX_OBSERVATION)
     .map((object) => ({ bundle, object })));
 };
+
+// Test-only relationship cases (not part of the SSTIX package), built by
+// SSTIX data model/opencti-integration/tools/build_step5_cases.py. They refer to objects
+// of the packaged rrc-storm bundle.
+export interface SstixRelationshipCases {
+  supporting_bundle: SstixFixtureName;
+  extension_id_e01: string;
+  sstix_relationship_types: string[];
+  added_pair: { relationship_type: string; source_type: string; target_type: string; packaged_example: string };
+  packaged: Record<SstixFixtureName, { id: string; relationship_type: string; source_type: string; target_type: string }[]>;
+  cases: Record<string, { purpose: string; objects: StixLikeObject[]; relationship: string; note?: string; expected: string; error?: string }>;
+}
+export const loadSstixRelationshipCases = (): SstixRelationshipCases => readJsonFile(`${SSTIX_FIXTURES_DIR}test-only/relationship-cases.json`);

@@ -1,0 +1,410 @@
+{
+ "generated_by": "SSTIX data model/opencti-integration/tools/build_step5_cases.py",
+ "note": "Test-only. Not part of the SSTIX package. The cases refer to objects of the packaged rrc-storm bundle.",
+ "supporting_bundle": "rrc-storm",
+ "extension_id_e01": "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c",
+ "sstix_relationship_types": [
+  "sstix-realizes",
+  "sstix-deployed-on",
+  "sstix-depends-on",
+  "sstix-same-alarm-episode"
+ ],
+ "added_pair": {
+  "relationship_type": "targets",
+  "source_type": "attack-pattern",
+  "target_type": "infrastructure",
+  "packaged_example": "relationship--f46ecc51-347b-4471-a6fd-f2580cd73feb"
+ },
+ "packaged": {
+  "assertion-catalogue": [
+   {
+    "id": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+    "relationship_type": "consists-of",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--3edd2180-1201-48ce-8db2-4a6d0102affe",
+    "relationship_type": "sstix-realizes",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--2a79e1f4-3a3b-4254-a180-e26c1975c4c0",
+    "relationship_type": "sstix-deployed-on",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--100960ee-8b47-4137-a58f-8e9c9104b98d",
+    "relationship_type": "located-at",
+    "source_type": "infrastructure",
+    "target_type": "location"
+   },
+   {
+    "id": "relationship--c0129eaa-3409-4e2e-8de7-671199c7d822",
+    "relationship_type": "uses",
+    "source_type": "threat-actor",
+    "target_type": "attack-pattern"
+   },
+   {
+    "id": "relationship--f46ecc51-347b-4471-a6fd-f2580cd73feb",
+    "relationship_type": "targets",
+    "source_type": "attack-pattern",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--58cbcffe-4988-4188-9b22-805c5edeb5e1",
+    "relationship_type": "sstix-same-alarm-episode",
+    "source_type": "sstix-observation",
+    "target_type": "sstix-observation"
+   },
+   {
+    "id": "relationship--cf1572e3-7982-4905-896c-31fc2a94134e",
+    "relationship_type": "sstix-depends-on",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   }
+  ],
+  "authorization": [],
+  "fact-acceptance": [
+   {
+    "id": "relationship--cf1572e3-7982-4905-896c-31fc2a94134e",
+    "relationship_type": "sstix-depends-on",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   }
+  ],
+  "generic-service": [],
+  "rrc-storm": [
+   {
+    "id": "relationship--151b63db-fd98-446b-a768-0d2a63fe2e92",
+    "relationship_type": "consists-of",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--3edd2180-1201-48ce-8db2-4a6d0102affe",
+    "relationship_type": "sstix-realizes",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--2a79e1f4-3a3b-4254-a180-e26c1975c4c0",
+    "relationship_type": "sstix-deployed-on",
+    "source_type": "infrastructure",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--100960ee-8b47-4137-a58f-8e9c9104b98d",
+    "relationship_type": "located-at",
+    "source_type": "infrastructure",
+    "target_type": "location"
+   },
+   {
+    "id": "relationship--c0129eaa-3409-4e2e-8de7-671199c7d822",
+    "relationship_type": "uses",
+    "source_type": "threat-actor",
+    "target_type": "attack-pattern"
+   },
+   {
+    "id": "relationship--f46ecc51-347b-4471-a6fd-f2580cd73feb",
+    "relationship_type": "targets",
+    "source_type": "attack-pattern",
+    "target_type": "infrastructure"
+   },
+   {
+    "id": "relationship--58cbcffe-4988-4188-9b22-805c5edeb5e1",
+    "relationship_type": "sstix-same-alarm-episode",
+    "source_type": "sstix-observation",
+    "target_type": "sstix-observation"
+   }
+  ]
+ },
+ "cases": {
+  "timed": {
+   "purpose": "sstix-realizes between two infrastructures of rrc-storm, with start_time and stop_time, and its evidence note",
+   "objects": [
+    {
+     "type": "relationship",
+     "spec_version": "2.1",
+     "id": "relationship--5b2f6c0e-7d1a-4f0c-9a53-2e6f1c8d4b01",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-11-30T00:00:00.000Z",
+     "modified": "2026-11-30T00:00:00.000Z",
+     "relationship_type": "sstix-realizes",
+     "source_ref": "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+     "target_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "start_time": "2026-11-17T09:30:00.000Z",
+     "stop_time": "2026-11-17T10:30:00.000Z"
+    },
+    {
+     "type": "note",
+     "spec_version": "2.1",
+     "id": "note--7f2d9b34-1c6e-4a85-9e0b-3d4c5a6f7e06",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-11-30T00:00:00.000Z",
+     "modified": "2026-11-30T00:00:00.000Z",
+     "content": "TEST-ONLY. relationship-evidence assessment for a test-only relationship of the OpenCTI step 5 tests.",
+     "object_refs": [
+      "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+      "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+      "relationship--5b2f6c0e-7d1a-4f0c-9a53-2e6f1c8d4b01",
+      "note--e1f25792-f224-4241-8c97-9ddd896b25c2"
+     ],
+     "extensions": {
+      "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+       "extension_type": "property-extension",
+       "assertion": {
+        "assertion_kind": "relationship-evidence",
+        "subject_refs": [
+         "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+         "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        ],
+        "body": {
+         "relationship_ref": "relationship--5b2f6c0e-7d1a-4f0c-9a53-2e6f1c8d4b01",
+         "basis": "reported",
+         "result": "supported",
+         "valid_time": {
+          "role": "effective",
+          "extent": "interval",
+          "anchor": "start",
+          "start_status": "known",
+          "raw_start": "2026-11-17T09:00:00Z",
+          "format": "iso8601",
+          "basis": "utc",
+          "end_status": "known",
+          "raw_end": "2026-11-17T11:00:00Z",
+          "utc_start": "2026-11-17T09:00:00Z",
+          "utc_end": "2026-11-17T11:00:00Z"
+         }
+        },
+        "evidence_links": [
+         {
+          "evidence_ref": "note--e1f25792-f224-4241-8c97-9ddd896b25c2",
+          "role": "supports"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "relationship": "relationship--5b2f6c0e-7d1a-4f0c-9a53-2e6f1c8d4b01",
+   "expected": "stored as another relationship than the packaged one without times; type, ends and both times kept; the incoming ID is an alias; the evidence note is linked to it"
+  },
+  "timed-again": {
+   "purpose": "The same relationship (type, ends, times) under another random ID",
+   "objects": [
+    {
+     "type": "relationship",
+     "spec_version": "2.1",
+     "id": "relationship--0d9c4a77-3b5e-4c21-8f6a-7a1e9b2c5d02",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-11-30T00:00:00.000Z",
+     "modified": "2026-11-30T00:00:00.000Z",
+     "relationship_type": "sstix-realizes",
+     "source_ref": "infrastructure--c5574e92-3f65-45db-b047-66e2fc173099",
+     "target_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "start_time": "2026-11-17T09:30:00.000Z",
+     "stop_time": "2026-11-17T10:30:00.000Z"
+    }
+   ],
+   "relationship": "relationship--0d9c4a77-3b5e-4c21-8f6a-7a1e9b2c5d02",
+   "expected": "no second relationship; the second incoming ID is an alias of the stored one"
+  },
+  "note-end": {
+   "purpose": "sstix-same-alarm-episode from a note that reports an alarm occurrence to an observation of an alarm occurrence",
+   "objects": [
+    {
+     "type": "note",
+     "spec_version": "2.1",
+     "id": "note--3c7e1f52-9a4b-4d68-b0c3-5f8a2e7d6c03",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-11-30T00:00:00.000Z",
+     "modified": "2026-11-30T00:00:00.000Z",
+     "content": "TEST-ONLY. reported-occurrence assessment of an alarm occurrence, built for the OpenCTI step 5 tests.",
+     "object_refs": [
+      "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+      "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+      "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+     ],
+     "extensions": {
+      "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+       "extension_type": "property-extension",
+       "assertion": {
+        "assertion_kind": "reported-occurrence",
+        "subject_refs": [
+         "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+        ],
+        "body": {
+         "event_kind": "alarm-event",
+         "source_times": [
+          {
+           "role": "event",
+           "extent": "instant",
+           "anchor": "instant",
+           "start_status": "known",
+           "raw_start": "2026-11-17T10:01:02Z",
+           "format": "iso8601",
+           "basis": "utc",
+           "utc_start": "2026-11-17T10:01:02Z"
+          }
+         ],
+         "participants": [
+          {
+           "participant_key": "du",
+           "role": "affected",
+           "resource_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88"
+          }
+         ],
+         "occurrence_detail": {
+          "alarm_identifier": {
+           "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:alarm-local",
+           "identifier_value": "A17",
+           "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+           "scope_type": "run",
+           "scope_contexts": [
+            {
+             "kind": "run",
+             "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+            }
+           ],
+           "temporary": "unknown",
+           "instance_specific": "unknown",
+           "validity_status": "unknown",
+           "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e"
+          },
+          "reporter_key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm:alarm-manager",
+          "affected_participant_keys": [
+           "du"
+          ],
+          "lifecycle": "raised",
+          "source_lifecycle": {
+           "presence": "present",
+           "meaning_status": "documented",
+           "raw_value": "raise",
+           "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "episode_association": "source-recorded",
+          "episode_identifier": {
+           "identifier_kind": "urn:sstix:example:0.1.1:identifier_kind:episode-local",
+           "identifier_value": "E4",
+           "namespace": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm",
+           "scope_type": "run",
+           "scope_contexts": [
+            {
+             "kind": "run",
+             "key": "urn:sstix:example:0.1.1:run:constructed-r2:rrc-storm"
+            }
+           ],
+           "temporary": "unknown",
+           "instance_specific": "unknown",
+           "validity_status": "unknown",
+           "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e"
+          },
+          "episode_evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+          "source_severity": {
+           "presence": "present",
+           "meaning_status": "documented",
+           "raw_value": "critical",
+           "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          },
+          "source_probable_cause": {
+           "presence": "present",
+           "meaning_status": "documented",
+           "raw_value": "load",
+           "definition_ref": "note--f7961028-cdaa-4bf0-9e9e-8828d70822d0"
+          }
+         }
+        },
+        "evidence_links": [
+         {
+          "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+          "role": "source"
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "relationship",
+     "spec_version": "2.1",
+     "id": "relationship--8e4a2b19-6c3d-4e7f-a1b5-9d0c3f2e7a04",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-11-30T00:00:00.000Z",
+     "modified": "2026-11-30T00:00:00.000Z",
+     "relationship_type": "sstix-same-alarm-episode",
+     "source_ref": "note--3c7e1f52-9a4b-4d68-b0c3-5f8a2e7d6c03",
+     "target_ref": "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381"
+    },
+    {
+     "type": "note",
+     "spec_version": "2.1",
+     "id": "note--b1c4e8a2-5d7f-4930-8a6c-2e9f0d1b3c07",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-11-30T00:00:00.000Z",
+     "modified": "2026-11-30T00:00:00.000Z",
+     "content": "TEST-ONLY. relationship-evidence assessment for a test-only relationship of the OpenCTI step 5 tests.",
+     "object_refs": [
+      "note--3c7e1f52-9a4b-4d68-b0c3-5f8a2e7d6c03",
+      "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381",
+      "relationship--8e4a2b19-6c3d-4e7f-a1b5-9d0c3f2e7a04",
+      "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+      "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133"
+     ],
+     "extensions": {
+      "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c": {
+       "extension_type": "property-extension",
+       "assertion": {
+        "assertion_kind": "relationship-evidence",
+        "subject_refs": [
+         "note--3c7e1f52-9a4b-4d68-b0c3-5f8a2e7d6c03",
+         "sstix-observation--cdccfa20-7489-5e35-af29-1a8e87faa381"
+        ],
+        "body": {
+         "relationship_ref": "relationship--8e4a2b19-6c3d-4e7f-a1b5-9d0c3f2e7a04",
+         "basis": "reported",
+         "result": "supported"
+        },
+        "evidence_links": [
+         {
+          "evidence_ref": "note--5452ce80-96b7-4686-b31f-9c0888761c6e",
+          "role": "supports"
+         },
+         {
+          "evidence_ref": "note--8f31ce51-8ae1-4ff1-b3c6-35275065b133",
+          "role": "supports"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "relationship": "relationship--8e4a2b19-6c3d-4e7f-a1b5-9d0c3f2e7a04",
+   "note": "note--3c7e1f52-9a4b-4d68-b0c3-5f8a2e7d6c03",
+   "expected": "the note and the relationship are stored; the relationship links the note to the observation; the evidence note is linked to the relationship"
+  },
+  "wrong-ends": {
+   "purpose": "sstix-realizes from an infrastructure to a location",
+   "objects": [
+    {
+     "type": "relationship",
+     "spec_version": "2.1",
+     "id": "relationship--a6d3c9e0-2f1b-4b8a-8c7d-4e5f6a1b2c05",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-11-30T00:00:00.000Z",
+     "modified": "2026-11-30T00:00:00.000Z",
+     "relationship_type": "sstix-realizes",
+     "source_ref": "infrastructure--0a2637dc-1e2a-4ae8-8b9d-b2e4dd5e0b88",
+     "target_ref": "location--19a4e8ba-2d9e-4bba-8f27-62f029b49ce1"
+    }
+   ],
+   "relationship": "relationship--a6d3c9e0-2f1b-4b8a-8c7d-4e5f6a1b2c05",
+   "expected": "rejected by the platform's check of the end types; nothing stored",
+   "error": "is not allowed between"
+  }
+ }
+}

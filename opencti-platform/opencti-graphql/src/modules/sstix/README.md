@@ -9,13 +9,14 @@ Backend support for SSTIX 0.1.1 (three STIX 2.1 extensions for telecom CTI):
 | E03 | Source-recorded observations | new SCO `sstix-observation` |
 
 Everything is behind the feature flag `SSTIX` (`SSTIX_FEATURE_FLAG` in `src/config/conf.js`),
-with one exception: the entity type `Sstix-Observation` is registered whatever the flag
-says (see E03 below). The flag is on by default in this fork. Switch it off with
+with two exceptions: the entity type `Sstix-Observation` (see E03 below) and the
+relationship types (see Relationship types below) are registered whatever the flag
+says. The flag is on by default in this fork. Switch it off with
 `APP__DISABLED_DEV_FEATURES='["SSTIX"]'`. The flag is a development aid. Turning it off
 on an instance that already holds SSTIX data is not supported, apart from not failing as
 a whole.
 
-Implemented so far: E02, E01 and E03. The SSTIX relationship types, references inside a
+Implemented so far: E02, E01, E03 and the relationship types. References inside a
 payload and whole-bundle export are not implemented yet.
 
 ## Files
@@ -35,6 +36,7 @@ payload and whole-bundle export are not implemented yet.
 | `sstix-note.ts` | Write path of E01 notes: creation, check against a matching stored note, upsert |
 | `sstix-observation.ts` | Write path of observations: creation, check against the stored observation, upsert |
 | `sstix-observation-domain.ts` | The function behind the mutation `sstixObservationAdd` |
+| `sstix-relationships.ts` | The four SSTIX relationship types, the pairs of types they join, the added `targets` pair, and the check that refuses their creation when the flag is off |
 | `sstix-received.ts` | What the bundle splitter does for SSTIX: the copy of a note's `created_by_ref` and `object_refs` as received, and the rule that leaves the body of an observation alone |
 | `sstix-work.ts` | Messages written into the importing work |
 | `sstix-export.ts` | SSTIX entries for the `extensions` of an exported STIX object, and the exported form of an observation |
@@ -147,12 +149,68 @@ observable type of its own (`Sstix-Observation`), not an extension on an existin
   (`update: false`); score, description, labels and markings can be edited as on any
   observable.
 
+## Relationship types
+
+The model has four relationship types of its own, and uses the stock type `targets`
+between a pair of types that STIX does not list for it.
+
+| Type | From | To |
+| --- | --- | --- |
+| `sstix-realizes` | Infrastructure | Infrastructure |
+| `sstix-deployed-on` | Infrastructure | Infrastructure |
+| `sstix-depends-on` | Infrastructure | Infrastructure |
+| `sstix-same-alarm-episode` | Sstix-Observation or Note | Sstix-Observation or Note |
+| `targets` (stock type, added pair) | Attack-Pattern | Infrastructure |
+
+- **Registration.** `registerSstixRelationships` in `sstix-relationships.ts`, called when
+  the module loads. Each name is added to the platform's list of core relationship types
+  and to its type registry, with the attributes and the references of any core
+  relationship; each pair is added to the platform's map of allowed pairs. A relationship
+  has no SSTIX attribute. No file of the platform's schema is edited.
+- **The flag.** Names and pairs are registered whatever the flag says. The platform
+  fails when it converts a stored relationship whose pair is not registered, and a live
+  stream stops on that error, so an instance that stored such relationships with the
+  flag on must still know them with the flag off. The price: with the flag off the index
+  mapping has four more fields (`rel_sstix-realizes` and so on, one per type, as every
+  core relationship type has) and nothing else. Creation is refused with the flag off by
+  `assertSstixRelationshipCreation`, which `addStixCoreRelationship` in
+  `src/domain/stixCoreRelationship.js` calls before it writes anything: the four types
+  with `Feature is disabled`, and `targets` from an attack pattern to an infrastructure
+  with the message the stock platform gives for a pair that is not allowed. That call is
+  the one line this module adds to that file. Code that creates a relationship without
+  that function (the rule engine, restoring from the trash) is not covered.
+- **ID.** OpenCTI's own for a relationship: type, both ends, `start_time` and
+  `stop_time`. The ID a relationship arrives with becomes an alias. Two relationships of
+  one type between the same ends with different times are two relationships.
+- **Ends.** The platform checks the types of the ends and nothing else. The rules of the
+  model on these relationships are not enforced: that the ends of
+  `sstix-same-alarm-episode` report alarm occurrences (any Note is accepted as an end),
+  that a relationship lies within the validity of its ends, that a note cites it as
+  evidence.
+- **Export.** A STIX `relationship` whose ends are the platform IDs of the stored ends.
+  In OpenCTI's own extension entry the four types and the added `targets` pair carry
+  `extension_type: new-sro`, as every type or pair that STIX does not define does. STIX
+  2.1 does not forbid either: a relationship type may be any string, and the
+  relationships it lists for an object type are not the only ones allowed (sections 5.1
+  and 4.1.2 of the specification).
+- **Not covered.** The user interface reads the allowed pairs from the platform
+  (`schemaRelationsTypesMapping`) and has no translation for the four names; how it
+  shows these relationships has not been checked. pycti has no list of relationship
+  types and is not changed.
+
 ## Validation boundary
 
 The module validates payloads against the JSON Schemas only. The semantic rules of the
 SSTIX validator (`validator/validate.py` in the package, rules V01 to V27) are not
 enforced by the platform, so the platform can accept a payload that the SSTIX
 validator rejects. Run the package validator on exported bundles.
+
+Known limit, relationships: rule V25 requires both ends of `sstix-same-alarm-episode` to
+be alarm occurrences (an observation whose `occurrence.event_kind` is `alarm-event`, or
+a Note whose E01 assessment is a `reported-occurrence` with `event_kind` `alarm-event`).
+The platform checks the entity type of an end only. It stores this relationship with any
+Note or any observation at an end, also one that is not an alarm occurrence, and the
+package validator then rejects the exported bundle.
 
 ## Updating the copies
 

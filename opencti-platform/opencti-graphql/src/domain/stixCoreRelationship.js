@@ -19,6 +19,7 @@ import { stixRelationshipsDistribution } from './stixRelationship';
 import { elRemoveElementFromDraft } from '../database/draft-engine';
 import { paginatedForExportContext } from '../modules/internal/document/document-domain';
 import { shouldHandleHasCoveredRel, transformHasCoveredFromId } from '../modules/securityCoverage/securityCoverage-utils';
+import { assertSstixRelationshipCreation } from '../modules/sstix/sstix-relationships';
 
 export const findStixCoreRelationshipsPaginated = async (context, user, args) => {
   const filters = addDynamicFromAndToToFilters(args);
@@ -104,6 +105,7 @@ export const addStixCoreRelationship = async (context, user, stixCoreRelationshi
   if (!isStixCoreRelationship(stixCoreRelationship.relationship_type)) {
     throw FunctionalError('Only stix-core-relationship can be created through this method.');
   }
+  await assertSstixRelationshipCreation(context, user, stixCoreRelationship);
   // To be able to manage OAEV bundles correctly
   // (sending a fromId to a securityCoverage instead of securityCoverageResult)
   if (shouldHandleHasCoveredRel(stixCoreRelationship)) {
