@@ -1,10 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ENTITY_TYPE_CONTAINER_NOTE, ENTITY_TYPE_CONTAINER_REPORT, ENTITY_TYPE_INFRASTRUCTURE } from '../../../../src/schema/stixDomainObject';
 import { generateStandardId } from '../../../../src/schema/identifier';
 import {
-  assertSstixSingleMatch,
   prepareSstixCreateInput,
   prepareSstixUpsertPatch,
+  resolveSstixMatches,
   SSTIX_E01_KIND_CONFLICT,
   SSTIX_FIELD_CONFLICT,
   SSTIX_NOTE_ID_CONFLICT,
@@ -18,6 +18,8 @@ import { canonicalJson } from '../../../../src/modules/sstix/sstix-canonical';
 import { STIX_EXT_SSTIX_E01 } from '../../../../src/modules/sstix/sstix-constants';
 import { sstixStixExtensions } from '../../../../src/modules/sstix/sstix-export';
 import { e01PayloadOf, e02PayloadOf, loadSstixE01Cases, loadSstixE02Cases, loadSstixFixture, noteInputOf, SSTIX_FIXTURE_NAMES } from './sstix-test-utils';
+import { sstixBindingStore } from '../../../../src/modules/sstix/sstix-binding';
+import { sstixVersionLookup } from '../../../../src/modules/sstix/sstix-same-version';
 
 // The flag is read from the configuration when the platform starts. The tests switch it here.
 const flag = vi.hoisted(() => ({ enabled: true }));
@@ -66,18 +68,19 @@ const context: any = { workId: 'work_test' };
 const user: any = { id: 'user' };
 const MATCH = { isConfidenceMatch: true };
 const NO_MATCH = { isConfidenceMatch: false };
+
+// The record of an unresolved binding and the lookup of references need the database: replaced here
+const BINDING_RECORD_ID = 'sstixunresolvedbinding--00000000-0000-4000-8000-000000000001';
+beforeEach(() => {
+  vi.spyOn(sstixBindingStore, 'record').mockResolvedValue(BINDING_RECORD_ID);
+  vi.spyOn(sstixVersionLookup, 'resolve').mockResolvedValue({});
+});
+// The error a promise is rejected with, undefined when it is fulfilled
+const rejectionOf = (promise: Promise<unknown>): Promise<any> => promise.then(() => undefined, (e) => e);
 const SSTIX_KEYS = (patch: Record<string, any>) => Object.keys(patch).filter((key) => key.startsWith('x_sstix_')).sort();
 const spyOnMessages = () => vi.spyOn(sstixWorkMessages, 'append').mockResolvedValue(undefined);
 const upsert = (stored: Record<string, any>, patch: Record<string, any>, confidence = MATCH, ctx = context) => {
   return prepareSstixUpsertPatch(ctx, user, stored, NOTE, patch, confidence);
-};
-const rejection = (run: () => unknown): any => {
-  try {
-    run();
-  } catch (e) {
-    return e;
-  }
-  return undefined;
 };
 
 afterEach(() => {
@@ -203,19 +206,19 @@ describe('SSTIX note creation input', () => {
 });
 
 describe('SSTIX note: an incoming note against the stored notes it matches', () => {
-  it('should accept the same source record under another ID', () => {
-    expect(() => assertSstixSingleMatch(prepared('record-a-fresh-id'), [storedFrom('record-a')])).not.toThrow();
+  it('should accept the same source record under another ID', async () => {
+    await expect(resolveSstixMatches(context, user, prepared('record-a-fresh-id'), [storedFrom('record-a')])).resolves.toBeDefined();
   });
 
-  it('should accept a new version of an assessment and a plain note that gains E01', () => {
-    expect(() => assertSstixSingleMatch(prepared('assessment-a-v2'), [storedFrom('assessment-a-v1')])).not.toThrow();
+  it('should accept a new version of an assessment and a plain note that gains E01', async () => {
+    await expect(resolveSstixMatches(context, user, prepared('assessment-a-v2'), [storedFrom('assessment-a-v1')])).resolves.toBeDefined();
     const plainStored = { ...inputOf('plain-a'), internal_id: 'internal-plain-a', standard_id: 'note--plain', entity_type: NOTE };
-    expect(() => assertSstixSingleMatch(prepared('plain-a-gains-e01'), [plainStored])).not.toThrow();
+    await expect(resolveSstixMatches(context, user, prepared('plain-a-gains-e01'), [plainStored])).resolves.toBeDefined();
   });
 
-  it('should reject a known ID that arrives with another record key, naming both IDs', () => {
+  it('should reject a known ID that arrives with another record key, naming both IDs', async () => {
     const stored = storedFrom('record-a');
-    const error = rejection(() => assertSstixSingleMatch(prepared('record-a-other-key'), [stored]));
+    const error = await rejectionOf(resolveSstixMatches(context, user, prepared('record-a-other-key'), [stored]));
     expect(error.extensions.code).toEqual(SSTIX_RECORD_KEY_CONFLICT);
     expect(error.message).toContain(SSTIX_RECORD_KEY_CONFLICT);
     expect(error.message).toContain(cases['record-a-other-key'].object.id);
@@ -225,19 +228,19 @@ describe('SSTIX note: an incoming note against the stored notes it matches', () 
     expect(error.extensions.data.http_status).toEqual(400);
   });
 
-  it('should reject an assessment under the ID of a source record, and the reverse', () => {
-    const error = rejection(() => assertSstixSingleMatch(prepared('kind-conflict'), [storedFrom('record-a')]));
+  it('should reject an assessment under the ID of a source record, and the reverse', async () => {
+    const error = await rejectionOf(resolveSstixMatches(context, user, prepared('kind-conflict'), [storedFrom('record-a')]));
     expect(error.extensions.code).toEqual(SSTIX_E01_KIND_CONFLICT);
     expect(error.extensions.data.incoming_kind).toEqual('assertion');
     expect(error.message).toContain('is of kind assessment, and its ID is known for the source record');
     expect(error.extensions.data.stored_kind).toEqual('record');
-    const reverse = rejection(() => assertSstixSingleMatch(prepared('record-a'), [storedFrom('assessment-a-v1')]));
+    const reverse = await rejectionOf(resolveSstixMatches(context, user, prepared('record-a'), [storedFrom('assessment-a-v1')]));
     expect(reverse.extensions.code).toEqual(SSTIX_E01_KIND_CONFLICT);
   });
 
-  it('should reject a note that matches two stored notes, naming both IDs', () => {
+  it('should reject a note that matches two stored notes, naming both IDs', async () => {
     const matches = [storedFrom('record-a'), storedFrom('assessment-a-v1')];
-    const error = rejection(() => assertSstixSingleMatch(prepared('two-matches'), matches));
+    const error = await rejectionOf(resolveSstixMatches(context, user, prepared('two-matches'), matches));
     expect(error.extensions.code).toEqual(SSTIX_NOTE_ID_CONFLICT);
     expect(error.message).toContain(ID_RECORD_A);
     expect(error.message).toContain(ID_V1);
@@ -246,32 +249,32 @@ describe('SSTIX note: an incoming note against the stored notes it matches', () 
     expect(error.extensions.data.matching_internal_ids).toEqual(['internal-record-a', 'internal-assessment-a-v1']);
   });
 
-  it('should reject a plain note that would merge a stored SSTIX note with another note', () => {
+  it('should reject a plain note that would merge a stored SSTIX note with another note', async () => {
     const plainStored = { internal_id: 'internal-plain', standard_id: 'note--plain', entity_type: NOTE };
-    const error = rejection(() => assertSstixSingleMatch(inputOf('plain-for-record-a'), [plainStored, storedFrom('record-a')]));
+    const error = await rejectionOf(resolveSstixMatches(context, user, inputOf('plain-for-record-a'), [plainStored, storedFrom('record-a')]));
     expect(error.extensions.code).toEqual(SSTIX_NOTE_ID_CONFLICT);
     expect(error.extensions.data.matching_ids).toEqual(['note--plain', ID_RECORD_A]);
   });
 
-  it('should leave that plain note to the platform when the flag is off', () => {
+  it('should leave that plain note to the platform when the flag is off', async () => {
     const plainStored = { internal_id: 'internal-plain', standard_id: 'note--plain', entity_type: NOTE };
     const sstixStored = storedFrom('record-a');
     const plainInput = inputOf('plain-for-record-a');
     flag.enabled = false;
-    expect(() => assertSstixSingleMatch(plainInput, [plainStored, sstixStored])).not.toThrow();
+    await expect(resolveSstixMatches(context, user, plainInput, [plainStored, sstixStored])).resolves.toBeDefined();
   });
 
-  it('should leave several matches alone when nothing involved has SSTIX content', () => {
+  it('should leave several matches alone when nothing involved has SSTIX content', async () => {
     const first = { internal_id: 'internal-1', standard_id: 'note--one', entity_type: NOTE };
     const second = { internal_id: 'internal-2', standard_id: 'note--two', entity_type: NOTE };
-    expect(() => assertSstixSingleMatch(inputOf('plain-a'), [first, second])).not.toThrow();
-    expect(() => assertSstixSingleMatch(inputOf('plain-a'), [storedFrom('record-a')])).not.toThrow();
+    await expect(resolveSstixMatches(context, user, inputOf('plain-a'), [first, second])).resolves.toBeDefined();
+    await expect(resolveSstixMatches(context, user, inputOf('plain-a'), [storedFrom('record-a')])).resolves.toBeDefined();
   });
 
-  it('should name the resource error for a type that is not a note', () => {
+  it('should name the resource error for a type that is not a note', async () => {
     const first = { internal_id: 'internal-1', standard_id: 'infrastructure--one', entity_type: ENTITY_TYPE_INFRASTRUCTURE, x_sstix_id: 'infrastructure--one' };
     const second = { internal_id: 'internal-2', standard_id: 'infrastructure--two', entity_type: ENTITY_TYPE_INFRASTRUCTURE };
-    const error = rejection(() => assertSstixSingleMatch({ stix_id: 'infrastructure--incoming', name: 'plain' }, [first, second]));
+    const error = await rejectionOf(resolveSstixMatches(context, user, { stix_id: 'infrastructure--incoming', name: 'plain' }, [first, second]));
     expect(error.extensions.code).toEqual(SSTIX_RESOURCE_BINDING_CONFLICT);
   });
 });
@@ -352,7 +355,8 @@ describe('SSTIX note upsert: an E01 note for a stored SSTIX note', () => {
     expect('createdBy' in result).toBe(false);
     expect('x_sstix_created_by_ref' in result).toBe(false);
     expect(result.x_opencti_stix_ids).toEqual([cases['record-a-fresh-id'].object.id]);
-    expect(result.x_sstix_e01).toEqual(stored.x_sstix_e01);
+    // The stored version again: nothing of it is applied
+    ['content', 'x_sstix_e01', 'x_sstix_object_refs', 'x_sstix_producer_modified'].forEach((key) => expect(key in result, key).toBe(false));
     expect(append).not.toHaveBeenCalled();
   });
 

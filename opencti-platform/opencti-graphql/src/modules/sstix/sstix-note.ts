@@ -19,6 +19,7 @@ import {
   SSTIX_VERSION_NOT_APPLIED,
   toTime,
 } from './sstix-names';
+import { isSameSstixVersion } from './sstix-same-version';
 import { assertSstixPayload } from './sstix-validation';
 import { reportSstixWorkMessage } from './sstix-work';
 
@@ -35,6 +36,13 @@ import { reportSstixWorkMessage } from './sstix-work';
 //
 // One stored version. content, payload and the received object_refs change together or
 // not at all.
+//
+// The same version. An incoming note is the stored version when content is equal and the
+// payload and the received object_refs are equal after references are resolved
+// (sstix-same-version.ts): an export of the stored note, in which each reference is
+// written as the platform's ID of its target, is the stored version. Nothing of it is
+// applied, not even a later "modified" of the producer. Objects it links that the stored
+// note does not link are added as links, by the platform's rule.
 
 const KIND_LABELS: Record<string, string> = { record: 'source record', assertion: 'assessment' };
 
@@ -224,15 +232,25 @@ export const prepareNoteUpsertPatch = async (
       + `${JSON.stringify(patch[SSTIX_CREATED_BY_REF_ATTRIBUTE] ?? null)}, which was not applied.`;
     await reportSstixWorkMessage(context, user, message);
   }
+  // The same producer under another ID: an export names the producer by the platform's ID
+  const isCreatorRewritten = hasValue(storedCreator) && storedCreator === incomingCreator
+    && (patch[SSTIX_CREATED_BY_REF_ATTRIBUTE] ?? null) !== (resolvedElement[SSTIX_CREATED_BY_REF_ATTRIBUTE] ?? null);
   stripKeys(patch, [SSTIX_ID_ATTRIBUTE, SSTIX_CREATED_BY_REF_ATTRIBUTE, INPUT_CREATED_BY]);
 
   const incomingTime = toTime(patch[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE]);
   const storedTime = toTime(resolvedElement[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE]);
   const isNotOlder = incomingTime === undefined || storedTime === undefined || incomingTime >= storedTime;
-  const isSameVersion = patch[SSTIX_E01_ATTRIBUTE] === resolvedElement[SSTIX_E01_ATTRIBUTE]
+  const isSameText = patch[SSTIX_E01_ATTRIBUTE] === resolvedElement[SSTIX_E01_ATTRIBUTE]
     && patch.content === resolvedElement.content
     && sameList(patch[SSTIX_OBJECT_REFS_ATTRIBUTE], resolvedElement[SSTIX_OBJECT_REFS_ATTRIBUTE]);
-  if (!isSameVersion && !(isNotOlder && isConfidenceMatch)) {
+  const isSameVersion = isSameText || (patch.content === resolvedElement.content && await isSameSstixVersion(context, user, [
+    [incoming, readE01Payload(resolvedElement[SSTIX_E01_ATTRIBUTE])],
+    [patch[SSTIX_OBJECT_REFS_ATTRIBUTE] ?? [], resolvedElement[SSTIX_OBJECT_REFS_ATTRIBUTE] ?? []],
+  ]));
+  if (isSameVersion) {
+    // Nothing of the version is applied. The links stay in the patch: the platform adds the missing ones.
+    stripKeys(patch, VERSION_KEYS.filter((key) => key !== INPUT_OBJECTS));
+  } else if (!(isNotOlder && isConfidenceMatch)) {
     stripKeys(patch, VERSION_KEYS);
     const reason = isNotOlder
       ? 'its confidence is lower than the stored one'
@@ -251,8 +269,12 @@ export const prepareNoteUpsertPatch = async (
       delete patch[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE];
     }
   }
-  // Every version that arrives is known by its hash, applied or not
-  const aliasIds = [...(patch.x_opencti_stix_ids ?? []), versionId, incomingMainId, patch.stix_id];
+  // Every version that arrives is known by its hash, applied or not. The hash of the stored
+  // version with its references written another way names nothing new and is not kept. The
+  // hash covers created_by_ref as well, so the producer written another way counts too.
+  const isRewrittenCopy = isSameVersion && (!isSameText || isCreatorRewritten);
+  const aliasIds = [...(patch.x_opencti_stix_ids ?? []), versionId, incomingMainId, patch.stix_id]
+    .filter((id) => !isRewrittenCopy || id !== versionId);
   const stixIds = [...new Set(aliasIds)].filter((id) => hasValue(id) && id !== storedMainId);
   if (stixIds.length > 0) {
     patch.x_opencti_stix_ids = stixIds;

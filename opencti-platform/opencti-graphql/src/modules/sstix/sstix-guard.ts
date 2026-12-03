@@ -1,0 +1,164 @@
+import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { error } from '../../config/errors';
+import { INPUT_CREATED_BY, INPUT_OBJECTS } from '../../schema/general';
+import { schemaRelationsRefDefinition } from '../../schema/schema-relationsRef';
+import { ENTITY_TYPE_CONTAINER_NOTE } from '../../schema/stixDomainObject';
+import { RELATION_CREATED_BY, RELATION_OBJECT } from '../../schema/stixRefRelationship';
+import {
+  hasValue,
+  SSTIX_E01_ATTRIBUTE,
+  SSTIX_E02_ATTRIBUTE,
+  SSTIX_E03_ATTRIBUTE,
+  SSTIX_EDIT_NOT_ALLOWED,
+  SSTIX_MERGE_NOT_ALLOWED,
+  SSTIX_OBJECT_REFS_ATTRIBUTE,
+} from './sstix-names';
+
+// What the platform's own operations may not do to a stored SSTIX object.
+// Three entry points are called from the platform's code, each before anything is written:
+//   assertSstixEditAllowed         - an update of an object (updateAttributeMetaResolved)
+//   assertSstixLinkDeletionAllowed - a link deleted by its own ID (internalDeleteElementById)
+//   assertSstixMergeAllowed        - a merge of objects (mergeEntities)
+// All three do nothing with the SSTIX flag off.
+//
+// Why. A Note with an E01 payload is a record of what its producer said: its text, the
+// objects it lists and its producer go into its SSTIX ID, and an export gives the
+// producer's list back. An edit on the platform would make the platform's view and the
+// export disagree, so it is refused:
+// - "content" changes only together with the payload, which only an import carries;
+// - a link to an object that the producer's list names cannot be removed;
+// - the producer (created_by_ref) cannot be changed or removed.
+// Adding a link is allowed: it is exported after the producer's list and marked as added
+// on the platform. Every other property follows the platform's rules.
+//
+// A merge moves the IDs and the links of its source to its target and deletes the source.
+// For a source with SSTIX content that takes the payload apart, so it is refused.
+//
+// Not covered: deleting the Note or a linked object, a restore from the trash, and a
+// write that does not pass these three functions.
+
+type StoredObject = Record<string, any>;
+// A change as the platform hands it over, with the targets of a reference already loaded
+type EditInput = { key: string; value?: unknown; operation?: string | null };
+
+const OPERATION_REMOVE = 'remove';
+const OPERATION_REPLACE = 'replace';
+
+const isSstixNote = (element: StoredObject | undefined | null): element is StoredObject => {
+  return isFeatureEnabled(SSTIX_FEATURE_FLAG)
+    && element?.entity_type === ENTITY_TYPE_CONTAINER_NOTE
+    && hasValue(element[SSTIX_E01_ATTRIBUTE]);
+};
+
+const idsOf = (target: StoredObject | undefined | null): string[] => {
+  return [target?.internal_id, target?.standard_id, ...(target?.x_opencti_stix_ids ?? [])].filter((id) => hasValue(id));
+};
+
+// The producer's list names a target by one of the IDs the platform knows it by,
+// which is how an export finds the target of an entry
+const isProducerListed = (note: StoredObject, target: StoredObject | undefined | null): boolean => {
+  const listed = new Set<string>(Array.isArray(note[SSTIX_OBJECT_REFS_ATTRIBUTE]) ? note[SSTIX_OBJECT_REFS_ATTRIBUTE] : []);
+  return idsOf(target).some((id) => listed.has(id));
+};
+
+const refuse = (note: StoredObject, property: string, reason: string, data: Record<string, unknown> = {}): never => {
+  const message = `${SSTIX_EDIT_NOT_ALLOWED}: note ${note.standard_id} carries an SSTIX payload; ${reason} Nothing was changed.`;
+  throw error(SSTIX_EDIT_NOT_ALLOWED, message, { http_status: 400, genre: 'BUSINESS', id: note.standard_id, property, ...data });
+};
+
+const refuseProducer = (note: StoredObject): never => {
+  return refuse(note, 'created_by_ref', 'its SSTIX ID is computed from its producer (created_by_ref), which cannot be changed or removed on the platform.');
+};
+
+const refuseLinks = (note: StoredObject, targets: StoredObject[]): never => {
+  const ids = targets.map((target) => target.standard_id);
+  return refuse(note, 'object_refs', `its producer lists ${ids.join(', ')}, and a link the producer lists cannot be removed on the platform. `
+    + 'Adding a link is allowed.', { targets: ids });
+};
+
+const valuesOf = (input: EditInput): any[] => {
+  if (Array.isArray(input.value)) {
+    return input.value;
+  }
+  return hasValue(input.value) ? [input.value] : [];
+};
+
+// An update of a stored object. "inputs" are the changes, the targets of references loaded.
+// A change made by an import is not judged here: the write path decides what an incoming
+// version may change (sstix-note.ts), and the platform marks it with the "upsert" option,
+// which no other caller sets.
+export const assertSstixEditAllowed = (initial: StoredObject | undefined | null, inputs: EditInput[], opts: object = {}): void => {
+  if ((opts as { upsert?: boolean }).upsert !== undefined || !isSstixNote(initial)) {
+    return;
+  }
+  const carriesPayload = inputs.some((input) => input.key === SSTIX_E01_ATTRIBUTE);
+  const carriesList = inputs.some((input) => input.key === SSTIX_OBJECT_REFS_ATTRIBUTE);
+  inputs.forEach((input) => {
+    const key = schemaRelationsRefDefinition.convertStixNameToInputName(initial.entity_type, input.key) || input.key;
+    const operation = input.operation ?? OPERATION_REPLACE;
+    const values = valuesOf(input);
+    if (key === 'content' && !carriesPayload) {
+      if (operation !== OPERATION_REPLACE || (values[0] ?? null) !== (initial.content ?? null)) {
+        refuse(initial, 'content', 'its content is the text of that record and changes only together with the payload, in a version from its producer.');
+      }
+    }
+    if (key === INPUT_CREATED_BY) {
+      const stored = initial[INPUT_CREATED_BY]?.internal_id ?? initial[RELATION_CREATED_BY];
+      // The platform reads a removal of a single reference as "set it to this target";
+      // a removal is refused as what it asks for
+      if (operation === OPERATION_REMOVE || (values[0]?.internal_id ?? null) !== (stored ?? null)) {
+        refuseProducer(initial);
+      }
+    }
+    if (key === INPUT_OBJECTS && !carriesList) {
+      if (operation === OPERATION_REMOVE) {
+        const removed = values.filter((target) => isProducerListed(initial, target));
+        if (removed.length > 0) {
+          refuseLinks(initial, removed);
+        }
+      } else if (operation === OPERATION_REPLACE) {
+        const kept = new Set<string>(values.map((target) => target?.internal_id));
+        const lost = (initial[INPUT_OBJECTS] ?? []).filter((target: StoredObject) => isProducerListed(initial, target) && !kept.has(target.internal_id));
+        if (lost.length > 0) {
+          refuseLinks(initial, lost);
+        }
+      }
+    }
+  });
+};
+
+// A link (a reference relationship) that is deleted by its own ID, with both ends loaded
+export const assertSstixLinkDeletionAllowed = (link: { entity_type: string; from?: StoredObject | null; to?: StoredObject | null }): void => {
+  const note = link.from;
+  if (!isSstixNote(note)) {
+    return;
+  }
+  if (link.entity_type === RELATION_CREATED_BY) {
+    refuseProducer(note);
+  }
+  if (link.entity_type === RELATION_OBJECT && isProducerListed(note, link.to)) {
+    refuseLinks(note, [link.to as StoredObject]);
+  }
+};
+
+const carriesSstixContent = (element: StoredObject): boolean => {
+  return hasValue(element[SSTIX_E01_ATTRIBUTE]) || hasValue(element[SSTIX_E02_ATTRIBUTE]) || hasValue(element[SSTIX_E03_ATTRIBUTE]);
+};
+
+// A merge: "instances" are the target and the sources as the platform loaded them.
+// A source with SSTIX content is refused. A target with SSTIX content takes a source
+// without it: the target keeps its payload, its SSTIX ID and its producer's list.
+export const assertSstixMergeAllowed = (targetId: string, instances: StoredObject[]): void => {
+  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
+    return;
+  }
+  const sources = instances.filter((instance) => !idsOf(instance).includes(targetId));
+  const refused = sources.filter((source) => carriesSstixContent(source)).map((source) => source.standard_id);
+  if (refused.length === 0) {
+    return;
+  }
+  const message = `${SSTIX_MERGE_NOT_ALLOWED}: ${refused.join(', ')} ${refused.length === 1 ? 'carries' : 'carry'} SSTIX content and cannot be merged `
+    + 'into another object: the payload, the SSTIX ID and the list of the producer would be taken apart. '
+    + 'Merging an object without SSTIX content into the SSTIX object is allowed. Nothing was merged.';
+  throw error(SSTIX_MERGE_NOT_ALLOWED, message, { http_status: 400, genre: 'BUSINESS', target: targetId, sources: refused });
+};

@@ -93,6 +93,29 @@ export const deriveE02Attributes = (payload: SstixE02Payload) => {
   };
 };
 
+// An incoming description in which every part that is the same as the stored one, by the
+// given comparison, is written as the stored part. The comparison is "equal after
+// references are resolved" (sstix-same-version.ts), so a property or an identifier that
+// differs from the stored one only in how its references are written is not taken for a
+// change by the merge below. A part without a stored counterpart is left as it is.
+export const alignE02Payload = (stored: SstixE02Payload, incoming: SstixE02Payload, isSame: (left: unknown, right: unknown) => boolean): SstixE02Payload => {
+  const aligned: SstixE02Payload = { ...incoming };
+  Object.keys(incoming).filter((field) => field !== SCOPED_IDENTIFIERS && field in stored).forEach((field) => {
+    if (isSame(stored[field], incoming[field])) {
+      aligned[field] = stored[field];
+    }
+  });
+  if (Array.isArray(incoming.scoped_identifiers)) {
+    const storedByKey = new Map<string, SstixScopedIdentifier>();
+    (stored.scoped_identifiers ?? []).forEach((identifier) => storedByKey.set(identifierIdentityKey(identifier), identifier));
+    aligned.scoped_identifiers = incoming.scoped_identifiers.map((identifier) => {
+      const counterpart = storedByKey.get(identifierIdentityKey(identifier));
+      return counterpart !== undefined && isSame(counterpart, identifier) ? counterpart : identifier;
+    });
+  }
+  return aligned;
+};
+
 // Merge an incoming description of a resource into the stored one.
 // - scoped_identifiers: union on the identity key. A stored identifier is never removed.
 //   An incoming entry replaces the stored entry with the same key only when

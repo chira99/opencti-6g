@@ -9243,6 +9243,7 @@ type Query {
   customFieldDefinitionsForEntityType(entityType: String!): CustomFieldDefinitionConnection
   customFieldStixFilterKeys(entityType: String): [String!]
   sstixExchangeBundle(ids: [String!]!): String
+  sstixUnresolvedBindings(first: Int): [SstixUnresolvedBinding!]
 }
 
 type Subscription {
@@ -10218,6 +10219,7 @@ type Mutation {
   customFieldDefinitionUpdateEntityType(id: ID!, entityType: String!, mandatory: Boolean!, default_value: String): CustomFieldDefinition
   customFieldDefinitionRemoveEntityType(id: ID!, entityType: String!): CustomFieldDefinition
   sstixObservationAdd(input: SstixObservationAddInput!): SstixObservation
+  sstixUnresolvedBindingDelete(id: ID!): ID
 }
 
 enum WorkflowExecutionStatus {
@@ -17816,4 +17818,24 @@ input SstixObservationAddInput {
   objectOrganization: [String]
   externalReferences: [String]
   update: Boolean
+}
+
+type SstixUnresolvedBindingMatch {
+  internal_id: String!
+  standard_id: String!
+  matched_by: String!
+  carries_sstix: Boolean!
+}
+
+type SstixUnresolvedBinding {
+  id: ID!
+  standard_id: String!
+  entity_type: String!
+  incoming_id: String
+  incoming_type: String
+  matches: [SstixUnresolvedBindingMatch!]!
+  outcome: String
+  first_seen: DateTime
+  last_seen: DateTime
+  seen_count: Int
 }

@@ -17790,6 +17790,7 @@ export type Mutation = {
   smtpConfigurationEdit?: Maybe<SmtpConfiguration>;
   smtpConfigurationTest?: Maybe<Scalars['Boolean']['output']>;
   sstixObservationAdd?: Maybe<SstixObservation>;
+  sstixUnresolvedBindingDelete?: Maybe<Scalars['ID']['output']>;
   statusTemplateAdd: StatusTemplate;
   statusTemplateContextClean: StatusTemplate;
   statusTemplateContextPatch: StatusTemplate;
@@ -20016,6 +20017,11 @@ export type MutationSmtpConfigurationTestArgs = {
 
 export type MutationSstixObservationAddArgs = {
   input: SstixObservationAddInput;
+};
+
+
+export type MutationSstixUnresolvedBindingDeleteArgs = {
+  id: Scalars['ID']['input'];
 };
 
 
@@ -25287,6 +25293,7 @@ export type Query = {
   settings: Settings;
   smtpConfiguration?: Maybe<SmtpConfiguration>;
   sstixExchangeBundle?: Maybe<Scalars['String']['output']>;
+  sstixUnresolvedBindings?: Maybe<Array<SstixUnresolvedBinding>>;
   status?: Maybe<Status>;
   statusTemplate?: Maybe<StatusTemplate>;
   statusTemplates?: Maybe<StatusTemplateConnection>;
@@ -27542,6 +27549,11 @@ export type QuerySecurityPlatformsArgs = {
 
 export type QuerySstixExchangeBundleArgs = {
   ids: Array<Scalars['String']['input']>;
+};
+
+
+export type QuerySstixUnresolvedBindingsArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -32107,6 +32119,28 @@ export type SstixObservationAddInput = {
   objectOrganization?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   update?: InputMaybe<Scalars['Boolean']['input']>;
   x_sstix_e03: Scalars['JSON']['input'];
+};
+
+export type SstixUnresolvedBinding = {
+  __typename?: 'SstixUnresolvedBinding';
+  entity_type: Scalars['String']['output'];
+  first_seen?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['ID']['output'];
+  incoming_id?: Maybe<Scalars['String']['output']>;
+  incoming_type?: Maybe<Scalars['String']['output']>;
+  last_seen?: Maybe<Scalars['DateTime']['output']>;
+  matches: Array<SstixUnresolvedBindingMatch>;
+  outcome?: Maybe<Scalars['String']['output']>;
+  seen_count?: Maybe<Scalars['Int']['output']>;
+  standard_id: Scalars['String']['output'];
+};
+
+export type SstixUnresolvedBindingMatch = {
+  __typename?: 'SstixUnresolvedBindingMatch';
+  carries_sstix: Scalars['Boolean']['output'];
+  internal_id: Scalars['String']['output'];
+  matched_by: Scalars['String']['output'];
+  standard_id: Scalars['String']['output'];
 };
 
 export enum SsvcAutomatable {
@@ -42007,6 +42041,8 @@ export type ResolversTypes = ResolversObject<{
   SoftwareEdge: ResolverTypeWrapper<Omit<SoftwareEdge, 'node'> & { node: ResolversTypes['Software'] }>;
   SstixObservation: ResolverTypeWrapper<Omit<SstixObservation, 'cases' | 'connectors' | 'containers' | 'createdBy' | 'creators' | 'editContext' | 'exportFiles' | 'externalReferences' | 'groupings' | 'importFiles' | 'indicators' | 'jobs' | 'notes' | 'objectLabel' | 'objectMarking' | 'objectOrganization' | 'observedData' | 'opinions' | 'pendingFiles' | 'reports' | 'stixCoreObjectsDistribution' | 'stixCoreRelationships' | 'stixCoreRelationshipsDistribution' | 'x_opencti_inferences'> & { cases?: Maybe<ResolversTypes['CaseConnection']>, connectors?: Maybe<Array<Maybe<ResolversTypes['Connector']>>>, containers?: Maybe<ResolversTypes['ContainerConnection']>, createdBy?: Maybe<ResolversTypes['Identity']>, creators?: Maybe<Array<ResolversTypes['Creator']>>, editContext?: Maybe<Array<ResolversTypes['EditUserContext']>>, exportFiles?: Maybe<ResolversTypes['FileConnection']>, externalReferences?: Maybe<ResolversTypes['ExternalReferenceConnection']>, groupings?: Maybe<ResolversTypes['GroupingConnection']>, importFiles?: Maybe<ResolversTypes['FileConnection']>, indicators?: Maybe<ResolversTypes['IndicatorConnection']>, jobs?: Maybe<Array<Maybe<ResolversTypes['Work']>>>, notes?: Maybe<ResolversTypes['NoteConnection']>, objectLabel?: Maybe<Array<ResolversTypes['Label']>>, objectMarking?: Maybe<Array<ResolversTypes['MarkingDefinition']>>, objectOrganization?: Maybe<Array<ResolversTypes['Organization']>>, observedData?: Maybe<ResolversTypes['ObservedDataConnection']>, opinions?: Maybe<ResolversTypes['OpinionConnection']>, pendingFiles?: Maybe<ResolversTypes['FileConnection']>, reports?: Maybe<ResolversTypes['ReportConnection']>, stixCoreObjectsDistribution?: Maybe<Array<Maybe<ResolversTypes['Distribution']>>>, stixCoreRelationships?: Maybe<ResolversTypes['StixCoreRelationshipConnection']>, stixCoreRelationshipsDistribution?: Maybe<Array<Maybe<ResolversTypes['Distribution']>>>, x_opencti_inferences?: Maybe<Array<Maybe<ResolversTypes['Inference']>>> }>;
   SstixObservationAddInput: SstixObservationAddInput;
+  SstixUnresolvedBinding: ResolverTypeWrapper<SstixUnresolvedBinding>;
+  SstixUnresolvedBindingMatch: ResolverTypeWrapper<SstixUnresolvedBindingMatch>;
   SsvcAutomatable: SsvcAutomatable;
   SsvcExploitation: SsvcExploitation;
   SsvcTechnicalImpact: SsvcTechnicalImpact;
@@ -43084,6 +43120,8 @@ export type ResolversParentTypes = ResolversObject<{
   SoftwareEdge: Omit<SoftwareEdge, 'node'> & { node: ResolversParentTypes['Software'] };
   SstixObservation: Omit<SstixObservation, 'cases' | 'connectors' | 'containers' | 'createdBy' | 'creators' | 'editContext' | 'exportFiles' | 'externalReferences' | 'groupings' | 'importFiles' | 'indicators' | 'jobs' | 'notes' | 'objectLabel' | 'objectMarking' | 'objectOrganization' | 'observedData' | 'opinions' | 'pendingFiles' | 'reports' | 'stixCoreObjectsDistribution' | 'stixCoreRelationships' | 'stixCoreRelationshipsDistribution' | 'x_opencti_inferences'> & { cases?: Maybe<ResolversParentTypes['CaseConnection']>, connectors?: Maybe<Array<Maybe<ResolversParentTypes['Connector']>>>, containers?: Maybe<ResolversParentTypes['ContainerConnection']>, createdBy?: Maybe<ResolversParentTypes['Identity']>, creators?: Maybe<Array<ResolversParentTypes['Creator']>>, editContext?: Maybe<Array<ResolversParentTypes['EditUserContext']>>, exportFiles?: Maybe<ResolversParentTypes['FileConnection']>, externalReferences?: Maybe<ResolversParentTypes['ExternalReferenceConnection']>, groupings?: Maybe<ResolversParentTypes['GroupingConnection']>, importFiles?: Maybe<ResolversParentTypes['FileConnection']>, indicators?: Maybe<ResolversParentTypes['IndicatorConnection']>, jobs?: Maybe<Array<Maybe<ResolversParentTypes['Work']>>>, notes?: Maybe<ResolversParentTypes['NoteConnection']>, objectLabel?: Maybe<Array<ResolversParentTypes['Label']>>, objectMarking?: Maybe<Array<ResolversParentTypes['MarkingDefinition']>>, objectOrganization?: Maybe<Array<ResolversParentTypes['Organization']>>, observedData?: Maybe<ResolversParentTypes['ObservedDataConnection']>, opinions?: Maybe<ResolversParentTypes['OpinionConnection']>, pendingFiles?: Maybe<ResolversParentTypes['FileConnection']>, reports?: Maybe<ResolversParentTypes['ReportConnection']>, stixCoreObjectsDistribution?: Maybe<Array<Maybe<ResolversParentTypes['Distribution']>>>, stixCoreRelationships?: Maybe<ResolversParentTypes['StixCoreRelationshipConnection']>, stixCoreRelationshipsDistribution?: Maybe<Array<Maybe<ResolversParentTypes['Distribution']>>>, x_opencti_inferences?: Maybe<Array<Maybe<ResolversParentTypes['Inference']>>> };
   SstixObservationAddInput: SstixObservationAddInput;
+  SstixUnresolvedBinding: SstixUnresolvedBinding;
+  SstixUnresolvedBindingMatch: SstixUnresolvedBindingMatch;
   Status: Omit<Status, 'template'> & { template?: Maybe<ResolversParentTypes['StatusTemplate']> };
   StatusAddInput: StatusAddInput;
   StatusConnection: Omit<StatusConnection, 'edges'> & { edges: Array<ResolversParentTypes['StatusEdge']> };
@@ -49750,6 +49788,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   smtpConfigurationEdit?: Resolver<Maybe<ResolversTypes['SmtpConfiguration']>, ParentType, ContextType, RequireFields<MutationSmtpConfigurationEditArgs, 'input'>>;
   smtpConfigurationTest?: Resolver<Maybe<ResolversTypes['Boolean']>, ParentType, ContextType, RequireFields<MutationSmtpConfigurationTestArgs, 'email'>>;
   sstixObservationAdd?: Resolver<Maybe<ResolversTypes['SstixObservation']>, ParentType, ContextType, RequireFields<MutationSstixObservationAddArgs, 'input'>>;
+  sstixUnresolvedBindingDelete?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType, RequireFields<MutationSstixUnresolvedBindingDeleteArgs, 'id'>>;
   statusTemplateAdd?: Resolver<ResolversTypes['StatusTemplate'], ParentType, ContextType, RequireFields<MutationStatusTemplateAddArgs, 'input'>>;
   statusTemplateContextClean?: Resolver<ResolversTypes['StatusTemplate'], ParentType, ContextType, RequireFields<MutationStatusTemplateContextCleanArgs, 'id'>>;
   statusTemplateContextPatch?: Resolver<ResolversTypes['StatusTemplate'], ParentType, ContextType, RequireFields<MutationStatusTemplateContextPatchArgs, 'id' | 'input'>>;
@@ -51618,6 +51657,7 @@ export type QueryResolvers<ContextType = any, ParentType extends ResolversParent
   settings?: Resolver<ResolversTypes['Settings'], ParentType, ContextType>;
   smtpConfiguration?: Resolver<Maybe<ResolversTypes['SmtpConfiguration']>, ParentType, ContextType>;
   sstixExchangeBundle?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QuerySstixExchangeBundleArgs, 'ids'>>;
+  sstixUnresolvedBindings?: Resolver<Maybe<Array<ResolversTypes['SstixUnresolvedBinding']>>, ParentType, ContextType, Partial<QuerySstixUnresolvedBindingsArgs>>;
   status?: Resolver<Maybe<ResolversTypes['Status']>, ParentType, ContextType, RequireFields<QueryStatusArgs, 'id'>>;
   statusTemplate?: Resolver<Maybe<ResolversTypes['StatusTemplate']>, ParentType, ContextType, RequireFields<QueryStatusTemplateArgs, 'id'>>;
   statusTemplates?: Resolver<Maybe<ResolversTypes['StatusTemplateConnection']>, ParentType, ContextType, Partial<QueryStatusTemplatesArgs>>;
@@ -52924,6 +52964,26 @@ export type SstixObservationResolvers<ContextType = any, ParentType extends Reso
   x_sstix_time_end?: Resolver<Maybe<ResolversTypes['DateTime']>, ParentType, ContextType>;
   x_sstix_time_start?: Resolver<Maybe<ResolversTypes['DateTime']>, ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+}>;
+
+export type SstixUnresolvedBindingResolvers<ContextType = any, ParentType extends ResolversParentTypes['SstixUnresolvedBinding'] = ResolversParentTypes['SstixUnresolvedBinding']> = ResolversObject<{
+  entity_type?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  first_seen?: Resolver<Maybe<ResolversTypes['DateTime']>, ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  incoming_id?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  incoming_type?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  last_seen?: Resolver<Maybe<ResolversTypes['DateTime']>, ParentType, ContextType>;
+  matches?: Resolver<Array<ResolversTypes['SstixUnresolvedBindingMatch']>, ParentType, ContextType>;
+  outcome?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  seen_count?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  standard_id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+}>;
+
+export type SstixUnresolvedBindingMatchResolvers<ContextType = any, ParentType extends ResolversParentTypes['SstixUnresolvedBindingMatch'] = ResolversParentTypes['SstixUnresolvedBindingMatch']> = ResolversObject<{
+  carries_sstix?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  internal_id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  matched_by?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  standard_id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 }>;
 
 export type StatusResolvers<ContextType = any, ParentType extends ResolversParentTypes['Status'] = ResolversParentTypes['Status']> = ResolversObject<{
@@ -56239,6 +56299,8 @@ export type Resolvers<ContextType = any> = ResolversObject<{
   SoftwareConnection?: SoftwareConnectionResolvers<ContextType>;
   SoftwareEdge?: SoftwareEdgeResolvers<ContextType>;
   SstixObservation?: SstixObservationResolvers<ContextType>;
+  SstixUnresolvedBinding?: SstixUnresolvedBindingResolvers<ContextType>;
+  SstixUnresolvedBindingMatch?: SstixUnresolvedBindingMatchResolvers<ContextType>;
   Status?: StatusResolvers<ContextType>;
   StatusConnection?: StatusConnectionResolvers<ContextType>;
   StatusEdge?: StatusEdgeResolvers<ContextType>;

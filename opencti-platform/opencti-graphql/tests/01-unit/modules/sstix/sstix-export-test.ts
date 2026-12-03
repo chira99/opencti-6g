@@ -16,7 +16,7 @@ import {
   sstixArtifactPayloadMaxBytes,
   sstixReferencesOf,
 } from '../../../../src/modules/sstix/sstix-loader';
-import { ENTITY_TYPE_SSTIX_OBSERVATION } from '../../../../src/modules/sstix/sstix-names';
+import { ENTITY_TYPE_SSTIX_OBSERVATION, ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING } from '../../../../src/modules/sstix/sstix-names';
 import {
   applySstixReferences,
   collectSstixReferences,
@@ -621,6 +621,31 @@ describe('SSTIX export: the exchange bundle', () => {
 
 // Cases the package does not hold (tests/data/sstix/test-only/export-cases.json, written by
 // opencti-integration/tools/build_step6_cases.py). They are built on objects of rrc-storm.
+describe('SSTIX export: the unresolved binding record is not for exchange', () => {
+  // What the platform's converter gives for the record, as for any internal object: its ID and type
+  const record = {
+    id: `sstixunresolvedbinding--${uuid(7)}`,
+    spec_version: '2.1',
+    type: 'sstixunresolvedbinding',
+    extensions: { [STIX_EXT_OCTI]: { extension_type: 'property-extension', id: uuid(8), type: ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING } },
+  };
+
+  it('should leave the record out of an exchange bundle and keep every other object', () => {
+    expect(sstixExchangeBundle([record]).objects).toEqual([]);
+    expect(sstixExchangeBundle([plain, record]).objects).toEqual([plain]);
+    const note = e01Notes[0];
+    const bundle = sstixExchangeBundle([record, note, plain]);
+    expect(bundle.objects.slice(0, 2)).toEqual([note, plain]);
+    expect(bundle.objects.map((object) => object.id)).not.toContain(record.id);
+    expect(bundle.objects).toHaveLength(2 + SSTIX_DEFINITION_OBJECTS.length);
+  });
+
+  it('should keep an object of another type whose own entry names a type', () => {
+    const other = { ...plain, extensions: { [STIX_EXT_OCTI]: { extension_type: 'property-extension', type: 'Infrastructure' } } };
+    expect(sstixExchangeBundle([other]).objects).toEqual([other]);
+  });
+});
+
 describe('SSTIX export: the test-only cases', () => {
   const file = readJsonFile(`${SSTIX_FIXTURES_DIR}test-only/export-cases.json`);
   const { cases } = file;

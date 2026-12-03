@@ -1,9 +1,18 @@
 import { v4 as uuidv4 } from 'uuid';
 import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { STIX_EXT_OCTI } from '../../types/stix-2-1-extensions';
 import { STIX_EXT_SSTIX_E01, STIX_EXT_SSTIX_E02, STIX_EXT_SSTIX_E03 } from './sstix-constants';
 import { SSTIX_DEFINITION_OBJECTS, type SstixDefinitionObject } from './sstix-definitions';
 import { observationExtensionEntry } from './sstix-e03';
-import { SSTIX_E01_ATTRIBUTE, SSTIX_E02_ATTRIBUTE, SSTIX_E03_ATTRIBUTE, SSTIX_OBJECT_REFS_ATTRIBUTE } from './sstix-names';
+import {
+  ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING,
+  SSTIX_E01_ATTRIBUTE,
+  SSTIX_E02_ATTRIBUTE,
+  SSTIX_E03_ATTRIBUTE,
+  SSTIX_OBJECT_REFS_ATTRIBUTE,
+  SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
+} from './sstix-names';
+import { SSTIX_PLATFORM_REFS_KEY } from './sstix-received';
 import { applySstixReferences, getSstixExportData } from './sstix-references';
 
 // What the STIX 2.1 converter emits for SSTIX. Kept apart from the write path, and free of
@@ -61,6 +70,38 @@ export const sstixObservationToStix = <T extends { extensions: Record<string, un
   };
 };
 
+// "modified" of an exported E01 Note or E02 resource: the time its producer gave, as stored.
+// The platform's own time of the last change stays in OpenCTI's extension entry, as
+// updated_at. Undefined for any other object and with SSTIX switched off: the platform's
+// "modified" is then exported as before.
+export const sstixProducerModified = (instance: Record<string, any>): Date | string | undefined => {
+  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
+    return undefined;
+  }
+  const stored = instance[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE];
+  return stored === null || stored === '' ? undefined : stored;
+};
+
+// The links of an exported E01 Note, in two parts: the entries of the list its producer
+// sent, each as the current ID of its target, and the objects linked to the Note on the
+// platform that the producer's list does not have.
+// Undefined without the loader's map (an event built at write time), with SSTIX switched
+// off, and for any other Note.
+const noteLinks = (instance: Record<string, any>, nativeRefs: string[]): { listed: string[]; added: string[] } | undefined => {
+  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
+    return undefined;
+  }
+  const refs = getSstixExportData(instance)?.refs;
+  const hasPayload = typeof instance[SSTIX_E01_ATTRIBUTE] === 'string' && instance[SSTIX_E01_ATTRIBUTE].length > 0;
+  if (!hasPayload || !refs) {
+    return undefined;
+  }
+  const received: string[] = Array.isArray(instance[SSTIX_OBJECT_REFS_ATTRIBUTE]) ? instance[SSTIX_OBJECT_REFS_ATTRIBUTE] : [];
+  const listed = [...new Set(received.filter((entry) => Object.prototype.hasOwnProperty.call(refs, entry)).map((entry) => refs[entry]))];
+  const added = [...new Set(nativeRefs)].filter((id) => !listed.includes(id));
+  return { listed, added };
+};
+
 // object_refs of an exported Note.
 // For a Note with an E01 entry the list its producer sent is the record: it is emitted in
 // the producer's order, each entry as the current ID of its target. The platform cannot
@@ -71,26 +112,18 @@ export const sstixObservationToStix = <T extends { extensions: Record<string, un
 // Without the loader's map (an event built at write time), with SSTIX switched off, and
 // for any other Note, the native list is returned as it is.
 export const sstixNoteObjectRefs = <T extends string>(instance: Record<string, any>, nativeRefs: T[]): T[] => {
-  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
-    return nativeRefs;
-  }
-  const received = instance[SSTIX_OBJECT_REFS_ATTRIBUTE];
-  const refs = getSstixExportData(instance)?.refs;
-  const hasPayload = typeof instance[SSTIX_E01_ATTRIBUTE] === 'string' && instance[SSTIX_E01_ATTRIBUTE].length > 0;
-  if (!hasPayload || !refs || !Array.isArray(received) || received.length === 0) {
-    return nativeRefs;
-  }
-  const result: T[] = [];
-  const seen = new Set<string>();
-  const add = (id: string | undefined) => {
-    if (id !== undefined && !seen.has(id)) {
-      seen.add(id);
-      result.push(id as T);
-    }
-  };
-  received.forEach((entry: string) => add(Object.prototype.hasOwnProperty.call(refs, entry) ? refs[entry] : undefined));
-  nativeRefs.forEach((id) => add(id));
-  return result;
+  const links = noteLinks(instance, nativeRefs);
+  return links ? [...links.listed, ...links.added] as T[] : nativeRefs;
+};
+
+// What an exported E01 Note says in OpenCTI's own extension entry about its object_refs:
+// the entries that were added on the platform, by their exported IDs. object_refs alone
+// cannot say who asserted a link, and a platform that receives the Note must not store
+// such an entry as the producer's (sstix-received.ts reads this on import).
+// Nothing when no link was added, and whenever sstixNoteObjectRefs returns the native list.
+export const sstixNotePlatformRefs = (instance: Record<string, any>, nativeRefs: string[]): Record<string, string[]> => {
+  const added = noteLinks(instance, nativeRefs)?.added ?? [];
+  return added.length > 0 ? { [SSTIX_PLATFORM_REFS_KEY]: added } : {};
 };
 
 // A marking definition in the STIX 2.1 form: STIX defines no "modified" for this type,
@@ -134,11 +167,21 @@ export interface SstixExchangeBundle {
   objects: (ExchangeObject | SstixDefinitionObject)[];
 }
 
+// The unresolved binding record is an internal object of this module. The platform
+// converts any internal object to an object with its ID and type and nothing else; that is
+// not a STIX object, and the record is not for exchange.
+const isBindingRecord = (object: ExchangeObject): boolean => {
+  const entry = object.extensions?.[STIX_EXT_OCTI] as { type?: unknown } | undefined;
+  return entry?.type === ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING;
+};
+
 // A STIX 2.1 bundle for exchange. When at least one object carries SSTIX content, the
 // Identity of the definitions' producer and the three Extension Definitions are appended,
 // as the package ships them; an object already present under the same ID is not added
-// again. Nothing else is added, removed or changed. A STIX 2.1 bundle has no spec_version.
-export const sstixExchangeBundle = (objects: ExchangeObject[]): SstixExchangeBundle => {
+// again. An unresolved binding record is left out. Nothing else is added, removed or
+// changed. A STIX 2.1 bundle has no spec_version.
+export const sstixExchangeBundle = (given: ExchangeObject[]): SstixExchangeBundle => {
+  const objects = given.filter((object) => !isBindingRecord(object));
   const result: (ExchangeObject | SstixDefinitionObject)[] = [...objects];
   if (objects.some((object) => hasSstixContent(object))) {
     const present = new Set(objects.map((object) => object.id));

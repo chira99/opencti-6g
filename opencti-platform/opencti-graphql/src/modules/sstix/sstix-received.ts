@@ -1,3 +1,4 @@
+import { STIX_EXT_OCTI } from '../../types/stix-2-1-extensions';
 import { STIX_EXT_SSTIX_E01, STIX_TYPE_SSTIX_OBSERVATION } from './sstix-constants';
 
 // The identity recipes of an E01 note use its created_by_ref and its object_refs as the
@@ -11,6 +12,13 @@ import { STIX_EXT_SSTIX_E01, STIX_TYPE_SSTIX_OBSERVATION } from './sstix-constan
 // properties are read as custom fields or rewritten as references.
 // The same rule is in pycti/utils/sstix.py (capture_sstix_received).
 export const SSTIX_RECEIVED_KEY = 'sstix_received';
+
+// A platform that exports an E01 note lists, in OpenCTI's own extension entry of the note,
+// the object_refs entries that were added on that platform (sstix-export.ts). They are
+// links, and not part of what the producer sent: they are left out of the received list.
+// A note without the property is handled as before.
+// The same rule is in pycti/utils/sstix.py (_received_references).
+export const SSTIX_PLATFORM_REFS_KEY = 'platform_object_refs';
 
 const STIX_TYPE_NOTE = 'note';
 
@@ -30,7 +38,9 @@ export const captureSstixReceived = (stixObject: Record<string, any>): void => {
     received.created_by_ref = stixObject.created_by_ref;
   }
   if (Array.isArray(stixObject.object_refs)) {
-    received.object_refs = [...stixObject.object_refs];
+    const added = stixObject.extensions?.[STIX_EXT_OCTI]?.[SSTIX_PLATFORM_REFS_KEY];
+    const platformRefs = new Set<string>(Array.isArray(added) ? added : []);
+    received.object_refs = stixObject.object_refs.filter((entry: string) => !platformRefs.has(entry));
   }
   stixObject[SSTIX_RECEIVED_KEY] = received;
 };

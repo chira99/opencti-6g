@@ -275,3 +275,41 @@ extend type Mutation {
 extend type Query {
   sstixExchangeBundle(ids: [String!]!): String @auth(for: [KNOWLEDGE]) @ff(flags: ["SSTIX"])
 }
+
+# The unresolved binding record: an incoming object that matched two or more stored
+# objects, of which at least one carries SSTIX content. Nothing was merged. The record
+# names the incoming object, each stored object it matched and how, and what was done:
+# "applied-as-plain-copy" (an object without SSTIX content was applied, with additive
+# properties only, to the one stored object that its ID names) or the name of the error the
+# incoming object was refused with. One record per incoming object and set of matched
+# objects; a repeat moves last_seen and seen_count. Written by the import only.
+# matched_by: "incoming-id" (an ID the object arrived with), "computed-id" (an ID the
+# platform computed for it), "platform-key" (a name, an alias or another key of its type).
+type SstixUnresolvedBindingMatch {
+  internal_id: String!
+  standard_id: String!
+  matched_by: String!
+  carries_sstix: Boolean!
+}
+
+type SstixUnresolvedBinding {
+  id: ID!
+  standard_id: String!
+  entity_type: String!
+  incoming_id: String
+  incoming_type: String
+  matches: [SstixUnresolvedBindingMatch!]!
+  outcome: String
+  first_seen: DateTime
+  last_seen: DateTime
+  seen_count: Int
+}
+
+extend type Query {
+  # The records, the one seen last first. first: 100 when not given, at most 500.
+  sstixUnresolvedBindings(first: Int): [SstixUnresolvedBinding!] @auth(for: [KNOWLEDGE]) @ff(flags: ["SSTIX"])
+}
+
+extend type Mutation {
+  sstixUnresolvedBindingDelete(id: ID!): ID @auth(for: [KNOWLEDGE_KNUPDATE_KNDELETE]) @ff(flags: ["SSTIX"])
+}

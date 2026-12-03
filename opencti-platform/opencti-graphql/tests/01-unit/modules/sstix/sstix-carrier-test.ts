@@ -1,11 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ENTITY_TYPE_IDENTITY_SYSTEM, ENTITY_TYPE_INFRASTRUCTURE, ENTITY_TYPE_MALWARE } from '../../../../src/schema/stixDomainObject';
 import { ENTITY_TYPE_IDENTITY_ORGANIZATION } from '../../../../src/modules/organization/organization-types';
 import { ENTITY_TYPE_IDENTITY_SECURITY_PLATFORM } from '../../../../src/modules/securityPlatform/securityPlatform-types';
 import {
-  assertSstixSingleMatch,
   prepareSstixCreateInput,
   prepareSstixUpsertPatch,
+  resolveSstixMatches,
   SSTIX_E02_ENTITY_TYPES,
   SSTIX_FIELD_CONFLICT,
   SSTIX_RESOURCE_BINDING_CONFLICT,
@@ -15,6 +15,8 @@ import { canonicalJson } from '../../../../src/modules/sstix/sstix-canonical';
 import { sstixStixExtensions } from '../../../../src/modules/sstix/sstix-export';
 import { STIX_EXT_SSTIX_E02 } from '../../../../src/modules/sstix/sstix-constants';
 import { e02PayloadOf, loadSstixE02Cases } from './sstix-test-utils';
+import { sstixBindingStore } from '../../../../src/modules/sstix/sstix-binding';
+import { sstixVersionLookup } from '../../../../src/modules/sstix/sstix-same-version';
 
 // The flag is read from the configuration when the platform starts. The tests switch it here.
 const flag = vi.hoisted(() => ({ enabled: true }));
@@ -52,6 +54,13 @@ const contextWithoutWork: any = {};
 const user: any = { id: 'user' };
 const MATCH = { isConfidenceMatch: true };
 const NO_MATCH = { isConfidenceMatch: false };
+
+// The record of an unresolved binding and the lookup of references need the database: replaced here
+const BINDING_RECORD_ID = 'sstixunresolvedbinding--00000000-0000-4000-8000-000000000001';
+beforeEach(() => {
+  vi.spyOn(sstixBindingStore, 'record').mockResolvedValue(BINDING_RECORD_ID);
+  vi.spyOn(sstixVersionLookup, 'resolve').mockResolvedValue({});
+});
 
 afterEach(() => {
   flag.enabled = true;
@@ -163,20 +172,20 @@ describe('SSTIX resource matching two stored objects', () => {
   const r1 = { internal_id: 'internal-r1', standard_id: ID_A };
   const r2 = { internal_id: 'internal-r2', standard_id: ID_B };
 
-  it('should accept no match and one match', () => {
-    expect(() => assertSstixSingleMatch(prepared('r3-joins-r1-r2'), [])).not.toThrow();
-    expect(() => assertSstixSingleMatch(prepared('r3-joins-r1-r2'), [r1])).not.toThrow();
+  it('should accept no match and one match', async () => {
+    await expect(resolveSstixMatches(context, user, prepared('r3-joins-r1-r2'), [])).resolves.toBeDefined();
+    await expect(resolveSstixMatches(context, user, prepared('r3-joins-r1-r2'), [r1])).resolves.toBeDefined();
   });
 
-  it('should leave an input without SSTIX content to the platform', () => {
-    expect(() => assertSstixSingleMatch({ stix_id: cases.plain.object.id, name: 'Synthetic gNB plain' }, [r1, r2])).not.toThrow();
+  it('should leave an input without SSTIX content to the platform', async () => {
+    await expect(resolveSstixMatches(context, user, { stix_id: cases.plain.object.id, name: 'Synthetic gNB plain' }, [r1, r2])).resolves.toBeDefined();
   });
 
-  it('should reject the incoming object with a named error that lists both stored objects', () => {
+  it('should reject the incoming object with a named error that lists both stored objects', async () => {
     const input = prepared('r3-joins-r1-r2');
     let thrown: any;
     try {
-      assertSstixSingleMatch(input, [r1, r2]);
+      await resolveSstixMatches(context, user, input, [r1, r2]);
     } catch (e) {
       thrown = e;
     }
@@ -189,6 +198,7 @@ describe('SSTIX resource matching two stored objects', () => {
       incoming_id: cases['r3-joins-r1-r2'].object.id,
       matching_ids: [ID_A, ID_B],
       matching_internal_ids: ['internal-r1', 'internal-r2'],
+      unresolved_binding: BINDING_RECORD_ID,
     });
     // The message alone must name the error and both objects: the work keeps the message
     expect(thrown.message).toContain('SSTIX_RESOURCE_BINDING_CONFLICT');
@@ -198,15 +208,15 @@ describe('SSTIX resource matching two stored objects', () => {
     expect(thrown.message).toContain('Nothing was merged');
   });
 
-  // Interim rule until the binding record exists: the one place where an object without
-  // SSTIX content does not follow the platform's own behaviour
-  it('should reject a plain resource that would merge a stored SSTIX resource with another object', () => {
+  // The one place where an object without SSTIX content does not follow the platform's own
+  // behaviour: none of the two stored objects knows the ID it arrives with
+  it('should reject a plain resource that would merge a stored SSTIX resource with another object', async () => {
     const sstixStored = storedFrom('r1');
     const plainStored = { internal_id: 'internal-plain', standard_id: 'infrastructure--plain', entity_type: ENTITY_TYPE_INFRASTRUCTURE };
     const plainInput = { stix_id: cases.plain.object.id, name: 'Synthetic gNB plain' };
     let thrown: any;
     try {
-      assertSstixSingleMatch(plainInput, [sstixStored, plainStored]);
+      await resolveSstixMatches(context, user, plainInput, [sstixStored, plainStored]);
     } catch (e) {
       thrown = e;
     }
@@ -216,11 +226,11 @@ describe('SSTIX resource matching two stored objects', () => {
     expect(thrown.extensions.data.matching_ids).toEqual([ID_A, 'infrastructure--plain']);
   });
 
-  it('should leave that plain resource to the platform when the flag is off', () => {
+  it('should leave that plain resource to the platform when the flag is off', async () => {
     const sstixStored = storedFrom('r1');
     const plainStored = { internal_id: 'internal-plain', standard_id: 'infrastructure--plain', entity_type: ENTITY_TYPE_INFRASTRUCTURE };
     flag.enabled = false;
-    expect(() => assertSstixSingleMatch({ stix_id: cases.plain.object.id, name: 'Synthetic gNB plain' }, [sstixStored, plainStored])).not.toThrow();
+    await expect(resolveSstixMatches(context, user, { stix_id: cases.plain.object.id, name: 'Synthetic gNB plain' }, [sstixStored, plainStored])).resolves.toBeDefined();
   });
 });
 

@@ -1,7 +1,9 @@
 import { error, FunctionalError } from '../../config/errors';
+import type { AuthContext, AuthUser } from '../../types/user';
 import { canonicalJson } from './sstix-canonical';
 import { computeObservationId, deriveE03Attributes, observationBodyOf, observationObjectOf, type SstixObservationObject } from './sstix-e03';
 import { hasValue, SSTIX_E03_ATTRIBUTE, SSTIX_E03_DERIVED_ATTRIBUTES, SSTIX_ID_ATTRIBUTE, SSTIX_OBSERVATION_CONFLICT, SSTIX_OBSERVATION_ID_MISMATCH } from './sstix-names';
+import { isSameAfterResolution, resolveSstixVersionReferences } from './sstix-same-version';
 import { assertSstixPayload } from './sstix-validation';
 
 // Write path of an sstix-observation (E03).
@@ -14,6 +16,9 @@ import { assertSstixPayload } from './sstix-validation';
 // never changed: the same observation arriving again changes nothing of its content, and
 // an observation with the same ID and other content is rejected. Markings, labels and
 // external references are the platform's own and follow the platform's rules.
+// "The same observation" is judged after references are resolved (sstix-same-version.ts):
+// an export of the stored observation, in which each reference is written as the
+// platform's ID of its target, is the same observation.
 
 const readObservation = (raw: unknown): SstixObservationObject => {
   let value = raw;
@@ -73,15 +78,19 @@ export const prepareObservationCreateInput = (input: Record<string, any>): Recor
 };
 
 // An incoming observation that has the ID of a stored one must be that observation
-export const assertObservationMatch = (input: Record<string, any>, stored: Record<string, any>): void => {
+export const assertObservationMatch = async (context: AuthContext, user: AuthUser, input: Record<string, any>, stored: Record<string, any>): Promise<void> => {
   if (input[SSTIX_E03_ATTRIBUTE] === stored[SSTIX_E03_ATTRIBUTE]) {
     return;
   }
   const incomingBody = hasValue(input[SSTIX_E03_ATTRIBUTE]) ? readObservation(input[SSTIX_E03_ATTRIBUTE]) : {};
   const storedBody = hasValue(stored[SSTIX_E03_ATTRIBUTE]) ? readObservation(stored[SSTIX_E03_ATTRIBUTE]) : {};
+  const refs = await resolveSstixVersionReferences(context, user, [incomingBody, storedBody]);
   const differing = [...new Set([...Object.keys(incomingBody), ...Object.keys(storedBody)])]
-    .filter((key) => canonicalJson(incomingBody[key] ?? null) !== canonicalJson(storedBody[key] ?? null))
+    .filter((key) => !isSameAfterResolution(incomingBody[key], storedBody[key], refs))
     .sort();
+  if (differing.length === 0) {
+    return;
+  }
   const message = `${SSTIX_OBSERVATION_CONFLICT}: incoming observation ${input.stix_id} has the ID of a stored observation and other content `
     + `(${differing.join(', ')}). A stored observation is never changed. Nothing was changed.`;
   throw error(SSTIX_OBSERVATION_CONFLICT, message, {

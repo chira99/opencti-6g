@@ -1,17 +1,22 @@
 import { v4 as uuidv4 } from 'uuid';
 import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
 import { error, FunctionalError, UnsupportedError } from '../../config/errors';
+import { generateStandardId, normalizeName } from '../../schema/identifier';
+import { schemaAttributesDefinition } from '../../schema/schema-attributes';
+import { schemaRelationsRefDefinition } from '../../schema/schema-relationsRef';
 import {
   ENTITY_TYPE_CONTAINER_NOTE,
   ENTITY_TYPE_IDENTITY_INDIVIDUAL,
   ENTITY_TYPE_IDENTITY_SECTOR,
   ENTITY_TYPE_IDENTITY_SYSTEM,
   ENTITY_TYPE_INFRASTRUCTURE,
+  resolveAliasesField,
 } from '../../schema/stixDomainObject';
 import type { AuthContext, AuthUser } from '../../types/user';
 import { ENTITY_TYPE_IDENTITY_ORGANIZATION } from '../organization/organization-types';
+import { describeSstixBinding, knowsSstixId, recordSstixBinding, SSTIX_BINDING_PLAIN_COPY } from './sstix-binding';
 import { canonicalJson } from './sstix-canonical';
-import { computeResourceIds, deriveE02Attributes, mergeE02Payloads, type SstixE02Conflict, type SstixE02Payload } from './sstix-e02';
+import { alignE02Payload, computeResourceIds, deriveE02Attributes, mergeE02Payloads, type SstixE02Conflict, type SstixE02Payload } from './sstix-e02';
 import {
   ENTITY_TYPE_SSTIX_OBSERVATION,
   hasValue,
@@ -26,10 +31,12 @@ import {
   SSTIX_OBSERVATION_CONFLICT,
   SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
   SSTIX_RESOURCE_BINDING_CONFLICT,
+  SSTIX_UNRESOLVED_BINDING,
   toTime,
 } from './sstix-names';
 import { assertNoteMatch, prepareNoteCreateInput, prepareNoteUpsertPatch } from './sstix-note';
 import { assertObservationMatch, prepareObservationCreateInput, prepareObservationUpsertPatch } from './sstix-observation';
+import { isSameAfterResolution, resolveSstixVersionReferences } from './sstix-same-version';
 import { assertSstixPayload } from './sstix-validation';
 import { reportSstixWorkMessage } from './sstix-work';
 
@@ -38,9 +45,11 @@ import { reportSstixWorkMessage } from './sstix-work';
 // and E03 (the sstix-observation type) in sstix-observation.ts.
 // Three entry points are called from the platform's own code:
 //   prepareSstixCreateInput - on every creation, before the platform looks for an existing object
-//   assertSstixSingleMatch  - when existing objects were found, before the platform merges anything
+//   resolveSstixMatches     - when existing objects were found, before the platform merges anything
 //   prepareSstixUpsertPatch - when the incoming object is applied to one existing object
 // An input without SSTIX content, for objects without SSTIX content, goes through all three unchanged.
+// What the platform's own edits, deletions of links and merges may not do to a stored
+// SSTIX object is in sstix-guard.ts.
 
 export * from './sstix-names';
 export { sstixWorkMessages } from './sstix-work';
@@ -141,17 +150,72 @@ export const prepareSstixCreateInput = (type: string, input: Record<string, any>
   return prepared;
 };
 
-// An incoming object that matches two or more stored objects would make the platform
-// merge them. An SSTIX carrier is never merged on one description: when the incoming
-// object or one of the matches carries SSTIX content, the incoming object is rejected
-// and the stored objects are left as they are.
-// Interim rule, until the binding record of stage 1a step 7: an incoming object WITHOUT
-// SSTIX content is rejected too when one of its matches carries SSTIX content. This is
-// the one place where a plain object does not follow the platform's own behaviour, and
-// it applies only while the SSTIX flag is on.
-// An incoming E01 note that matches one stored SSTIX note is checked against it, and so
-// is an incoming observation that matches a stored one.
-export const assertSstixSingleMatch = (input: Record<string, any>, matches: Array<Record<string, any>>): void => {
+// What an incoming object without SSTIX content may change on the one stored SSTIX object
+// that its ID names, when it also matched other stored objects (resolveSstixMatches):
+// additive properties only. A property with a single value would replace the stored one,
+// so it is left out. A name, an alias or an ID that belongs to one of the other matched
+// objects is left out too: the stored objects must not come to share a key. "update" and
+// the upsert operations of the input are dropped, since both ask for a replacement.
+const SSTIX_PLAIN_COPY = Symbol('sstixPlainCopy');
+type SstixPlainCopy = { others: Array<Record<string, any>> };
+
+const additivePlainCopy = (type: string, patch: Record<string, any>, others: Array<Record<string, any>>): Record<string, any> => {
+  const copy: Record<string, any> = {};
+  Object.keys(patch).forEach((key) => {
+    const definition = schemaAttributesDefinition.getAttribute(type, key) ?? schemaRelationsRefDefinition.getRelationRef(type, key);
+    if (!definition || definition.multiple === true) {
+      copy[key] = patch[key];
+    }
+  });
+  delete copy.update;
+  delete copy.upsertOperations;
+  const otherIds = new Set<string>(others.flatMap((other) => [other.standard_id, ...(other.x_opencti_stix_ids ?? [])]));
+  if (Array.isArray(copy.x_opencti_stix_ids)) {
+    copy.x_opencti_stix_ids = copy.x_opencti_stix_ids.filter((id: string) => !otherIds.has(id));
+  }
+  const aliasField = resolveAliasesField(type).name;
+  if (Array.isArray(copy[aliasField])) {
+    const otherNames = new Set<string>(others.flatMap((other) => [other.name, ...(other[aliasField] ?? [])])
+      .filter((name) => hasValue(name)).map((name) => normalizeName(name)));
+    copy[aliasField] = copy[aliasField].filter((alias: string) => !otherNames.has(normalizeName(alias)));
+  }
+  return copy;
+};
+
+const computedStandardId = (type: string, input: Record<string, any>): string | undefined => {
+  try {
+    return input.standard_id ?? generateStandardId(type, input);
+  } catch {
+    return undefined;
+  }
+};
+
+// The stored objects an incoming object is applied to, out of the ones it matched.
+//
+// One match. An incoming E01 note that matches a stored SSTIX note is checked against it,
+// and so is an incoming observation that matches a stored one. The match is returned.
+//
+// Two or more matches would make the platform merge them. An SSTIX carrier is never merged
+// on one description, so when the incoming object or one of the matches carries SSTIX
+// content there are two outcomes, and each stores an unresolved binding record
+// (sstix-binding.ts):
+// - The incoming object has no SSTIX content, and the one stored object that knows the ID
+//   it arrived with carries SSTIX content. That object alone is returned: the incoming
+//   object is applied to it as a plain copy with additive properties only, the other
+//   matched objects are not touched, and the import goes on. A work message names the record.
+// - Every other case: the incoming object is rejected with a named error, and no stored
+//   object is changed.
+// Without SSTIX content on either side, and with the SSTIX flag off, the matches are
+// returned as they are and the platform does what it always does.
+//
+// The first outcome marks "input": prepareSstixUpsertPatch, which the platform calls next
+// for the returned object, reads the mark and reduces the patch.
+export const resolveSstixMatches = async <T extends Record<string, any>>(
+  context: AuthContext,
+  user: AuthUser,
+  input: Record<string, any>,
+  matches: T[],
+): Promise<T[]> => {
   const isNote = matches[0]?.entity_type === ENTITY_TYPE_CONTAINER_NOTE;
   const isObservation = matches[0]?.entity_type === ENTITY_TYPE_SSTIX_OBSERVATION;
   if (matches.length < 2) {
@@ -159,14 +223,15 @@ export const assertSstixSingleMatch = (input: Record<string, any>, matches: Arra
       assertNoteMatch(input, matches[0]);
     }
     if (isObservation && matches.length === 1) {
-      assertObservationMatch(input, matches[0]);
+      await assertObservationMatch(context, user, input, matches[0]);
     }
-    return;
+    return matches;
   }
-  if (!hasSstixContent(input)) {
+  const isPlainInput = !hasSstixContent(input);
+  if (isPlainInput) {
     const aMatchCarriesSstix = matches.some((match) => hasValue(match[SSTIX_ID_ATTRIBUTE]));
     if (!aMatchCarriesSstix || !isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
-      return;
+      return matches;
     }
   }
   let name = isNote ? SSTIX_NOTE_ID_CONFLICT : SSTIX_RESOURCE_BINDING_CONFLICT;
@@ -177,14 +242,36 @@ export const assertSstixSingleMatch = (input: Record<string, any>, matches: Arra
   }
   const matchingIds = matches.map((match) => match.standard_id);
   const incomingId = input.stix_id ?? input[SSTIX_ID_ATTRIBUTE];
+  const type: string = matches[0].entity_type;
+  // For an input with SSTIX content the other IDs of the input are computed ones (prepareSstixCreateInput)
+  const binding = isPlainInput
+    ? describeSstixBinding(input, matches, [input.stix_id, ...(input.x_opencti_stix_ids ?? [])], [computedStandardId(type, input)])
+    : describeSstixBinding(input, matches, [input.stix_id], [input.standard_id, input[SSTIX_ID_ATTRIBUTE], ...(input.x_opencti_stix_ids ?? [])]);
+  if (isPlainInput) {
+    const byIncomingId = matches.filter((match) => knowsSstixId(match, input.stix_id));
+    if (byIncomingId.length === 1 && hasValue(byIncomingId[0][SSTIX_ID_ATTRIBUTE])) {
+      const [target] = byIncomingId;
+      const others = matches.filter((match) => match !== target);
+      const recordId = await recordSstixBinding(context, user, { ...binding, outcome: SSTIX_BINDING_PLAIN_COPY });
+      (input as Record<symbol, SstixPlainCopy>)[SSTIX_PLAIN_COPY] = { others };
+      const message = `${SSTIX_UNRESOLVED_BINDING}: incoming ${kind} ${incomingId} has no SSTIX content and matches ${matches.length} stored objects `
+        + `(${matchingIds.join(', ')}). It was applied to ${target.standard_id}, which its ID names and which carries SSTIX content, `
+        + `as a plain copy with additive properties only; ${others.map((other) => other.standard_id).join(', ')} was not touched. `
+        + `Nothing was merged. Unresolved binding record: ${recordId ?? 'not stored'}.`;
+      await reportSstixWorkMessage(context, user, message);
+      return [target];
+    }
+  }
+  const recordId = await recordSstixBinding(context, user, { ...binding, outcome: name });
   const message = `${name}: incoming ${kind} ${incomingId} matches ${matches.length} stored objects (${matchingIds.join(', ')}). `
-    + 'Nothing was merged and no stored object was changed.';
+    + `Nothing was merged and no stored object was changed. Unresolved binding record: ${recordId ?? 'not stored'}.`;
   throw error(name, message, {
     http_status: 400,
     genre: 'BUSINESS',
     incoming_id: incomingId,
     matching_ids: matchingIds,
     matching_internal_ids: matches.map((match) => match.internal_id),
+    unresolved_binding: recordId,
   });
 };
 
@@ -200,14 +287,20 @@ const describeConflict = (resourceId: string, incomingId: unknown, conflict: Sst
 //   version that is not older, from a source the platform would let update the object.
 // - Every other payload property keeps its stored value; a difference is reported.
 // - Every computed ID of the merged payload, except the main one, becomes an alias.
+// - A property or an identifier that differs from the stored one only in how its
+//   references are written is the stored one (sstix-same-version.ts). An incoming payload
+//   that is the stored payload in this sense changes nothing, not even the producer's time.
 export const prepareSstixUpsertPatch = async (
   context: AuthContext,
   user: AuthUser,
   resolvedElement: Record<string, any>,
   type: string,
-  updatePatch: Record<string, any>,
+  basePatch: Record<string, any>,
   confidenceForUpsert: { isConfidenceMatch: boolean },
 ): Promise<Record<string, any>> => {
+  // An input that resolveSstixMatches marked is applied as a plain copy with additive properties only
+  const plainCopy = (basePatch as Record<symbol, SstixPlainCopy | undefined>)[SSTIX_PLAIN_COPY];
+  const updatePatch = plainCopy ? additivePlainCopy(type, basePatch, plainCopy.others) : basePatch;
   if (type === ENTITY_TYPE_CONTAINER_NOTE) {
     return prepareNoteUpsertPatch(context, user, resolvedElement, updatePatch, confidenceForUpsert);
   }
@@ -221,12 +314,18 @@ export const prepareSstixUpsertPatch = async (
   const patch: Record<string, any> = { ...updatePatch };
   // The platform must not move the standard ID to the one computed for the incoming object alone
   delete patch.standard_id;
-  const incoming = readE02Payload(patch[SSTIX_E02_ATTRIBUTE]);
+  let incoming = readE02Payload(patch[SSTIX_E02_ATTRIBUTE]);
   const incomingTime = toTime(patch[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE]);
   const storedTime = toTime(resolvedElement[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE]);
   let merged = incoming;
+  let isSameVersion = false;
   if (hasValue(resolvedElement[SSTIX_E02_ATTRIBUTE])) {
     const stored = readE02Payload(resolvedElement[SSTIX_E02_ATTRIBUTE]);
+    if (canonicalJson(incoming) !== canonicalJson(stored)) {
+      const refs = await resolveSstixVersionReferences(context, user, [incoming, stored]);
+      incoming = alignE02Payload(stored, incoming, (left, right) => isSameAfterResolution(left, right, refs));
+    }
+    isSameVersion = canonicalJson(incoming) === canonicalJson(stored);
     const incomingIsNotOlder = incomingTime === undefined || storedTime === undefined || incomingTime >= storedTime;
     const result = mergeE02Payloads(stored, incoming, incomingIsNotOlder && confidenceForUpsert.isConfidenceMatch);
     merged = result.payload;
@@ -237,8 +336,8 @@ export const prepareSstixUpsertPatch = async (
       await reportSstixWorkMessage(context, user, describeConflict(resolvedElement.standard_id, updatePatch.stix_id, result.conflicts[index]));
     }
   }
-  // The producer's time only moves forward
-  if (incomingTime === undefined || (storedTime !== undefined && incomingTime <= storedTime)) {
+  // The producer's time only moves forward, and not for the stored payload arriving again
+  if (isSameVersion || incomingTime === undefined || (storedTime !== undefined && incomingTime <= storedTime)) {
     delete patch[SSTIX_PRODUCER_MODIFIED_ATTRIBUTE];
   }
   const aliasIds = [...(patch.x_opencti_stix_ids ?? []), ...computeResourceIds(stixType, merged)];

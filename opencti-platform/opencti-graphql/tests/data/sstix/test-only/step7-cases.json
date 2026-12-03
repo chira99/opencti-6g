@@ -1,0 +1,110 @@
+{
+ "generated_by": "tools/build_step7_cases.py",
+ "package_revision": "0.1.1",
+ "supporting_bundle": "rrc-storm",
+ "extension_id_e01": "extension-definition--d699e5c9-f7ce-4811-9ef4-9f710bd2a58c",
+ "extension_id_e02": "extension-definition--a82eb647-b230-4c5d-ab3c-c89392c5991e",
+ "cases": {
+  "plain-copy": {
+   "purpose": "A plain Infrastructure under the ID of a stored SSTIX Infrastructure, with the name of a stored plain Infrastructure.",
+   "sstix_infrastructure": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+   "plain": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--5f3e3cca-be90-4562-9a1c-e924c63d7001",
+    "created": "2026-12-01T00:00:00.000Z",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "name": "SSTIX step 7 plain infrastructure"
+   },
+   "incoming": {
+    "type": "infrastructure",
+    "spec_version": "2.1",
+    "id": "infrastructure--26bbf01d-b6ce-43c6-bb70-8ccf358fb01a",
+    "created": "2026-12-01T00:00:00.000Z",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "name": "SSTIX step 7 plain infrastructure",
+    "description": "A plain description that arrives under the ID of an SSTIX resource.",
+    "labels": [
+     "sstix-step7-plain-copy"
+    ]
+   },
+   "label": "sstix-step7-plain-copy",
+   "expected": "applied to the SSTIX Infrastructure as a plain copy: the label is added, name and description are not applied; the plain Infrastructure is not touched; an unresolved binding record is stored"
+  },
+  "alarm-allowed": {
+   "purpose": "sstix-same-alarm-episode between two alarm occurrences.",
+   "objects": [
+    {
+     "type": "relationship",
+     "spec_version": "2.1",
+     "id": "relationship--5f3e3cca-be90-4562-9a1c-e924c63d7002",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-12-01T00:00:00.000Z",
+     "modified": "2026-12-01T00:00:00.000Z",
+     "relationship_type": "sstix-same-alarm-episode",
+     "source_ref": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+     "target_ref": "sstix-observation--c2facd3e-ed5e-5078-841a-9088f5d03771"
+    }
+   ],
+   "relationship": "relationship--5f3e3cca-be90-4562-9a1c-e924c63d7002",
+   "expected": "stored"
+  },
+  "alarm-other-occurrence": {
+   "purpose": "sstix-same-alarm-episode from an alarm occurrence to an observation of another event kind.",
+   "objects": [
+    {
+     "type": "ipv4-addr",
+     "spec_version": "2.1",
+     "id": "ipv4-addr--5f3e3cca-be90-4562-9a1c-e924c63d7006",
+     "value": "198.51.100.78"
+    },
+    {
+     "type": "relationship",
+     "spec_version": "2.1",
+     "id": "relationship--5f3e3cca-be90-4562-9a1c-e924c63d7003",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-12-01T00:00:00.000Z",
+     "modified": "2026-12-01T00:00:00.000Z",
+     "relationship_type": "sstix-same-alarm-episode",
+     "source_ref": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b",
+     "target_ref": "sstix-observation--844fdb7e-e361-52b0-8b65-0364720aefaf"
+    }
+   ],
+   "relationship": "relationship--5f3e3cca-be90-4562-9a1c-e924c63d7003",
+   "stored_with_it": "ipv4-addr--5f3e3cca-be90-4562-9a1c-e924c63d7006",
+   "other_event_kind": "procedure-event",
+   "expected": "refused with SSTIX_ALARM_EPISODE_END_NOT_ALLOWED; the other object of the bundle is stored"
+  },
+  "alarm-plain-note": {
+   "purpose": "sstix-same-alarm-episode from a Note without SSTIX content to an alarm occurrence.",
+   "objects": [
+    {
+     "type": "note",
+     "spec_version": "2.1",
+     "id": "note--5f3e3cca-be90-4562-9a1c-e924c63d7004",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-12-01T00:00:00.000Z",
+     "modified": "2026-12-01T00:00:00.000Z",
+     "content": "Step 7 plain note at an end of sstix-same-alarm-episode.",
+     "object_refs": [
+      "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b"
+     ]
+    },
+    {
+     "type": "relationship",
+     "spec_version": "2.1",
+     "id": "relationship--5f3e3cca-be90-4562-9a1c-e924c63d7005",
+     "created_by_ref": "identity--b0a7ecff-e4d6-4675-9b2a-28217d82db92",
+     "created": "2026-12-01T00:00:00.000Z",
+     "modified": "2026-12-01T00:00:00.000Z",
+     "relationship_type": "sstix-same-alarm-episode",
+     "source_ref": "note--5f3e3cca-be90-4562-9a1c-e924c63d7004",
+     "target_ref": "sstix-observation--31e0a22d-e859-5d47-bf54-f13ea0311d8b"
+    }
+   ],
+   "relationship": "relationship--5f3e3cca-be90-4562-9a1c-e924c63d7005",
+   "note": "note--5f3e3cca-be90-4562-9a1c-e924c63d7004",
+   "expected": "the Note is stored; the relationship is refused with SSTIX_ALARM_EPISODE_END_NOT_ALLOWED"
+  }
+ }
+}

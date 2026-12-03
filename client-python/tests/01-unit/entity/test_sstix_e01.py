@@ -18,7 +18,9 @@ from pycti.entities.opencti_note import Note
 from pycti.utils.opencti_stix2 import OpenCTIStix2
 from pycti.utils.opencti_stix2_splitter import OpenCTIStix2Splitter
 from pycti.utils.sstix import (
+    SSTIX_PLATFORM_REFS_KEY,
     SSTIX_RECEIVED_KEY,
+    STIX_EXT_OCTI,
     STIX_EXT_SSTIX_E01,
     capture_sstix_received,
     get_sstix_e01,
@@ -177,6 +179,46 @@ class TestSstixE01Helpers:
         obj = note()
         capture_sstix_received(obj)
         assert OpenCTIStix2.extract_custom_properties(obj) is None
+
+    def test_links_added_on_the_exporting_platform_are_not_the_producers(self):
+        # The exporting platform names, in OpenCTI's own extension entry, the
+        # object_refs entries that were added there
+        obj = note()
+        obj["extensions"][STIX_EXT_OCTI] = {
+            "extension_type": "property-extension",
+            SSTIX_PLATFORM_REFS_KEY: [MISSING, PRODUCER],
+        }
+        capture_sstix_received(obj)
+        assert obj[SSTIX_RECEIVED_KEY]["object_refs"] == [INFRASTRUCTURE, OBSERVATION]
+        # The note itself still links all of them
+        assert obj["object_refs"] == OBJECT_REFS
+        assert get_sstix_note_inputs(obj)["x_sstix_object_refs"] == [
+            INFRASTRUCTURE,
+            OBSERVATION,
+        ]
+
+    def test_links_marker_without_the_splitter(self):
+        obj = note()
+        obj["extensions"][STIX_EXT_OCTI] = {SSTIX_PLATFORM_REFS_KEY: [MISSING]}
+        assert get_sstix_note_inputs(obj)["x_sstix_object_refs"] == [
+            INFRASTRUCTURE,
+            OBSERVATION,
+            PRODUCER,
+        ]
+
+    def test_note_without_the_marker_is_handled_as_before(self):
+        obj = note()
+        obj["extensions"][STIX_EXT_OCTI] = {"extension_type": "property-extension"}
+        capture_sstix_received(obj)
+        assert obj[SSTIX_RECEIVED_KEY]["object_refs"] == OBJECT_REFS
+        wrong = note()
+        wrong["extensions"][STIX_EXT_OCTI] = {SSTIX_PLATFORM_REFS_KEY: "not a list"}
+        capture_sstix_received(wrong)
+        assert wrong[SSTIX_RECEIVED_KEY]["object_refs"] == OBJECT_REFS
+        broken = note()
+        broken["extensions"][STIX_EXT_OCTI] = "not a dict"
+        capture_sstix_received(broken)
+        assert broken[SSTIX_RECEIVED_KEY]["object_refs"] == OBJECT_REFS
 
 
 class TestSstixE01Splitter:

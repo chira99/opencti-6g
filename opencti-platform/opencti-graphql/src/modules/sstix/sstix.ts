@@ -1,15 +1,26 @@
 import { SSTIX_FEATURE_FLAG } from '../../config/conf';
 import { registerStixRepresentativeConverter } from '../../database/stix-2-1-converter';
-import type { AttributeDefinition } from '../../schema/attribute-definition';
-import { ABSTRACT_STIX_CYBER_OBSERVABLE } from '../../schema/general';
+import { type AttributeDefinition, standardId } from '../../schema/attribute-definition';
+import { ABSTRACT_INTERNAL_OBJECT, ABSTRACT_STIX_CYBER_OBSERVABLE } from '../../schema/general';
 import { registerModelIdentifier } from '../../schema/identifier';
 import { schemaAttributesDefinition } from '../../schema/schema-attributes';
 import { schemaTypesDefinition } from '../../schema/schema-types';
 import { ENTITY_TYPE_CONTAINER_NOTE } from '../../schema/stixDomainObject';
+import {
+  SSTIX_BINDING_FIRST_SEEN_ATTRIBUTE,
+  SSTIX_BINDING_INCOMING_ID_ATTRIBUTE,
+  SSTIX_BINDING_INCOMING_TYPE_ATTRIBUTE,
+  SSTIX_BINDING_KEY_ATTRIBUTE,
+  SSTIX_BINDING_LAST_SEEN_ATTRIBUTE,
+  SSTIX_BINDING_MATCHES_ATTRIBUTE,
+  SSTIX_BINDING_OUTCOME_ATTRIBUTE,
+  SSTIX_BINDING_SEEN_COUNT_ATTRIBUTE,
+} from './sstix-binding';
 import { SSTIX_E02_ENTITY_TYPES } from './sstix-carrier';
 import { observationBodyOf, observationDisplay } from './sstix-e03';
 import {
   ENTITY_TYPE_SSTIX_OBSERVATION,
+  ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING,
   SSTIX_CREATED_BY_REF_ATTRIBUTE,
   SSTIX_DISPLAY_ATTRIBUTE,
   SSTIX_E01_ATTRIBUTE,
@@ -340,3 +351,68 @@ registerStixRepresentativeConverter(ENTITY_TYPE_SSTIX_OBSERVATION, (stix: Record
 // The SSTIX relationship types and the pair added to "targets": see sstix-relationships.ts.
 // Registered whatever the flag says, like the observation type.
 registerSstixRelationships();
+
+// The unresolved binding record (sstix-binding.ts), an internal object.
+//
+// The type is registered whatever the flag says, like the observation type. Its
+// attributes carry the flag: with the flag off the index mapping has no field of it, and
+// no record is written, because the write path stores one only with the flag on.
+// Its ID is computed from its key (the incoming ID, the incoming type and the matched objects).
+schemaTypesDefinition.add(ABSTRACT_INTERNAL_OBJECT, ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING);
+
+registerModelIdentifier({
+  definition: { [ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING]: [{ src: SSTIX_BINDING_KEY_ATTRIBUTE }] },
+  resolvers: {},
+});
+
+const bindingTextAttribute = (name: string, label: string, format: 'short' | 'json' = 'short'): AttributeDefinition => ({
+  name,
+  label,
+  type: 'string',
+  format,
+  mandatoryType: 'no',
+  editDefault: false,
+  multiple: false,
+  upsert: false,
+  isFilterable: false,
+  featureFlag: SSTIX_FEATURE_FLAG,
+});
+const bindingDateAttribute = (name: string, label: string): AttributeDefinition => ({
+  name,
+  label,
+  type: 'date',
+  mandatoryType: 'no',
+  editDefault: false,
+  multiple: false,
+  upsert: false,
+  isFilterable: false,
+  featureFlag: SSTIX_FEATURE_FLAG,
+});
+const sstixBindingAttributes: AttributeDefinition[] = [
+  standardId,
+  bindingTextAttribute(SSTIX_BINDING_KEY_ATTRIBUTE, 'SSTIX binding key'),
+  bindingTextAttribute(SSTIX_BINDING_INCOMING_ID_ATTRIBUTE, 'SSTIX incoming ID'),
+  bindingTextAttribute(SSTIX_BINDING_INCOMING_TYPE_ATTRIBUTE, 'SSTIX incoming type'),
+  bindingTextAttribute(SSTIX_BINDING_MATCHES_ATTRIBUTE, 'SSTIX matched objects', 'json'),
+  bindingTextAttribute(SSTIX_BINDING_OUTCOME_ATTRIBUTE, 'SSTIX binding outcome'),
+  bindingDateAttribute(SSTIX_BINDING_FIRST_SEEN_ATTRIBUTE, 'SSTIX binding first seen'),
+  bindingDateAttribute(SSTIX_BINDING_LAST_SEEN_ATTRIBUTE, 'SSTIX binding last seen'),
+  {
+    name: SSTIX_BINDING_SEEN_COUNT_ATTRIBUTE,
+    label: 'SSTIX binding seen count',
+    type: 'numeric',
+    precision: 'long',
+    mandatoryType: 'no',
+    editDefault: false,
+    multiple: false,
+    upsert: false,
+    isFilterable: false,
+    featureFlag: SSTIX_FEATURE_FLAG,
+  },
+];
+
+schemaAttributesDefinition.registerAttributes(ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING, sstixBindingAttributes);
+
+registerStixRepresentativeConverter(ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING, (record: Record<string, any>) => {
+  return record[SSTIX_BINDING_INCOMING_ID_ATTRIBUTE] ?? record.id ?? 'Unknown';
+});

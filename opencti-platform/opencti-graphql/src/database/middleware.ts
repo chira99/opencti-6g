@@ -216,7 +216,8 @@ import { validateInputCreation, validateInputUpdate } from '../schema/schema-val
 import { telemetry } from '../config/tracing';
 import { cleanMarkings, handleMarkingOperations } from '../utils/markingDefinition-utils';
 import { buildUpdatePatchForUpsert, generateInputsForUpsert } from '../utils/upsert-utils';
-import { assertSstixSingleMatch, prepareSstixCreateInput } from '../modules/sstix/sstix-carrier';
+import { prepareSstixCreateInput, resolveSstixMatches } from '../modules/sstix/sstix-carrier';
+import { assertSstixEditAllowed, assertSstixLinkDeletionAllowed, assertSstixMergeAllowed } from '../modules/sstix/sstix-guard';
 import { attachSstixExportData } from '../modules/sstix/sstix-loader';
 import { buildChanges, generateCreateMessage, generateRestoreMessage } from './data-changes';
 import { authorizedMembers, authorizedMembersActivationDate, confidence, iAliasedIds, iAttributes, modified, type RefAttribute, updatedAt } from '../schema/attribute-definition';
@@ -2006,6 +2007,8 @@ export const mergeEntities = async (
   if (mergedIds.length !== mergedInstances.length) {
     throw FunctionalError('Cannot access all entities for merging');
   }
+  // A source with SSTIX content is never merged into another object (no-op otherwise)
+  assertSstixMergeAllowed(targetEntityId, mergedInstances);
   mergedInstances.forEach((instance) => controlUserConfidenceAgainstElement(user, instance));
   if (mergedInstances.some((o) => o.entity_type === ENTITY_TYPE_VOCABULARY && Boolean((o as BasicStoreEntityVocabulary).builtIn))) {
     throw FunctionalError('Cannot merge builtin vocabularies');
@@ -2521,6 +2524,8 @@ export const updateAttributeMetaResolved = async <T extends StoreObject>(
 ): Promise<{ element: T; event?: UpdateEvent | null; isCreation?: boolean; workflowStatusChanged?: boolean }> => {
   const { locks = [], impactStandardId = true } = opts;
   const updates = Array.isArray(inputs) ? inputs : [inputs];
+  // An SSTIX Note is not edited apart from its payload (no-op for any other object)
+  assertSstixEditAllowed(initial, updates, opts);
   const settings = await getEntityFromCache<BasicStoreSettings>(context, SYSTEM_USER, ENTITY_TYPE_SETTINGS);
   // Region - Pre-Check
   const references: BasicStoreObject[] = opts.references
@@ -3945,7 +3950,7 @@ const internalCreateEntityRaw = async (
     let dataMessage;
     if (existingEntities.length > 0) {
       // We need to filter what we found with the user rights
-      const filteredEntities = await userFilterStoreElements(context, user, existingEntities) as BasicStoreEntity[];
+      let filteredEntities = await userFilterStoreElements(context, user, existingEntities) as BasicStoreEntity[];
       const entityIds = R.map((i) => i.standard_id, filteredEntities);
       // If nothing accessible for this user, throw ForbiddenAccess
       if (filteredEntities.length === 0) {
@@ -3962,8 +3967,9 @@ const internalCreateEntityRaw = async (
           throw UnsupportedError('Restricted entity already exists', { doc_code: 'RESTRICTED_ELEMENT' });
         }
       }
-      // An SSTIX resource is never merged on one description: several matches reject the input
-      assertSstixSingleMatch(resolvedInput, filteredEntities);
+      // An SSTIX object is never merged on one description: of several matches the SSTIX module
+      // returns the one to go on with, or rejects the input (no-op without SSTIX content)
+      filteredEntities = await resolveSstixMatches(context, user, resolvedInput, filteredEntities);
       // If inferred entity
       if (fromRule) {
         // Entity reference must be uniq to be upserted
@@ -4301,6 +4307,8 @@ export const internalDeleteElementById = async <T extends StoreObject>(
   if (!validateUserAccessOperation(user, element, AccessOperation.DELETE, draft)) {
     throw ForbiddenAccess();
   }
+  // A link that the producer of an SSTIX Note lists is not deleted (no-op for anything else)
+  assertSstixLinkDeletionAllowed(element);
 
   if (draftId) {
     return draftInternalDeleteElement<T>(context, user, element);

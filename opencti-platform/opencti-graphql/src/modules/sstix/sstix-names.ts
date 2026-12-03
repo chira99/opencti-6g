@@ -52,11 +52,20 @@ export const SSTIX_RECORD_KEY_CONFLICT = 'SSTIX_RECORD_KEY_CONFLICT';
 export const SSTIX_E01_KIND_CONFLICT = 'SSTIX_E01_KIND_CONFLICT';
 export const SSTIX_OBSERVATION_ID_MISMATCH = 'SSTIX_OBSERVATION_ID_MISMATCH';
 export const SSTIX_OBSERVATION_CONFLICT = 'SSTIX_OBSERVATION_CONFLICT';
+// Errors of the platform's own operations on a stored SSTIX object: the operation is refused
+export const SSTIX_EDIT_NOT_ALLOWED = 'SSTIX_EDIT_NOT_ALLOWED';
+export const SSTIX_MERGE_NOT_ALLOWED = 'SSTIX_MERGE_NOT_ALLOWED';
+export const SSTIX_ALARM_EPISODE_END_NOT_ALLOWED = 'SSTIX_ALARM_EPISODE_END_NOT_ALLOWED';
 
 // Messages: the incoming object is accepted, and a part of it was not applied
 export const SSTIX_FIELD_CONFLICT = 'SSTIX_FIELD_CONFLICT';
 export const SSTIX_VERSION_NOT_APPLIED = 'SSTIX_VERSION_NOT_APPLIED';
 export const SSTIX_PLAIN_UPDATE_NOT_APPLIED = 'SSTIX_PLAIN_UPDATE_NOT_APPLIED';
+export const SSTIX_UNRESOLVED_BINDING = 'SSTIX_UNRESOLVED_BINDING';
+
+// The record of an incoming object that matched several stored objects (sstix-binding.ts).
+// An internal object: never exported, never on a stream.
+export const ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING = 'SstixUnresolvedBinding';
 
 export const hasValue = (value: unknown): boolean => value !== undefined && value !== null && value !== '';
 

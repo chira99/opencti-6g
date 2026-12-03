@@ -127,7 +127,15 @@ import { assertType, cleanObject, convertObjectReferences, convertToStixDate, is
 import { type StoreRelationPir } from '../modules/pir/pir-types';
 import { pushAll } from '../utils/arrayUtil';
 import { flattenCustomFieldValuesForStix } from '../modules/customField/custom-field-stix-utils';
-import { sstixArtifactPayloadBin, sstixMarkingToStix, sstixNoteObjectRefs, sstixObservationToStix, sstixStixExtensions } from '../modules/sstix/sstix-export';
+import {
+  sstixArtifactPayloadBin,
+  sstixMarkingToStix,
+  sstixNoteObjectRefs,
+  sstixNotePlatformRefs,
+  sstixObservationToStix,
+  sstixProducerModified,
+  sstixStixExtensions,
+} from '../modules/sstix/sstix-export';
 import { ENTITY_TYPE_SSTIX_OBSERVATION } from '../modules/sstix/sstix-names';
 
 export const isTrustedStixId = (stixId: string): boolean => {
@@ -288,7 +296,7 @@ export const buildStixDomain = (instance: StoreEntity | StoreRelation): S.StixDo
   return {
     ...stixObject,
     created: convertToStixDate(instance.created),
-    modified: convertToStixDate(instance.modified),
+    modified: convertToStixDate(sstixProducerModified(instance) ?? instance.modified),
     revoked: instance.revoked,
     confidence: instance.confidence,
     lang: instance.lang,
@@ -605,6 +613,7 @@ const convertNoteToStix = (instance: StoreEntity, type: string): SDO.StixNote =>
         extension_type: 'property-extension',
         content_mapping: instance.content_mapping,
         object_refs_inferred: convertObjectReferences(instance, true),
+        ...sstixNotePlatformRefs(instance, convertObjectReferences(instance)),
       }),
     },
   };

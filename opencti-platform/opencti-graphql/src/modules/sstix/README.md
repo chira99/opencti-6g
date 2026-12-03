@@ -16,8 +16,9 @@ says. The flag is on by default in this fork. Switch it off with
 on an instance that already holds SSTIX data is not supported, apart from not failing as
 a whole.
 
-Implemented so far: E02, E01, E03, the relationship types and the export (references
-inside a payload, the exchange bundle).
+Implemented so far: E02, E01, E03, the relationship types, the export (references
+inside a payload, the exchange bundle), re-import of an own export, the edit guard, the
+unresolved binding record and the check on the ends of `sstix-same-alarm-episode`.
 
 ## Files
 
@@ -32,19 +33,39 @@ inside a payload, the exchange bundle).
 | `sstix-e02.ts` | E02 rules as pure functions: resource IDs, derived attributes, merge of two descriptions |
 | `sstix-e01.ts` | E01 rules as pure functions: kind, note ID, derived attributes |
 | `sstix-e03.ts` | E03 rules as pure functions: observation ID, stored body, derived attributes, display value |
-| `sstix-carrier.ts` | The three functions the platform's create and upsert code calls, and the write path of E02 carriers |
+| `sstix-carrier.ts` | The three functions the platform's create and upsert code calls, and the write path of E02 carriers. One of them, `resolveSstixMatches`, decides what happens when an incoming object matches several stored objects |
+| `sstix-same-version.ts` | The comparison "the same version after references are resolved", used when an object arrives again |
+| `sstix-binding.ts` | The unresolved binding record: what it holds, its ID, how it is written |
+| `sstix-binding-domain.ts` | The functions behind the query `sstixUnresolvedBindings` and the mutation `sstixUnresolvedBindingDelete` |
+| `sstix-guard.ts` | What the platform's own operations may not do to a stored SSTIX object: an edit, the deletion of a link, a merge |
 | `sstix-note.ts` | Write path of E01 notes: creation, check against a matching stored note, upsert |
 | `sstix-observation.ts` | Write path of observations: creation, check against the stored observation, upsert |
 | `sstix-observation-domain.ts` | The function behind the mutation `sstixObservationAdd` |
-| `sstix-relationships.ts` | The four SSTIX relationship types, the pairs of types they join, the added `targets` pair, and the check that refuses their creation when the flag is off |
-| `sstix-received.ts` | What the bundle splitter does for SSTIX: the copy of a note's `created_by_ref` and `object_refs` as received, and the rule that leaves the body of an observation alone |
+| `sstix-relationships.ts` | The four SSTIX relationship types, the pairs of types they join, the added `targets` pair, the check that refuses their creation when the flag is off, and the check on the ends of `sstix-same-alarm-episode` |
+| `sstix-received.ts` | What the bundle splitter does for SSTIX: the copy of a note's `created_by_ref` and `object_refs` as received (without the links another platform marked as its own), and the rule that leaves the body of an observation alone |
 | `sstix-work.ts` | Messages written into the importing work |
-| `sstix-export.ts` | What the STIX converter emits for SSTIX: the entries for `extensions`, the exported form of an observation, `object_refs` of a note, the form of a marking definition, and the exchange bundle. No database access |
+| `sstix-export.ts` | What the STIX converter emits for SSTIX: the entries for `extensions`, the exported form of an observation, `object_refs` of a note and the list of the links added on the platform, the producer's time, the form of a marking definition, and the exchange bundle. No database access |
 | `sstix-references.ts` | References inside a payload: how one is recognised, collected and replaced, and the data the loader attaches to a loaded object for the converter |
 | `sstix-loader.ts` | The one function the platform's loader calls: looks up the targets of the references and, when asked, reads the bytes of an Artifact |
 | `sstix-bundle-domain.ts` | The function behind the query `sstixExchangeBundle` |
-| `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events |
-| `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation; the query `sstixExchangeBundle` |
+| `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events; the internal type `SstixUnresolvedBinding` and its attributes |
+| `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation; the query `sstixExchangeBundle`; the type `SstixUnresolvedBinding`, its list query and its delete mutation |
+
+Calls from `src/database/middleware.ts`, each a single call into this module that does
+nothing without SSTIX content or with the flag off:
+
+| Where | Call | For |
+| --- | --- | --- |
+| `internalCreateEntityRaw` | `prepareSstixCreateInput` | the IDs and derived attributes of an incoming SSTIX object |
+| `internalCreateEntityRaw` | `resolveSstixMatches` | several stored objects match the incoming one |
+| `loadElementsWithDependencies` | `attachSstixExportData` | what an export needs |
+| `updateAttributeMetaResolved` | `assertSstixEditAllowed` | the edit guard |
+| `internalDeleteElementById` | `assertSstixLinkDeletionAllowed` | the edit guard, for a link deleted by its own ID |
+| `mergeEntities` | `assertSstixMergeAllowed` | the merge refusal |
+
+To re-check at an upgrade to a new upstream version: each of the six calls is still in
+place and still runs before anything is written; and only the import path sets the
+`upsert` option that the edit guard relies on (see Edits and merges).
 
 ## E02 on infrastructure and identity
 
@@ -61,8 +82,11 @@ inside a payload, the exchange bundle).
   only by a version that is not older, from a source the platform would let update the
   object. `asset_kind` keeps its stored value; a different incoming value is reported as
   `SSTIX_FIELD_CONFLICT` in the messages of the importing work.
+- **The same description again.** A description whose parts equal the stored ones after
+  references are resolved (see Re-import) changes nothing, the producer's time included.
 - **Two stored resources match.** The incoming object is rejected with
-  `SSTIX_RESOURCE_BINDING_CONFLICT`; nothing is merged.
+  `SSTIX_RESOURCE_BINDING_CONFLICT`; nothing is merged, and an unresolved binding record
+  is stored (see below).
 - **Carriers.** Infrastructure, Individual, Organization, Sector, System. Not SecurityPlatform.
 
 ## E01 on note
@@ -92,21 +116,25 @@ A note with the E01 extension is a source record (`record`) or an assessment (`a
   payload and received `object_refs` are one version: they are replaced together, and only
   by a version whose `modified` is not older, from a source the platform would let update
   the note. The hash of every version that arrives becomes an alias. A version that is
-  not applied is reported as `SSTIX_VERSION_NOT_APPLIED` in the messages of the work.
+  not applied is reported as `SSTIX_VERSION_NOT_APPLIED` in the messages of the work. A
+  note whose content, payload and list equal the stored ones after references are resolved
+  is the same version, and nothing of it is applied (see Re-import).
 - **A note without E01 arrives for a stored SSTIX note.** Its content, `object_refs` and
   `created_by_ref` are not applied. Labels, markings and external references follow the
   platform's rules. The work gets `SSTIX_PLAIN_UPDATE_NOT_APPLIED`, naming the note.
 - **Rejected, with a named error in the work.** A note that matches two stored notes
   (`SSTIX_NOTE_ID_CONFLICT`); a known ID with another record key
   (`SSTIX_RECORD_KEY_CONFLICT`); a known ID of the other kind (`SSTIX_E01_KIND_CONFLICT`).
-  A note or a resource without SSTIX content that would make the platform merge a stored
-  SSTIX object with another object is rejected in the same way. This is an interim rule
-  and the one place where an object without SSTIX content does not follow the platform's
-  own behaviour. It applies only while the `SSTIX` flag is on.
-- **Not covered.** An edit through the update API or the user interface is not checked:
-  it can change the content of an SSTIX note without its payload. The platform adds
-  `object_refs` on an upsert and never removes one; the received list is exact. A note
-  without `created_by_ref` gets the importing user as its creator, as any note does.
+  Each of these two-match refusals stores an unresolved binding record.
+- **An object without SSTIX content matches a stored SSTIX object and another object.**
+  The platform would merge the stored objects. It does not: see Unresolved binding record.
+  This is the one place where an object without SSTIX content does not follow the
+  platform's own behaviour, and it applies only while the `SSTIX` flag is on.
+- **Edits on the platform.** Refused where they would take the note apart: see Edits and
+  merges.
+- **Not covered.** The platform adds `object_refs` on an upsert and never removes one; the
+  received list is exact. A note without `created_by_ref` gets the importing user as its
+  creator, as any note does.
 
 ## E03, the `sstix-observation` type
 
@@ -135,8 +163,10 @@ observable type of its own (`Sstix-Observation`), not an extension on an existin
   rejected with `SSTIX_OBSERVATION_ID_MISMATCH`.
 - **Same observation again.** Nothing of its content is written. An observation with the
   same ID and other content is rejected with `SSTIX_OBSERVATION_CONFLICT`, which names the
-  properties that differ; the stored one is kept. Markings, labels and external
-  references follow the platform's rules: an arrival can add one and removes none.
+  properties that differ; the stored one is kept. "Other content" is judged after
+  references are resolved (see Re-import), so an observation that comes back from an
+  export is accepted. Markings, labels and external references follow the platform's
+  rules: an arrival can add one and removes none.
 - **References in the body.** `evidence_ref`, `resource_ref`, `definition_ref`,
   `prior_record_ref` and the like are stored as received and are not turned into
   relationships. An export writes each one as the current ID of its target (see Export). Both bundle splitters leave every property of an observation alone,
@@ -184,11 +214,17 @@ between a pair of types that STIX does not list for it.
 - **ID.** OpenCTI's own for a relationship: type, both ends, `start_time` and
   `stop_time`. The ID a relationship arrives with becomes an alias. Two relationships of
   one type between the same ends with different times are two relationships.
-- **Ends.** The platform checks the types of the ends and nothing else. The rules of the
-  model on these relationships are not enforced: that the ends of
-  `sstix-same-alarm-episode` report alarm occurrences (any Note is accepted as an end),
-  that a relationship lies within the validity of its ends, that a note cites it as
-  evidence.
+- **Ends.** The platform checks the types of the ends. For `sstix-same-alarm-episode` it
+  also checks, when the relationship is created with the flag on, that each end is an
+  alarm occurrence by its stored content: an observation whose `occurrence.event_kind` is
+  `alarm-event`, or a Note whose E01 assessment is a `reported-occurrence` with
+  `body.event_kind` `alarm-event` (rule V25 of the model). Another end is refused with
+  `SSTIX_ALARM_EPISODE_END_NOT_ALLOWED`; the rest of the bundle is stored. An end that
+  cannot be loaded, or that is of another type than Note or Sstix-Observation, is left to
+  the platform's own error. The other rules of the model on
+  these relationships are not enforced: that a relationship lies within the validity of
+  its ends, that a note cites it as evidence. See Validation boundary for what the alarm
+  check does not cover.
 - **Export.** A STIX `relationship` whose ends are the platform IDs of the stored ends.
   In OpenCTI's own extension entry the four types and the added `targets` pair carry
   `extension_type: new-sro`, as every type or pair that STIX does not define does. STIX
@@ -232,11 +268,33 @@ unless a line says otherwise. An export never changes what is stored.
   in the list even when the platform does not export it to that user because one of its
   ends is hidden, as it stays in the platform's own list. Objects
   linked to the note on the platform after import follow at the end. A note that lists
-  itself keeps that entry, which the platform cannot hold as a link. A consequence: a link
-  of the producer's list that is removed on the platform is still exported while its
-  target is stored; a later version from the producer replaces the list. Without the
-  loader's data (an event built at write time), with the flag off, and for any other
-  note, the platform's own list is exported.
+  itself keeps that entry, which the platform cannot hold as a link. A link of the
+  producer's list cannot be removed on the platform (see Edits and merges), so the
+  platform's view and the export agree; a later version from the producer replaces the
+  list. Without the loader's data (an event built at write time), with the flag off, and
+  for any other note, the platform's own list is exported.
+- **Links added on the platform.** The entries that follow the producer's list are also
+  named in OpenCTI's own extension entry of the note, as `platform_object_refs`. Nothing
+  is written into the SSTIX entry, and the name has no `x_sstix_` prefix. A platform that
+  imports the note takes `object_refs` without those IDs as the producer's list and
+  stores those IDs as links of its own, so the split survives a round trip and a second
+  instance. Both captures apply it: the platform's (`sstix-received.ts`) and pycti's
+  (`pycti/utils/sstix.py`). A note without the field is handled as before: its whole
+  `object_refs` is the producer's list. The field is not written without the loader's
+  data, for a note without E01, or with the flag off. A consumer that does not know the
+  field reads the added entries as the producer's.
+- **`modified` of an SSTIX object.** A Note with an E01 entry and a resource with an E02
+  entry are exported with the `modified` their producer sent (`x_sstix_producer_modified`).
+  The platform's own time of the object is `updated_at` in OpenCTI's extension entry, as
+  for every object. An object without SSTIX content keeps the platform's `modified`.
+  So does every relationship, of an SSTIX type or not: no producer's time is stored for
+  a relationship, so its exported `modified` is the time this instance stored it, and two
+  instances export different values for the same relationship.
+  Limits: an object that was changed on the platform (a label, a link, a description on
+  a resource) leaves with its producer's `modified` and other content, so a consumer
+  cannot tell from `modified` that something changed; and no consumer other than OpenCTI
+  was tested. The model has no field for the producer's time of its own; that is a
+  question for SSTIX 0.1.2.
 - **Marking definition.** Exported without `modified`, which STIX 2.1 does not define
   for this type. A statement also carries its text as `definition.statement`; `name`
   stays. With the flag off the platform's own form is exported.
@@ -268,19 +326,115 @@ unless a line says otherwise. An export never changes what is stored.
   slower as their number and size grow. A reference to an object the user may not see is
   exported as the producer's ID, which that user can already read in the stored payload.
 
+## Re-import
+
+An export writes a reference inside a payload as the platform's ID of its target, so an
+object that comes back differs from the stored one in how its references are spelled.
+
+- **The rule.** An incoming Note, resource or observation is the same version as the
+  stored one when its payload (and, for a Note, its `content` and its producer's
+  `object_refs`) equal the stored ones after every reference on both sides is replaced by
+  the stored object it names (`sstix-same-version.ts`). For the same version nothing is
+  applied: not the payload, not the list, not the producer's time, and no alias for the
+  rewritten copy. Links that came with it are added by the platform's own rule. Anything
+  else follows the rules above (newer version, older version, conflict).
+- **Limits.** The comparison depends on what is stored when the object arrives: a
+  reference to an object that arrives later in the same bundle does not resolve yet, and
+  the object then counts as another version. A reference that names no stored object, or
+  two, is compared as text. The same content with a newer `modified` from the producer
+  is the same version, so the stored producer's time does not move. A Note whose
+  producer's list names a target that is absent, or hidden from the exporting user, is
+  exported without that entry, and that export counts as another version when it comes
+  back.
+- **Measured.** The exchange bundle of each of the five packaged bundles, imported into
+  the instance it came from, creates nothing and changes no stored field, `updated_at`
+  included. One stock object is an exception that the stock platform shows as well: the
+  Observed Data gets a new `modified`.
+- **Known limit: an assessment under a fresh ID with re-identified references.** An
+  assessment that is sent again with a fresh ID and with its references written as other
+  IDs is stored a second time. Its ID is computed from the references as written, so the
+  platform has nothing that says it is the same assessment. The same bundle under fresh
+  IDs with the references as the producer wrote them creates nothing. Whether the ID
+  recipes should use values that survive such rewriting is a question for SSTIX 0.1.2.
+  An observation under another ID than the computed one is refused; that is the rule of
+  the model and not a limit.
+
+## Edits and merges
+
+A Note with an E01 entry is a record of what its producer said: its text, the objects it
+lists and its producer go into its SSTIX ID, and an export gives the producer's list
+back. `sstix-guard.ts` refuses, while the flag is on and before anything is written:
+
+- **Edits of such a Note**, with `SSTIX_EDIT_NOT_ALLOWED`: a change of `content` that
+  does not come with the payload (only an import carries one); the removal of a link to
+  an object the producer's list names, or a replacement of the links by a list that lacks
+  one; any change or removal of `created_by_ref`. Adding a link stays allowed, and so
+  does every other property. An import is not judged here: the write path decides what
+  an incoming version may change.
+- **The deletion of such a link by its own ID**, with the same error.
+- **A merge whose source carries SSTIX content** (an E01 Note, an E02 resource or an
+  observation), with `SSTIX_MERGE_NOT_ALLOWED`: a merge moves the IDs and links of its
+  source to its target and deletes the source, which would take the payload, the SSTIX ID
+  and the producer's list apart. Merging an object without SSTIX content into an SSTIX
+  object is allowed and leaves the SSTIX content as it is.
+- **Not covered.** Deleting the Note or a linked object; a restore from the trash; a
+  write that does not pass `updateAttributeMetaResolved`, `internalDeleteElementById` or
+  `mergeEntities`. Kept for later: a merge that knows SSTIX (identifiers combined, an
+  analyst's choice for plain fields), and the removal of a link that the payload does not
+  name.
+- **Known limit: the guard does not judge a change made by an import.** It skips a change
+  that carries the platform's `upsert` option, which marks a change made by an import;
+  what an incoming version may change is decided on the write path (`sstix-note.ts`). One
+  place in the platform sets the option today, the upsert of an incoming object in
+  `middleware.ts`. That was confirmed by reading the code and nothing enforces it: any
+  other caller that set the option would pass the guard. It is on the list to re-check at
+  an upgrade (see Files).
+
+## Unresolved binding record
+
+An incoming object can match two or more stored objects: by the ID it arrives with, by an
+ID computed for it, or by a key the platform uses for its type. When SSTIX content is
+involved the platform does not merge them (`resolveSstixMatches`), and writes down what
+it met.
+
+- **An object without SSTIX content, one match by its ID that carries SSTIX content.** It
+  is applied to that match as a plain copy: only additive properties (labels, markings,
+  external references and the like) are applied, and no ID or alias of the other match is
+  taken over. The other match is not touched. The import goes on, and the work gets
+  `SSTIX_UNRESOLVED_BINDING`.
+- **Every other case with SSTIX content.** Refused with the named error of its type
+  (`SSTIX_NOTE_ID_CONFLICT`, `SSTIX_RESOURCE_BINDING_CONFLICT`,
+  `SSTIX_OBSERVATION_CONFLICT`); no stored object changes.
+- **The record.** An internal object of type `SstixUnresolvedBinding`: the incoming ID and
+  type, every match with its IDs, how it matched (`incoming-id`, `computed-id`,
+  `platform-key`) and whether it carries SSTIX content, the outcome
+  (`applied-as-plain-copy` or the error name), first seen, last seen and a count. Its ID
+  is computed from the incoming ID, the type and the matches, so the same case seen again
+  moves last seen and the count. The message of the work names the record.
+- **Reading.** `sstixUnresolvedBindings(first: Int)` with the capability `KNOWLEDGE`, the
+  one seen last first; `sstixUnresolvedBindingDelete(id)` with the capability to delete
+  knowledge. Both need the flag.
+- **Limits.** The record is left out of an exchange bundle and is never on a stream. The
+  stock query `stix(id)` answers for it as for any internal object of the platform: its ID
+  and type, and none of its content. It holds IDs as text:
+  it can outlive an object it names, and nothing removes it when the matched objects are
+  merged or deleted. A record that cannot be written is logged and does not change what
+  happens to the incoming object. There is no user interface for it.
+
 ## Validation boundary
 
 The module validates payloads against the JSON Schemas only. The semantic rules of the
 SSTIX validator (`validator/validate.py` in the package, rules V01 to V27) are not
-enforced by the platform, so the platform can accept a payload that the SSTIX
-validator rejects. Run the package validator on exported bundles.
+enforced by the platform, with one exception, so the platform can accept a payload that
+the SSTIX validator rejects. Run the package validator on exported bundles.
 
-Known limit, relationships: rule V25 requires both ends of `sstix-same-alarm-episode` to
-be alarm occurrences (an observation whose `occurrence.event_kind` is `alarm-event`, or
-a Note whose E01 assessment is a `reported-occurrence` with `event_kind` `alarm-event`).
-The platform checks the entity type of an end only. It stores this relationship with any
-Note or any observation at an end, also one that is not an alarm occurrence, and the
-package validator then rejects the exported bundle.
+The exception, relationships: rule V25 requires both ends of `sstix-same-alarm-episode`
+to be alarm occurrences. The platform checks it when the relationship is created (see
+Relationship types). Not checked: the clause of the rule on inferred episodes; an end
+that is edited or replaced by a later version afterwards; a relationship written by the
+rule engine or restored from the trash; a relationship stored while the flag was off or
+before this check existed. The package validator rejects an exported bundle in those
+cases.
 
 ## Updating the copies
 

@@ -21,6 +21,12 @@ SSTIX_OBSERVATION_TYPE: str = "sstix-observation"
 # read as custom fields or rewritten as references.
 SSTIX_RECEIVED_KEY: str = "sstix_received"
 
+# OpenCTI's own extension entry. A platform that exports an SSTIX note lists there, as
+# ``platform_object_refs``, the ``object_refs`` entries that were added on that platform.
+# They are links, and not part of what the producer sent.
+STIX_EXT_OCTI: str = "extension-definition--ea279b3e-5c71-4632-ac08-831c66a786ba"
+SSTIX_PLATFORM_REFS_KEY: str = "platform_object_refs"
+
 
 def _get_sstix_extension(stix_object: dict, extension_id: str) -> Optional[Any]:
     extensions = stix_object.get("extensions")
@@ -56,7 +62,14 @@ def _received_references(stix_object: dict) -> dict:
     if stix_object.get("created_by_ref") is not None:
         received["created_by_ref"] = stix_object["created_by_ref"]
     if isinstance(stix_object.get("object_refs"), list):
-        received["object_refs"] = list(stix_object["object_refs"])
+        # Entries added on the exporting platform are not the producer's
+        # (the same rule is in the platform: captureSstixReceived)
+        entry = _get_sstix_extension(stix_object, STIX_EXT_OCTI)
+        added = entry.get(SSTIX_PLATFORM_REFS_KEY) if isinstance(entry, dict) else None
+        platform_refs = set(added) if isinstance(added, list) else set()
+        received["object_refs"] = [
+            ref for ref in stix_object["object_refs"] if ref not in platform_refs
+        ]
     return received
 
 

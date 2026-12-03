@@ -20,9 +20,11 @@ import {
   ENTITY_TYPE_MALWARE,
 } from '../../../../src/schema/stixDomainObject';
 import { ENTITY_IPV4_ADDR } from '../../../../src/schema/stixCyberObservable';
-import { ENTITY_TYPE_SSTIX_OBSERVATION } from '../../../../src/modules/sstix/sstix-names';
+import { prepareSstixCreateInput } from '../../../../src/modules/sstix/sstix-carrier';
+import { ENTITY_TYPE_SSTIX_OBSERVATION, SSTIX_ALARM_EPISODE_END_NOT_ALLOWED } from '../../../../src/modules/sstix/sstix-names';
 import {
   assertSstixRelationshipCreation,
+  isAlarmOccurrence,
   RELATION_SSTIX_DEPENDS_ON,
   RELATION_SSTIX_DEPLOYED_ON,
   RELATION_SSTIX_REALIZES,
@@ -37,7 +39,7 @@ import type { AuthContext, AuthUser } from '../../../../src/types/user';
 import { STIX_EXT_SSTIX_E01 } from '../../../../src/modules/sstix/sstix-constants';
 import { assertSstixPayload } from '../../../../src/modules/sstix/sstix-validation';
 import { Stix2Splitter } from '../../../../src/utils/stix2-splitter';
-import { loadSstixFixture, loadSstixRelationshipCases, SSTIX_FIXTURE_NAMES, type StixLikeObject } from './sstix-test-utils';
+import { loadSstixFixture, loadSstixRelationshipCases, noteInputOf, SSTIX_FIXTURE_NAMES, type StixLikeObject } from './sstix-test-utils';
 
 // The SSTIX relationship types and the pair added to "targets": what the platform knows
 // of them once every module is loaded, and what the creation gate refuses with the flag off.
@@ -269,9 +271,10 @@ describe('SSTIX relationship types: creation and the flag', () => {
     stored.byId[end.internal_id] = end;
   });
 
-  it('should refuse nothing and load nothing with the flag on', async () => {
+  // The ends of sstix-same-alarm-episode are checked with the flag on: see the tests of rule V25 below
+  it('should refuse nothing and load nothing with the flag on, the alarm episode aside', async () => {
     supply(infrastructure, attackPattern);
-    for (const type of [...SSTIX_RELATIONSHIP_TYPES, RELATION_TARGETS, RELATION_RELATED_TO]) {
+    for (const type of [...INFRASTRUCTURE_TYPES, RELATION_TARGETS, RELATION_RELATED_TO]) {
       await expect(gate(type, attackPattern.internal_id, infrastructure.internal_id)).resolves.toBeUndefined();
     }
     expect(stored.loads).toEqual(0);
@@ -316,6 +319,113 @@ describe('SSTIX relationship types: creation and the flag', () => {
     const input = { relationship_type: RELATION_SSTIX_REALIZES, fromId: 'a', toId: 'b' };
     const error: any = await addStixCoreRelationship(context, user, input).catch((e: unknown) => e);
     expect(error?.message).toEqual('Feature is disabled');
+  });
+});
+
+// Rule V25 of the model, checked when the relationship is created (a recorded exception
+// to "validation stays with the validator"): each end is an alarm occurrence
+describe('SSTIX relationship types: the ends of an alarm episode', () => {
+  const observationOf = (n: number, body: Record<string, any>) => ({ ...endOf(ENTITY_TYPE_SSTIX_OBSERVATION, 'observation', n), x_sstix_e03: JSON.stringify(body) });
+  const noteOf = (n: number, payload?: Record<string, any>) => ({ ...endOf(ENTITY_TYPE_CONTAINER_NOTE, 'note', n), x_sstix_e01: payload ? JSON.stringify(payload) : undefined });
+  const alarm = observationOf(1, { occurrence: { event_kind: 'alarm-event' } });
+  const secondAlarm = observationOf(2, { occurrence: { event_kind: 'alarm-event' } });
+  const otherEvent = observationOf(3, { occurrence: { event_kind: 'handover-event' } });
+  const metric = observationOf(4, { metric: { name: 'rrc.setup.attempts', value: 12 } });
+  const reportedAlarm = noteOf(5, { assertion: { assertion_kind: 'reported-occurrence', body: { event_kind: 'alarm-event' } } });
+  const reportedOther = noteOf(6, { assertion: { assertion_kind: 'reported-occurrence', body: { event_kind: 'handover-event' } } });
+  const otherAssessment = noteOf(7, { assertion: { assertion_kind: 'relationship-evidence', body: { event_kind: 'alarm-event' } } });
+  const sourceRecord = noteOf(8, { record: { record_key: {}, evidence_kind: 'direct-record' } });
+  const plainNote = noteOf(9);
+  const infrastructure = endOf(ENTITY_TYPE_INFRASTRUCTURE, 'du', 1);
+  const gate = (from: any, to: any) => {
+    [from, to].forEach((end) => {
+      stored.byId[end.internal_id] = end;
+    });
+    return assertSstixRelationshipCreation(context, user, { relationship_type: RELATION_SSTIX_SAME_ALARM_EPISODE, fromId: from.internal_id, toId: to.internal_id });
+  };
+  const refusal = (from: any, to: any): Promise<any> => gate(from, to).then(() => undefined, (e) => e);
+
+  it('should tell an alarm occurrence as the validator of the model does', () => {
+    [alarm, reportedAlarm].forEach((end) => expect(isAlarmOccurrence(end), end.standard_id).toBe(true));
+    [otherEvent, metric, reportedOther, otherAssessment, sourceRecord, plainNote, infrastructure, undefined, null]
+      .forEach((end) => expect(isAlarmOccurrence(end), end?.standard_id).toBe(false));
+  });
+
+  it('should accept two observations of an alarm, and a note that reports one at either end', async () => {
+    await expect(gate(alarm, secondAlarm)).resolves.toBeUndefined();
+    await expect(gate(reportedAlarm, alarm)).resolves.toBeUndefined();
+    await expect(gate(alarm, reportedAlarm)).resolves.toBeUndefined();
+    await expect(gate(reportedAlarm, { ...reportedAlarm, internal_id: '00000000-0000-4000-8000-000000000015', id: '00000000-0000-4000-8000-000000000015' })).resolves.toBeUndefined();
+  });
+
+  it('should refuse an end that is not an alarm occurrence, with a named error that names the end', async () => {
+    const error = await refusal(alarm, otherEvent);
+    expect(error?.extensions?.code).toEqual(SSTIX_ALARM_EPISODE_END_NOT_ALLOWED);
+    expect(error.extensions.code).toEqual('SSTIX_ALARM_EPISODE_END_NOT_ALLOWED');
+    expect(error.extensions.data.http_status).toEqual(400);
+    expect(error.extensions.data.ends).toEqual([otherEvent.standard_id]);
+    expect(error.message).toContain('SSTIX_ALARM_EPISODE_END_NOT_ALLOWED');
+    expect(error.message).toContain(otherEvent.standard_id);
+    expect(error.message).not.toContain(alarm.standard_id);
+    expect(error.message).toContain('The relationship was not created');
+  });
+
+  it('should refuse a metric, a note that reports another event, another assessment, a source record and a plain note', async () => {
+    for (const end of [metric, reportedOther, otherAssessment, sourceRecord, plainNote]) {
+      expect((await refusal(end, alarm))?.extensions?.code, end.standard_id).toEqual(SSTIX_ALARM_EPISODE_END_NOT_ALLOWED);
+      expect((await refusal(alarm, end))?.extensions?.code, end.standard_id).toEqual(SSTIX_ALARM_EPISODE_END_NOT_ALLOWED);
+    }
+  });
+
+  it('should name both ends when neither is an alarm occurrence', async () => {
+    const error = await refusal(metric, plainNote);
+    expect(error.extensions.data.ends).toEqual([metric.standard_id, plainNote.standard_id]);
+  });
+
+  it('should leave an end that cannot be loaded to the platform', async () => {
+    stored.byId[alarm.internal_id] = alarm;
+    const gone = assertSstixRelationshipCreation(context, user, { relationship_type: RELATION_SSTIX_SAME_ALARM_EPISODE, fromId: alarm.internal_id, toId: 'not-stored' });
+    await expect(gone).resolves.toBeUndefined();
+  });
+
+  it('should leave an end of a type the relationship type does not join to the platform', async () => {
+    // The platform refuses the pair of types with its own error; that error is not replaced
+    await expect(gate(infrastructure, alarm)).resolves.toBeUndefined();
+    await expect(gate(alarm, infrastructure)).resolves.toBeUndefined();
+    await expect(gate(infrastructure, plainNote)).resolves.toBeUndefined();
+  });
+
+  it('should not check the ends with the flag off: the type itself is refused', async () => {
+    flag.enabled = false;
+    const error = await refusal(metric, plainNote);
+    expect(error?.message).toEqual('Feature is disabled');
+    expect(stored.loads).toEqual(0);
+  });
+
+  it('should accept every packaged relationship of this type and the test-only one with a note at an end', () => {
+    const storedOf = (object: StixLikeObject): Record<string, any> => {
+      if (object.type === 'sstix-observation') {
+        return { ...prepareSstixCreateInput(ENTITY_TYPE_SSTIX_OBSERVATION, { x_sstix_e03: structuredClone(object) }), entity_type: ENTITY_TYPE_SSTIX_OBSERVATION };
+      }
+      return { ...prepareSstixCreateInput(ENTITY_TYPE_CONTAINER_NOTE, noteInputOf(object)), entity_type: ENTITY_TYPE_CONTAINER_NOTE };
+    };
+    const relationshipCases = loadSstixRelationshipCases();
+    const bundles = [
+      ...SSTIX_FIXTURE_NAMES.map((name) => loadSstixFixture(name)),
+      [...loadSstixFixture(relationshipCases.supporting_bundle), ...relationshipCases.cases['note-end'].objects],
+    ];
+    const checked = new Set<string>();
+    bundles.forEach((objects) => {
+      const byId = new Map(objects.map((object) => [object.id, object]));
+      objects.filter((object) => object.type === 'relationship' && object.relationship_type === RELATION_SSTIX_SAME_ALARM_EPISODE).forEach((relationship) => {
+        [relationship.source_ref, relationship.target_ref].forEach((id) => {
+          expect(isAlarmOccurrence(storedOf(byId.get(id) as StixLikeObject)), `${relationship.id} ${id}`).toBe(true);
+        });
+        checked.add(relationship.id);
+      });
+    });
+    // The packaged one, which rrc-storm and assertion-catalogue both carry, and the test-only case
+    expect(checked.size).toEqual(2);
   });
 });
 

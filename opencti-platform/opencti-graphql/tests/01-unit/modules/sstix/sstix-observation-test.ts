@@ -1,10 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ENTITY_TYPE_INFRASTRUCTURE } from '../../../../src/schema/stixDomainObject';
 import {
-  assertSstixSingleMatch,
   hasSstixContent,
   prepareSstixCreateInput,
   prepareSstixUpsertPatch,
+  resolveSstixMatches,
   SSTIX_OBSERVATION_CONFLICT,
   SSTIX_OBSERVATION_ID_MISMATCH,
 } from '../../../../src/modules/sstix/sstix-carrier';
@@ -16,6 +16,8 @@ import { ENTITY_TYPE_SSTIX_OBSERVATION, SSTIX_E03_DERIVED_ATTRIBUTES } from '../
 import { observableValue } from '../../../../src/utils/format';
 import type { AuthContext, AuthUser } from '../../../../src/types/user';
 import { loadPackagedObservations, loadSstixE03Cases } from './sstix-test-utils';
+import { sstixBindingStore } from '../../../../src/modules/sstix/sstix-binding';
+import { sstixVersionLookup } from '../../../../src/modules/sstix/sstix-same-version';
 
 // The flag is read from the configuration when the platform starts. The tests switch it here.
 const flag = vi.hoisted(() => ({ enabled: true }));
@@ -35,6 +37,15 @@ const { cases } = loadSstixE03Cases();
 const objectOf = (name: string): Record<string, any> => structuredClone(cases[name].object);
 // The creation input as the module's mutation builds it
 const inputOf = (object: Record<string, any>, extra: Record<string, any> = {}) => ({ x_sstix_e03: object, ...extra });
+
+// The record of an unresolved binding and the lookup of references need the database: replaced here
+const BINDING_RECORD_ID = 'sstixunresolvedbinding--00000000-0000-4000-8000-000000000001';
+beforeEach(() => {
+  vi.spyOn(sstixBindingStore, 'record').mockResolvedValue(BINDING_RECORD_ID);
+  vi.spyOn(sstixVersionLookup, 'resolve').mockResolvedValue({});
+});
+// The error a promise is rejected with, undefined when it is fulfilled
+const rejectionOf = (promise: Promise<unknown>): Promise<any> => promise.then(() => undefined, (e) => e);
 // What the platform holds after a creation: the prepared input, as a stored element
 const storedOf = (object: Record<string, any>): Record<string, any> => {
   const prepared = prepareSstixCreateInput(TYPE, inputOf(object));
@@ -158,17 +169,17 @@ describe('SSTIX observation: creation', () => {
 });
 
 describe('SSTIX observation: an incoming observation meets a stored one', () => {
-  it('should accept the same observation again', () => {
+  it('should accept the same observation again', async () => {
     const stored = storedOf(objectOf('new'));
     const incoming = prepareSstixCreateInput(TYPE, inputOf(objectOf('same-again')));
-    expect(() => assertSstixSingleMatch(incoming, [stored])).not.toThrow();
+    await expect(resolveSstixMatches(context, user, incoming, [stored])).resolves.toBeDefined();
   });
 
-  it('should reject other content under the same ID and name what differs', () => {
+  it('should reject other content under the same ID and name what differs', async () => {
     const stored = storedOf(objectOf('new'));
     const incoming = prepareSstixCreateInput(TYPE, inputOf(objectOf('same-id-other-content')));
     expect(incoming.standard_id).toEqual(stored.standard_id);
-    const error = errorOf(() => assertSstixSingleMatch(incoming, [stored]));
+    const error = await rejectionOf(resolveSstixMatches(context, user, incoming, [stored]));
     expect(error?.extensions?.code).toEqual(SSTIX_OBSERVATION_CONFLICT);
     expect(error.message).toContain('A stored observation is never changed');
     expect(error.extensions.data.differing_properties).toEqual(['metric']);
@@ -176,20 +187,20 @@ describe('SSTIX observation: an incoming observation meets a stored one', () => 
     expect(error.extensions.data.http_status).toEqual(400);
   });
 
-  it('should name every property that differs, added and removed ones included', () => {
+  it('should name every property that differs, added and removed ones included', async () => {
     const stored = storedOf(objectOf('new'));
     const changed = objectOf('new');
     delete changed.participants;
     changed.defanged = true;
     changed.source_times[0].raw_start = '2026-11-17T10:00:01Z';
-    const error = errorOf(() => assertSstixSingleMatch(prepareSstixCreateInput(TYPE, inputOf(changed)), [stored]));
+    const error = await rejectionOf(resolveSstixMatches(context, user, prepareSstixCreateInput(TYPE, inputOf(changed)), [stored]));
     expect(error.extensions.data.differing_properties).toEqual(['defanged', 'participants', 'source_times']);
   });
 
-  it('should reject an observation that matches two stored objects', () => {
+  it('should reject an observation that matches two stored objects', async () => {
     const one = storedOf(objectOf('new'));
     const two = storedOf(objectOf('for-flag-off'));
-    const error = errorOf(() => assertSstixSingleMatch(prepareSstixCreateInput(TYPE, inputOf(objectOf('new'))), [one, two]));
+    const error = await rejectionOf(resolveSstixMatches(context, user, prepareSstixCreateInput(TYPE, inputOf(objectOf('new'))), [one, two]));
     expect(error?.extensions?.code).toEqual(SSTIX_OBSERVATION_CONFLICT);
     expect(error.message).toContain('incoming observation');
     expect(error.message).toContain('matches 2 stored objects');
