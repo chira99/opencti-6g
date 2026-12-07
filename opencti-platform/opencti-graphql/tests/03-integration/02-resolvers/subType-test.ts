@@ -115,7 +115,7 @@ export const MUTATION_ENABLE_RFI_WORKFLOW = gql`
 describe('SubType resolver standard behavior', () => {
   it('should list subTypes with type Stix-Cyber-Observable', async () => {
     const queryResult = await queryAsAdmin({ query: LIST_QUERY, variables: { type: 'Stix-Cyber-Observable' } });
-    expect(queryResult.data?.subTypes.edges.length).toEqual(STIX_CYBER_OBSERVABLES.length);
+    expect(queryResult.data?.subTypes.edges.length).toEqual(STIX_CYBER_OBSERVABLES.length + 1); // + Sstix-Observation, registered by the SSTIX module
     expect(isSorted(queryResult.data?.subTypes.edges.map((edge: BasicNodeEdge<any>) => edge.node.id))).toEqual(true);
   });
   it('should list default subTypes', async () => {

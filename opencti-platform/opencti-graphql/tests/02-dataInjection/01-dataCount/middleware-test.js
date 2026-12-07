@@ -81,7 +81,7 @@ describe('Loaders', () => {
   it('should load subTypes values', async () => {
     const stixObservableSubTypes = await findSubTypePaginated(testContext, ADMIN_USER, { type: 'Stix-Cyber-Observable' });
     expect(stixObservableSubTypes).not.toBeNull();
-    expect(stixObservableSubTypes.edges.length).toEqual(STIX_CYBER_OBSERVABLES.length);
+    expect(stixObservableSubTypes.edges.length).toEqual(STIX_CYBER_OBSERVABLES.length + 1); // + Sstix-Observation, registered by the SSTIX module
     const subTypeLabels = R.map((e) => e.node.label, stixObservableSubTypes.edges);
     expect(R.includes('IPv4-Addr', subTypeLabels)).toBeTruthy();
     expect(R.includes('IPv6-Addr', subTypeLabels)).toBeTruthy();
