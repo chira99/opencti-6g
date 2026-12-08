@@ -25,6 +25,7 @@ import { telemetry } from '../../config/tracing';
 import { logApp } from '../../config/conf';
 import { getEntitiesMapFromCache } from '../cache';
 import { ENTITY_TYPE_STATUS } from '../../schema/internalObject';
+import { buildSstixCreateEvent, buildSstixUpdateEvent } from '../../modules/sstix/sstix-event';
 
 const streamClient: RawStreamClient = rawRedisStreamClient;
 export const initializeStreamStack = async () => {
@@ -99,7 +100,10 @@ export const storeUpdateEvent = async (
         resolveWorkflowStatusName(context, user, instance),
       ]);
       const workflowStatuses = { previous: previousStatus, current: currentStatus };
-      const event = buildUpdateEvent(user, previous, instance, changes, opts, workflowStatuses);
+      // An object with SSTIX content is sent as the platform loads it after the write (no-op otherwise)
+      const event = await buildSstixUpdateEvent(context, user, previous, instance, (before, after) => {
+        return buildUpdateEvent(user, before, after, changes, opts, workflowStatuses);
+      });
       await pushToStream(context, user, event, opts);
       return event;
     }
@@ -132,7 +136,10 @@ export const storeCreateEntityEvent = async (context: AuthContext, user: AuthUse
   try {
     if (isStixExportableInStreamData(instance)) {
       const workflowStatus = await resolveWorkflowStatusName(context, user, instance);
-      const event = buildCreateEvent(user, instance, message, workflowStatus);
+      // An object with SSTIX content is sent as the platform loads it after the write (no-op otherwise)
+      const event = await buildSstixCreateEvent(context, user, instance, (written) => {
+        return buildCreateEvent(user, written, message, workflowStatus);
+      });
       await pushToStream(context, user, event, opts);
       return event;
     }
