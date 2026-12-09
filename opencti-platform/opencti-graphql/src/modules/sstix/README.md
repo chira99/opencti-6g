@@ -390,6 +390,18 @@ object that comes back differs from the stored one in how its references are spe
   recipes should use values that survive such rewriting is a question for SSTIX 0.1.2.
   An observation under another ID than the computed one is refused; that is the rule of
   the model and not a limit.
+- **Other IDs of an observable.** A platform exports an observable under the ID it
+  computes and lists the IDs the observable arrived with as `stix_ids` in OpenCTI's own
+  extension entry. The mutation `stixCyberObservableAdd` takes that list as
+  `x_opencti_stix_ids`, as the mutations of the other object types do, and pycti's import
+  passes it on, for an observable, an Artifact and a sighting. Without it a receiving
+  platform cannot resolve a reference inside SSTIX content that names an observable by
+  the ID its producer gave. Measured between two instances of this fork on the five
+  packaged bundles: every other ID that the sender holds is held by the receiver, over
+  the synchronizer and over TAXII (before: 19 observables and Artifacts lost one).
+  Known limits: an ID that is a version 1 UUID is not exported at all (`isTrustedStixId`
+  in `stix-2-1-converter.ts`), so it does not reach a receiver; and this pycti always
+  sends the argument, so it needs a platform that has it.
 
 ## Edits and merges
 

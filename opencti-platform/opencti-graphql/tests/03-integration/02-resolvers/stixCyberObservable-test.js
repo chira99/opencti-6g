@@ -793,3 +793,69 @@ describe('Network Traffic deduplication on import', () => {
     expect(queryResult.data.stixCyberObservable).toBeNull();
   });
 });
+
+describe('StixCyberObservable other STIX ids on creation', () => {
+  // Same shape as the import of an observable that another platform exported: it comes under
+  // its deterministic id, with the ids it was known by there as a list
+  const standardId = 'ipv4-addr--265ae4a3-4546-55ae-9aac-1f6c14f179ae'; // computed outside the platform
+  const arrivedAs = 'ipv4-addr--42222a67-6b23-47d3-b283-8386f89482b2';
+  const alsoKnownAs = 'ipv4-addr--2dcd3934-c763-4447-90a6-23dadc085a2e';
+  const knownLaterAs = 'ipv4-addr--522a9d03-1785-4b8e-a465-8051dcf56a61';
+  let internalId;
+
+  const ADD_QUERY = gql`
+    mutation ObservableOtherIdsAdd($type: String!, $stix_id: StixId, $x_opencti_stix_ids: [StixId], $update: Boolean, $IPv4Addr: IPv4AddrAddInput) {
+      stixCyberObservableAdd(type: $type, stix_id: $stix_id, x_opencti_stix_ids: $x_opencti_stix_ids, update: $update, IPv4Addr: $IPv4Addr) {
+        id
+        standard_id
+        x_opencti_stix_ids
+      }
+    }
+  `;
+
+  const DELETE_QUERY = gql`
+    mutation ObservableOtherIdsDelete($id: ID!) {
+      stixCyberObservableEdit(id: $id) {
+        delete
+      }
+    }
+  `;
+
+  const importAddress = async (otherIds) => {
+    const result = await queryAsAdminWithSuccess({
+      query: ADD_QUERY,
+      variables: { type: 'IPv4-Addr', stix_id: standardId, x_opencti_stix_ids: otherIds, update: true, IPv4Addr: { value: '198.51.100.78' } },
+    });
+    return result.data.stixCyberObservableAdd;
+  };
+
+  it('should store the other ids of a created observable', async () => {
+    const address = await importAddress([arrivedAs, alsoKnownAs]);
+    expect(address.standard_id).toEqual(standardId);
+    expect([...address.x_opencti_stix_ids].sort()).toEqual([alsoKnownAs, arrivedAs].sort());
+    internalId = address.id;
+  });
+
+  it('should change nothing when the same observable is imported again', async () => {
+    const address = await importAddress([arrivedAs, alsoKnownAs]);
+    expect(address.id).toEqual(internalId);
+    expect([...address.x_opencti_stix_ids].sort()).toEqual([alsoKnownAs, arrivedAs].sort());
+  });
+
+  it('should add an id that a later import brings and keep the previous ones', async () => {
+    const address = await importAddress([knownLaterAs]);
+    expect(address.id).toEqual(internalId);
+    expect([...address.x_opencti_stix_ids].sort()).toEqual([alsoKnownAs, arrivedAs, knownLaterAs].sort());
+  });
+
+  it('should find the observable by one of its other ids', async () => {
+    const queryResult = await queryAsAdminWithSuccess({ query: READ_QUERY, variables: { id: arrivedAs } });
+    expect(queryResult.data.stixCyberObservable.id).toEqual(internalId);
+  });
+
+  it('should delete the observable', async () => {
+    await queryAsAdminWithSuccess({ query: DELETE_QUERY, variables: { id: internalId } });
+    const queryResult = await queryAsAdmin({ query: READ_QUERY, variables: { id: internalId } });
+    expect(queryResult.data.stixCyberObservable).toBeNull();
+  });
+});

@@ -305,6 +305,8 @@ class StixCyberObservable(StixCyberObservableDeprecatedMixin):
             upserts data by standard id/hash regardless of this flag; it only affects the
             rare case where a single incoming entity matches more than one existing entity.
         :type update: bool
+        :param x_opencti_stix_ids: (optional) list of additional STIX IDs
+        :type x_opencti_stix_ids: list
         :param resolve_result_indicators: (optional) resolve result indicators (default: True)
         :type resolve_result_indicators: bool
         :param files: (optional) list of File objects to attach
@@ -334,6 +336,7 @@ class StixCyberObservable(StixCyberObservableDeprecatedMixin):
         no_trigger_import = kwargs.get("noTriggerImport", None)
         embedded = kwargs.get("embedded", None)
         upsert_operations = kwargs.get("upsert_operations", None)
+        x_opencti_stix_ids = kwargs.get("x_opencti_stix_ids", None)
 
         create_indicator = (
             observable_data["x_opencti_create_indicator"]
@@ -449,6 +452,7 @@ class StixCyberObservable(StixCyberObservableDeprecatedMixin):
             input_variables = {
                 "type": type,
                 "stix_id": stix_id,
+                "x_opencti_stix_ids": x_opencti_stix_ids,
                 "x_opencti_score": x_opencti_score,
                 "x_opencti_description": x_opencti_description,
                 "createIndicator": create_indicator,
@@ -465,6 +469,7 @@ class StixCyberObservable(StixCyberObservableDeprecatedMixin):
                     mutation StixCyberObservableAdd(
                         $type: String!,
                         $stix_id: StixId,
+                        $x_opencti_stix_ids: [StixId],
                         $x_opencti_score: Int,
                         $x_opencti_description: String,
                         $createIndicator: Boolean,
@@ -516,6 +521,7 @@ class StixCyberObservable(StixCyberObservableDeprecatedMixin):
                         stixCyberObservableAdd(
                             type: $type,
                             stix_id: $stix_id,
+                            x_opencti_stix_ids: $x_opencti_stix_ids,
                             x_opencti_score: $x_opencti_score,
                             x_opencti_description: $x_opencti_description,
                             createIndicator: $createIndicator,

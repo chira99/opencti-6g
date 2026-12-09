@@ -1546,6 +1546,13 @@ class OpenCTIStix2:
         upsert_operations = self.opencti.get_attribute_in_extension(
             "opencti_upsert_operations", stix_object
         )
+        # The other IDs the observable is known by, read as for the other object types.
+        # The object itself is not changed: an sstix-observation is stored as received.
+        x_opencti_stix_ids = (
+            stix_object["x_opencti_stix_ids"]
+            if "x_opencti_stix_ids" in stix_object
+            else self.opencti.get_attribute_in_extension("stix_ids", stix_object)
+        )
         if is_sstix_observation(stix_object):
             # The platform stores an sstix-observation as received, through a mutation
             # of its own. The references in its body are not turned into relationships.
@@ -1613,6 +1620,7 @@ class OpenCTIStix2:
                 noTriggerImport=extras.get("noTriggerImport", False),
                 embedded=extras.get("embedded", None),
                 upsert_operations=upsert_operations,
+                x_opencti_stix_ids=x_opencti_stix_ids,
             )
         else:
             stix_observable_result = self.opencti.stix_cyber_observable.create(
@@ -1642,6 +1650,7 @@ class OpenCTIStix2:
                 noTriggerImport=extras.get("noTriggerImport", False),
                 embedded=extras.get("embedded", None),
                 upsert_operations=upsert_operations,
+                x_opencti_stix_ids=x_opencti_stix_ids,
             )
         if stix_observable_result is not None:
             if "id" in stix_object:
@@ -1944,7 +1953,7 @@ class OpenCTIStix2:
             x_opencti_stix_ids=(
                 stix_sighting["x_opencti_stix_ids"]
                 if "x_opencti_stix_ids" in stix_sighting
-                else None
+                else self.opencti.get_attribute_in_extension("stix_ids", stix_sighting)
             ),
             update=update,
             ignore_dates=(

@@ -190,6 +190,7 @@ export const addStixCyberObservable = async (context, user, input) => {
   const {
     internal_id,
     stix_id,
+    x_opencti_stix_ids,
     x_opencti_score,
     x_opencti_description,
     createdBy,
@@ -218,6 +219,8 @@ export const addStixCyberObservable = async (context, user, input) => {
   }
   const observableInput = {
     stix_id,
+    // The other IDs an observable arrived with, as every other STIX object type accepts them
+    x_opencti_stix_ids,
     x_opencti_score,
     x_opencti_description,
     createdBy,

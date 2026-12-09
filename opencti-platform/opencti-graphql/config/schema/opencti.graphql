@@ -15805,6 +15805,7 @@ type Mutation {
   stixCyberObservableAdd(
     type: String!
     stix_id: StixId
+    x_opencti_stix_ids: [StixId]
     x_opencti_score: Int
     x_opencti_description: String
     x_opencti_modified_at: DateTime
