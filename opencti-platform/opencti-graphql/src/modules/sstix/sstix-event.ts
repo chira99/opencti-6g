@@ -16,23 +16,27 @@ import { getSstixExportData } from './sstix-references';
 // export, a TAXII page or an event that is read again later, and a receiver would store
 // that other form.
 //
-// So the object of an event is taken as the platform loads it after the write, the same
-// load every export uses. This applies only with SSTIX switched on and only to an object
-// that carries SSTIX content; every other event is built exactly as before, with no query.
+// So the object of an event gets the loader's reference map before the event is built, the
+// same map every export uses. This applies only with SSTIX switched on and only to an
+// object that carries SSTIX content; every other event is built exactly as before, with no
+// query.
 //
-// The load uses the rights of the user who wrote. An event that is read again later is
-// built with the rights of its reader, so the two can differ for a reader who sees more
-// than the writer did.
+// The map is resolved with the rights of the user who wrote. An event that is read again
+// later is built with the rights of its reader, so the two can differ for a reader who sees
+// more than the writer did.
 
 const PAYLOAD_ATTRIBUTES = [SSTIX_E01_ATTRIBUTE, SSTIX_E02_ATTRIBUTE, SSTIX_E03_ATTRIBUTE];
 
-// "loaded" (default): the object is read back after the write.
-// "attached": the instance in memory is kept and gets the loader's reference map only, one
-// lookup instead of a load. Same references and the same split of a Note's links; the rest
-// of the object is what the write held in memory.
+// "attached" (default): the instance in memory is kept and gets the loader's reference map
+// only, one lookup and no load. The rest of the object is what the write held in memory, as
+// in every other event of the platform. For a label or a link that is added or removed the
+// write holds the object with the updated_at it had before, so the event carries that time
+// and its patch does not name it; the stored time is set by the search engine.
+// "loaded": the object is read back after the write, one load more for each such event. The
+// same references and the same split of a Note's links, and the stored updated_at.
 const SSTIX_LIVE_EVENT_FORM_CONF = 'sstix:live_event_form';
-const FORM_ATTACHED = 'attached';
-const liveEventFormIsAttached = (): boolean => nconf.get(SSTIX_LIVE_EVENT_FORM_CONF) === FORM_ATTACHED;
+const FORM_LOADED = 'loaded';
+const liveEventFormIsLoaded = (): boolean => nconf.get(SSTIX_LIVE_EVENT_FORM_CONF) === FORM_LOADED;
 
 const carriesSstixContent = (instance: StoreObject): boolean => {
   return PAYLOAD_ATTRIBUTES.some((attribute) => hasValue((instance as unknown as Record<string, unknown>)[attribute]));
@@ -53,9 +57,9 @@ const withReferenceMap = async <T extends StoreObject>(context: AuthContext, use
   return copy;
 };
 
-// The instance as it is after the write
+// The instance of the event: with the reference map, or read back after the write
 const writtenForm = async <T extends StoreObject>(context: AuthContext, user: AuthUser, instance: T): Promise<T> => {
-  if (!liveEventFormIsAttached()) {
+  if (liveEventFormIsLoaded()) {
     // Imported here: the write path imports the event functions, which import this file
     const { storeLoadByIdWithRefs } = await import('../../database/middleware');
     const loaded = await storeLoadByIdWithRefs<T>(context, user, instance.internal_id, { type: instance.entity_type });
@@ -85,15 +89,15 @@ export const buildSstixCreateEvent = async <E>(
     written = await writtenForm(context, user, instance);
   } catch (err) {
     // The write has happened: the event is sent in the form it had before, not lost
-    fallback('[SSTIX] The created object could not be loaded for its event; the event carries the form held in memory', instance, err);
+    fallback('[SSTIX] The created object could not be prepared for its event; the event carries the form held in memory', instance, err);
     return build(instance);
   }
   return build(written);
 };
 
 // The event of a changed object, or of an object that gained or lost a link. The form
-// before the change cannot be read back, so it gets the reference map instead and the
-// patch of the event compares two objects of one form.
+// before the change gets the reference map as well, so the patch of the event compares two
+// objects of one form.
 export const buildSstixUpdateEvent = async <E>(
   context: AuthContext,
   user: AuthUser,
@@ -109,7 +113,7 @@ export const buildSstixUpdateEvent = async <E>(
   try {
     [before, after] = await Promise.all([withReferenceMap(context, user, previous), writtenForm(context, user, instance)]);
   } catch (err) {
-    fallback('[SSTIX] The changed object could not be loaded for its event; the event carries the form held in memory', instance, err);
+    fallback('[SSTIX] The changed object could not be prepared for its event; the event carries the form held in memory', instance, err);
     return build(previous, instance);
   }
   try {
@@ -117,7 +121,7 @@ export const buildSstixUpdateEvent = async <E>(
   } catch (err) {
     // The builder refuses an event without a difference. The write has happened, so the
     // event is built as it was before this file existed rather than failing the write.
-    fallback('[SSTIX] The event of a changed object could not be built from its loaded form; the event carries the form held in memory', instance, err);
+    fallback('[SSTIX] The event of a changed object could not be built from its prepared form; the event carries the form held in memory', instance, err);
     return build(previous, instance);
   }
 };

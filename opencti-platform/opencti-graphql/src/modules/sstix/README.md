@@ -47,7 +47,7 @@ unresolved binding record and the check on the ends of `sstix-same-alarm-episode
 | `sstix-export.ts` | What the STIX converter emits for SSTIX: the entries for `extensions`, the exported form of an observation, `object_refs` of a note and the list of the links added on the platform, the producer's time, the form of a marking definition, and the exchange bundle. No database access |
 | `sstix-references.ts` | References inside a payload: how one is recognised, collected and replaced, and the data the loader attaches to a loaded object for the converter |
 | `sstix-loader.ts` | The one function the platform's loader calls: looks up the targets of the references and, when asked, reads the bytes of an Artifact |
-| `sstix-event.ts` | The object of a create or update event: an object with SSTIX content is sent as the platform loads it after the write, so a live event has the form of an export |
+| `sstix-event.ts` | The object of a create or update event: an object with SSTIX content gets the loader's reference map (or, by a setting, is read back after the write), so a live event has the form of an export |
 | `sstix-bundle-domain.ts` | The function behind the query `sstixExchangeBundle` |
 | `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events; the internal type `SstixUnresolvedBinding` and its attributes |
 | `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation; the query `sstixExchangeBundle`; the type `SstixUnresolvedBinding`, its list query and its delete mutation |
@@ -286,18 +286,24 @@ unless a line says otherwise. An export never changes what is stored.
   list. Without the loader's data, with the flag off, and for any other note, the
   platform's own list is exported.
 - **Events.** A create or update event is built at write time from an object held in
-  memory, which the loader has not prepared. `sstix-event.ts` takes the object of such an
-  event as the platform loads it after the write, so a live event carries the same
-  references, the same list and the same split as an export, a TAXII page and an event
-  that is read again later. The form before a change cannot be read back; it gets the
-  loader's map instead, so the patch of the event compares two objects of one form. This
-  costs one load of the object for each create or update of an object with SSTIX content,
-  and nothing for any other event. When the load fails, or shows no difference for an
-  update, the event is sent in the form held in memory and a warning is logged: the write
-  is never failed by this. The setting `sstix:live_event_form` with the value `attached`
-  keeps the object held in memory and adds the loader's map only (one lookup, no load).
-  Limits: the load uses the rights of the user who wrote, and an event that is read again
-  later is built with the rights of its reader; a reference inside the payload whose
+  memory, which the loader has not prepared. `sstix-event.ts` gives the object of such an
+  event the loader's reference map before the event is built, so a live event carries the
+  same references, the same list and the same split as an export, a TAXII page and an
+  event that is read again later. The form before a change gets the map as well, so the
+  patch of the event compares two objects of one form. This costs one lookup for each
+  create or update of an object with SSTIX content, and nothing for any other event.
+  When the lookup fails, or the two forms show no difference for an update, the event is
+  sent in the form held in memory and a warning is logged: the write is never failed by
+  this. The setting `sstix:live_event_form` with the value `loaded` reads the object back
+  after the write instead (one load more for each such event); any other value, and no
+  value, is the default. **Named exception of the default:** when a label or a link is
+  added or removed, the write holds the object with the `updated_at` it had before, so
+  the event carries that time and its patch does not name `updated_at`; the stored time
+  is set by the search engine and is not returned to the write. Stock OpenCTI sends the
+  same, and the content a receiver ends with is equal either way (measured). With
+  `loaded` the event carries the stored time.
+  Limits: the map is resolved with the rights of the user who wrote, and an event that is
+  read again later is built with the rights of its reader; a reference inside the payload whose
   target is not stored yet is sent as it is stored, with the ID its producer gave, and a
   receiver resolves it when it exports, provided it knows that ID as another ID of the
   target; an entry of the producer's list whose target is not stored yet is left out of

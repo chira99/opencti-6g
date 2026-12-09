@@ -18,10 +18,12 @@ import type { StoreObject } from '../../../../src/types/store';
 import type { AuthContext, AuthUser } from '../../../../src/types/user';
 import { e02PayloadOf, loadSstixFixture, noteInputOf, type StixLikeObject } from './sstix-test-utils';
 
-// Stage 1b, step 2: one form on the wire. The object of a create or update event is the
-// object as the platform loads it after the write, so its SSTIX content has the form of an
-// export: references as the current ID of their target, and the links of a Note split into
-// the producer's list and the links added on the platform.
+// Stage 1b, step 2: one form on the wire. The SSTIX content of the object of a create or
+// update event has the form of an export: references as the current ID of their target,
+// and the links of a Note split into the producer's list and the links added on the
+// platform. By default the object held in memory gets the loader's reference map; with the
+// setting "loaded" the object is read back after the write. Most tests below use "loaded",
+// the last group covers the default.
 
 // The flag and the setting are read from the configuration. The tests switch them here.
 const flag = vi.hoisted(() => ({ enabled: true }));
@@ -139,7 +141,7 @@ const E01_PATH = `/extensions/${STIX_EXT_SSTIX_E01}`;
 
 beforeEach(() => {
   flag.enabled = true;
-  settings.form = undefined;
+  settings.form = 'loaded';
   store.objects = [];
   store.lookups = [];
   database.byId = {};
@@ -307,7 +309,7 @@ describe('SSTIX event: a changed object', () => {
   });
 });
 
-describe('SSTIX event: the reference map without the load', () => {
+describe('SSTIX event: the default, the reference map without the load', () => {
   it('should give the same references and the same split with one lookup and no load', async () => {
     const note = noteInMemory([ADDED, ...[...listed].reverse()]);
     storeTargetsOf(note);
@@ -315,7 +317,7 @@ describe('SSTIX event: the reference map without the load', () => {
     const loaded = await createEventOf(note);
     store.lookups = [];
     database.loads = [];
-    settings.form = 'attached';
+    settings.form = undefined;
     const attached = await createEventOf(note);
     expect(database.loads).toEqual([]);
     expect(store.lookups).toHaveLength(1);
@@ -324,5 +326,36 @@ describe('SSTIX event: the reference map without the load', () => {
     expect(attached.data.extensions[STIX_EXT_SSTIX_E01]).toEqual(loaded.data.extensions[STIX_EXT_SSTIX_E01]);
     expect(attached.data.object_refs).toEqual(loaded.data.object_refs);
     expect(getSstixExportData(note)).toBeUndefined();
+  });
+
+  it('should treat any value other than "loaded" as the default', async () => {
+    const note = noteInMemory(listed);
+    storeTargetsOf(note);
+    write(note);
+    settings.form = 'attached';
+    await createEventOf(note);
+    settings.form = 'something else';
+    await createEventOf(note);
+    expect(database.loads).toEqual([]);
+  });
+
+  it('should carry the time held in memory when a link is added, and not name it in the patch', async () => {
+    // The write path holds the object of a label or link change with the updated_at it had
+    // before; the stored time is set by the search engine. Stock events do the same.
+    const before = noteInMemory(listed);
+    const after = noteInMemory([...listed, ADDED]);
+    const stored = noteInMemory([...listed, ADDED], { updated_at: LATER });
+    storeTargetsOf(before);
+    write(stored);
+    settings.form = undefined;
+    const event = await updateEventOf(before, after);
+    expect(database.loads).toEqual([]);
+    expect(event.data.object_refs).toEqual([...listed, ADDED]);
+    expect(event.data.extensions[STIX_EXT_OCTI][SSTIX_PLATFORM_REFS_KEY]).toEqual([ADDED]);
+    expect(event.data.extensions[STIX_EXT_OCTI].updated_at).toEqual(exportOf(before).extensions[STIX_EXT_OCTI].updated_at);
+    expect(pathsOf(event)).not.toContain(`/extensions/${STIX_EXT_OCTI}/updated_at`);
+    settings.form = 'loaded';
+    const loaded = await updateEventOf(before, after);
+    expect(pathsOf(loaded)).toContain(`/extensions/${STIX_EXT_OCTI}/updated_at`);
   });
 });

@@ -100,7 +100,7 @@ export const storeUpdateEvent = async (
         resolveWorkflowStatusName(context, user, instance),
       ]);
       const workflowStatuses = { previous: previousStatus, current: currentStatus };
-      // An object with SSTIX content is sent as the platform loads it after the write (no-op otherwise)
+      // An object with SSTIX content is sent in the form an export gives it (no-op otherwise)
       const event = await buildSstixUpdateEvent(context, user, previous, instance, (before, after) => {
         return buildUpdateEvent(user, before, after, changes, opts, workflowStatuses);
       });
@@ -136,7 +136,7 @@ export const storeCreateEntityEvent = async (context: AuthContext, user: AuthUse
   try {
     if (isStixExportableInStreamData(instance)) {
       const workflowStatus = await resolveWorkflowStatusName(context, user, instance);
-      // An object with SSTIX content is sent as the platform loads it after the write (no-op otherwise)
+      // An object with SSTIX content is sent in the form an export gives it (no-op otherwise)
       const event = await buildSstixCreateEvent(context, user, instance, (written) => {
         return buildCreateEvent(user, written, message, workflowStatus);
       });
