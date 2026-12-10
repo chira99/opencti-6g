@@ -6,7 +6,7 @@ import { buildCreateEvent, buildUpdateEvent } from '../../../../src/database/str
 import { prepareSstixCreateInput } from '../../../../src/modules/sstix/sstix-carrier';
 import { STIX_EXT_SSTIX_E01, STIX_EXT_SSTIX_E02, STIX_TYPE_SSTIX_OBSERVATION } from '../../../../src/modules/sstix/sstix-constants';
 import { buildSstixCreateEvent, buildSstixUpdateEvent } from '../../../../src/modules/sstix/sstix-event';
-import { sstixReferencesOf } from '../../../../src/modules/sstix/sstix-loader';
+import { attachSstixExportData, sstixReferencesOf } from '../../../../src/modules/sstix/sstix-loader';
 import { ENTITY_TYPE_SSTIX_OBSERVATION } from '../../../../src/modules/sstix/sstix-names';
 import { SSTIX_PLATFORM_REFS_KEY } from '../../../../src/modules/sstix/sstix-received';
 import { collectSstixReferences, getSstixExportData } from '../../../../src/modules/sstix/sstix-references';
@@ -297,6 +297,23 @@ describe('SSTIX event: a changed object', () => {
     expect(pathsOf(event)).toContain(`/object_refs/${listed.length}`);
   });
 
+  it('should send a link to an object the producer lists, added after the object arrived, as a link of the producer', async () => {
+    // "Links second": the Note was stored before its last listed object and is linked to it now
+    const before = noteInMemory(listed.slice(0, -1));
+    const after = noteInMemory(listed);
+    storeTargetsOf(before);
+    write(after);
+    const event = await updateEventOf(before, after);
+    // The whole list of the producer, in its order, and nothing marked as added on the platform
+    expect(event.data.object_refs).toEqual(listed);
+    expect(event.data.extensions[STIX_EXT_OCTI][SSTIX_PLATFORM_REFS_KEY]).toBeUndefined();
+    // The event says what changed: the Note lists the object now
+    expect(pathsOf(event)).toContain(`/object_refs/${listed.length - 1}`);
+    expect(database.fail).toBe(false);
+    // The time of the producer is not the time of the link
+    expect(event.data.modified).toEqual(exportOf(before).modified);
+  });
+
   it('should send the form held in memory when the loaded form shows no difference', async () => {
     const before = noteInMemory(listed);
     const after = noteInMemory(listed, { attribute_abstract: 'added on the platform' });
@@ -326,6 +343,25 @@ describe('SSTIX event: the default, the reference map without the load', () => {
     expect(attached.data.extensions[STIX_EXT_SSTIX_E01]).toEqual(loaded.data.extensions[STIX_EXT_SSTIX_E01]);
     expect(attached.data.object_refs).toEqual(loaded.data.object_refs);
     expect(getSstixExportData(note)).toBeUndefined();
+  });
+
+  it('should build the event of a link to a listed object from the map, although both forms resolve the same list', async () => {
+    settings.form = undefined;
+    const before = noteInMemory(listed.slice(0, -1));
+    const after = noteInMemory(listed);
+    storeTargetsOf(before);
+    const event = await updateEventOf(before, after);
+    expect(database.loads).toEqual([]);
+    expect(event.data.object_refs).toEqual(listed);
+    expect(event.data.extensions[STIX_EXT_OCTI][SSTIX_PLATFORM_REFS_KEY]).toBeUndefined();
+    expect(pathsOf(event)).toEqual([`/object_refs/${listed.length - 1}`]);
+    // The export of the Note is the same with the link and without it, apart from platform times
+    const exported = async (note: Record<string, any>) => {
+      const copy = { ...note };
+      await attachSstixExportData(context, user, [copy]);
+      return exportOf(copy);
+    };
+    expect(await exported(after)).toEqual(await exported(before));
   });
 
   it('should treat any value other than "loaded" as the default', async () => {

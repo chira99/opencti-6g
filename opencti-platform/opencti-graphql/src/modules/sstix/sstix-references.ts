@@ -72,6 +72,9 @@ export interface SstixExportData {
   refs: Record<string, string>;
   // Base64 of the stored file of an Artifact, when it was asked for and restored
   payloadBin?: string;
+  // Standard IDs that the producer's part of a Note's links leaves out: set only on the
+  // form before a link was added, when an event is built (sstix-event.ts)
+  notListed?: string[];
 }
 
 export const setSstixExportData = (instance: object, data: SstixExportData): void => {

@@ -48,6 +48,7 @@ unresolved binding record and the check on the ends of `sstix-same-alarm-episode
 | `sstix-references.ts` | References inside a payload: how one is recognised, collected and replaced, and the data the loader attaches to a loaded object for the converter |
 | `sstix-loader.ts` | The one function the platform's loader calls: looks up the targets of the references and, when asked, reads the bytes of an Artifact |
 | `sstix-event.ts` | The object of a create or update event: an object with SSTIX content gets the loader's reference map (or, by a setting, is read back after the write), so a live event has the form of an export |
+| `sstix-links.ts` | The links of a Note whose objects are stored after it: the cache of waiting entries in Redis, the search of the Notes that list an object, the link by the platform's own function, the batches, and the query `sstixWaitingLinks` |
 | `sstix-bundle-domain.ts` | The function behind the query `sstixExchangeBundle` |
 | `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events; the internal type `SstixUnresolvedBinding` and its attributes |
 | `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation; the query `sstixExchangeBundle`; the type `SstixUnresolvedBinding`, its list query and its delete mutation |
@@ -307,9 +308,8 @@ unless a line says otherwise. An export never changes what is stored.
   target is not stored yet is sent as it is stored, with the ID its producer gave, and a
   receiver resolves it when it exports, provided it knows that ID as another ID of the
   target; an entry of the producer's list whose target is not stored yet is left out of
-  the event, and no later event adds it when the target arrives, so a receiver that
-  follows live events keeps the shorter list until the note is written again, while a
-  receiver that connects afterwards gets the full list; delete and merge events were
+  the event, and the update event of the link adds it when the target arrives (see
+  "Links second" below); delete and merge events were
   already built from loaded objects and are not changed.
 - **Links added on the platform.** The entries that follow the producer's list are also
   named in OpenCTI's own extension entry of the note, as `platform_object_refs`. Nothing
@@ -408,6 +408,93 @@ object that comes back differs from the stored one in how its references are spe
   Known limits: an ID that is a version 1 UUID is not exported at all (`isTrustedStixId`
   in `stix-2-1-converter.ts`), so it does not reach a receiver; and this pycti always
   sends the argument, so it needs a platform that has it.
+
+## Links second: a Note stored before the objects it lists
+
+The platform links a Note only to the objects that are stored when the Note is written.
+For a Note with an E01 entry the list of its producer is kept (`x_sstix_object_refs`), so
+an export still gave the full list once the objects had arrived, while the graph of the
+platform lacked the links and a platform that followed the live stream kept the shorter
+list. `sstix-links.ts` closes that:
+
+- **The rule.** A stored Note with a received list is linked to every stored object or
+  relationship that its list names, when exactly one stored object knows the entry (as
+  an export resolves an entry). The link is written when the later of the two is stored.
+- **How.** The link is made by the platform's own function for a link (`createRelation`),
+  as the system user. That function sends the update event of the Note, with the whole
+  list. The link is the producer's: the export lists it in the producer's part and never
+  in `platform_object_refs`, and the producer's time of the Note (`modified`) is not
+  touched. The edit guard is not in the way: it refuses the removal of such a link, not
+  its creation.
+- **When.** After the event of a created object or relationship, and after the event of
+  a change that gave an object a new ID (its standard ID or another ID). Three calls in
+  `stream-handler.ts`; with the flag off, inside a draft, and for the writes of this
+  file itself they do nothing.
+- **The cheap check.** Redis holds two sets, and the stored Notes are the truth. `waiting`
+  holds the entries that had no target when their Note was written: they are known from
+  the reference map of the Note's event, with no query. `pending` holds the stored
+  objects that still have Notes to link. A write asks with its own IDs, two commands; when
+  none of its IDs is in the set, nothing else happens. Each set holds a marker member. A
+  set without it (Redis emptied or restarted, or first start with this code) is not
+  trusted: the write searches the stored Notes itself, and the two sets are built again
+  from the stored Notes, beside the write.
+- **Two writes at the same moment.** A Note looks its entries up three times: when the
+  platform resolves its links, before the Note is stored; when its event is built (the
+  reference map); and once more after it has put the entries without a target into the
+  set. An object is stored, searchable at once, and then asks the set. An object stored
+  before the first lookup is linked by the platform as it writes the Note. One stored
+  between the first and the second is named by the map while the Note in memory is not
+  linked to it: the Note sees it. One stored between the second and the third is found
+  by the third. One stored after the third finds the entry in the set. So one of the two
+  always sees the other. The object links inside its own write. The Note does not: it
+  puts the object into `pending` and the batches link it, at once and beside the write,
+  holding no lock. Otherwise the writer of the Note, holding the Note, would ask for the
+  object while the writer of the object, holding the object, asks for the Note. When
+  both see each other, the platform's function finds the existing link and writes
+  nothing.
+- **A later event of the Note.** The same comparison is made at every event of such a
+  Note (a label, a marking, a new version): an entry whose target is stored and not
+  linked is handed to the batches. No query is made for it when nothing is open. So a
+  link the set did not bring is made at the next change of the Note as well.
+- **The cap.** One write links at most `sstix:links_cap` Notes (default 100). The rest
+  stays pending and is completed in batches of the same size, beside the write, by the
+  process that took the write; one process of a cluster at a time. A link that failed is
+  tried again three times and then left pending for that process. The query
+  `sstixWaitingLinks` gives what waits: whether the cache is built, the number of IDs no
+  stored object has, the number of pending objects and the number of links still to
+  write for them, counted in the stored Notes. Reading it also starts what is due, so
+  batches that a restart interrupted go on from the next read or the next write.
+- **The event.** With the object stored, the form before and the form after the link
+  list the same objects, because both resolve the producer's list. `sstix-event.ts`
+  leaves the newly linked object out of the producer's part of the form before, so the
+  patch of the event says what happened: `object_refs` gained the entry.
+
+Known limits:
+
+- **Entries of the set of waiting IDs never expire.** An ID that no object ever gets stays
+  in the set, one member each. An expiry rule is needed before real probe data is imported.
+- **A merge that gives its target the IDs of its sources does not trigger the link.** The
+  Notes that list one of those IDs are linked at their next event, or when the cache is
+  built again.
+- **The batches have no registered manager.** A manager needs a label in every language
+  file of the front end. To be looked at again when front-end changes are allowed (stage 2).
+
+Not covered:
+
+- an object that is deleted for good and stored again: its entry is not put back into the
+  set (a deletion asks nothing), so the Notes are linked at their next event, or when the
+  cache is built again;
+- a Note whose event could not be prepared (the fallback of "Events" above): its entries
+  are not put into the set;
+- an ID that two stored objects know: no link, as an export leaves such an entry alone;
+- a relationship made by a rule, and anything written inside a draft before the draft is applied;
+- a platform with no write and no read of the query: batches that a restart interrupted wait.
+
+Rights: the search and the link are made as the system user, so the result does not
+depend on who imported the Note or the object. What a user sees of the link follows the
+platform's rules. The update event of the Note is built with the rights of the system user:
+next to an event built with the rights of its writer and one built with the rights of its
+reader, this is a third case that the withholding of content has to hold for.
 
 ## Edits and merges
 

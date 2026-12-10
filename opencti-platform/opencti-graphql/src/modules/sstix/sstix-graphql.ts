@@ -11,6 +11,7 @@ import {
 } from './sstix-binding';
 import { deleteSstixUnresolvedBinding, findSstixUnresolvedBindings } from './sstix-binding-domain';
 import { sstixExchangeBundleByIds } from './sstix-bundle-domain';
+import { sstixWaitingLinks } from './sstix-links';
 import { SSTIX_E01_ATTRIBUTE, SSTIX_E02_ATTRIBUTE, SSTIX_E03_ATTRIBUTE } from './sstix-names';
 import { addSstixObservation, type SstixObservationAddInput } from './sstix-observation-domain';
 import sstixTypeDefs from './sstix.graphql';
@@ -62,6 +63,9 @@ const sstixResolvers = {
     },
     sstixExchangeBundle: (_: unknown, { ids }: { ids: string[] }, context: AuthContext) => {
       return sstixExchangeBundleByIds(context, context.user as AuthUser, ids);
+    },
+    sstixWaitingLinks: (_: unknown, __: unknown, context: AuthContext) => {
+      return sstixWaitingLinks(context);
     },
   },
   Mutation: {

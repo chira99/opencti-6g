@@ -1,10 +1,12 @@
 import nconf, { isFeatureEnabled, logApp, SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { INPUT_OBJECTS } from '../../schema/general';
 import type { StoreObject } from '../../types/store';
 import type { AuthContext, AuthUser } from '../../types/user';
 import { getDraftContext } from '../../utils/draftContext';
+import { rememberSstixOpenEntries } from './sstix-links';
 import { attachSstixExportData } from './sstix-loader';
 import { hasValue, SSTIX_E01_ATTRIBUTE, SSTIX_E02_ATTRIBUTE, SSTIX_E03_ATTRIBUTE } from './sstix-names';
-import { getSstixExportData } from './sstix-references';
+import { getSstixExportData, setSstixExportData } from './sstix-references';
 
 // One form on the wire.
 //
@@ -70,6 +72,31 @@ const writtenForm = async <T extends StoreObject>(context: AuthContext, user: Au
   return withReferenceMap(context, user, instance);
 };
 
+// The form before a link was added to an object that the producer's list of a Note names
+// (sstix-links.ts links a Note to an object that is stored after it). An export resolves
+// the producer's list against what is stored, so with the object stored the forms before
+// and after both list it: the event would have no difference, and the builder refuses that.
+// Before the link the Note did not list the object, so the form before leaves it out of the
+// producer's part of the list, on a copy. The references inside the payload stay as they
+// are. A link to an object the list does not name changes nothing here.
+const beforeAddedLinks = <T extends StoreObject>(before: T, previous: StoreObject, instance: StoreObject): T => {
+  const data = getSstixExportData(before);
+  const linksOf = (object: StoreObject): Record<string, any>[] => ((object as unknown as Record<string, any>)[INPUT_OBJECTS] ?? []);
+  if (!data || !hasValue((instance as unknown as Record<string, unknown>)[SSTIX_E01_ATTRIBUTE])) {
+    return before;
+  }
+  const linkedBefore = new Set<string>(linksOf(previous).map((target) => target?.internal_id));
+  const added = linksOf(instance).filter((target) => !linkedBefore.has(target?.internal_id)).map((target) => target?.standard_id);
+  const listed = new Set<string>(Object.values(data.refs));
+  const notListed = added.filter((standardId) => listed.has(standardId));
+  if (notListed.length === 0) {
+    return before;
+  }
+  const copy = { ...before };
+  setSstixExportData(copy, { ...data, notListed });
+  return copy;
+};
+
 const fallback = (message: string, instance: StoreObject, cause: unknown): void => {
   logApp.warn(message, { id: instance.internal_id, type: instance.entity_type, cause });
 };
@@ -92,6 +119,8 @@ export const buildSstixCreateEvent = async <E>(
     fallback('[SSTIX] The created object could not be prepared for its event; the event carries the form held in memory', instance, err);
     return build(instance);
   }
+  // The map says which entries of a Note have no target yet, or a target it is not linked to (sstix-links.ts)
+  rememberSstixOpenEntries(instance, written);
   return build(written);
 };
 
@@ -112,10 +141,12 @@ export const buildSstixUpdateEvent = async <E>(
   let after: StoreObject;
   try {
     [before, after] = await Promise.all([withReferenceMap(context, user, previous), writtenForm(context, user, instance)]);
+    before = beforeAddedLinks(before, previous, instance);
   } catch (err) {
     fallback('[SSTIX] The changed object could not be prepared for its event; the event carries the form held in memory', instance, err);
     return build(previous, instance);
   }
+  rememberSstixOpenEntries(instance, after);
   try {
     return build(before, after);
   } catch (err) {

@@ -91,13 +91,16 @@ const noteLinks = (instance: Record<string, any>, nativeRefs: string[]): { liste
   if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
     return undefined;
   }
-  const refs = getSstixExportData(instance)?.refs;
+  const data = getSstixExportData(instance);
+  const refs = data?.refs;
   const hasPayload = typeof instance[SSTIX_E01_ATTRIBUTE] === 'string' && instance[SSTIX_E01_ATTRIBUTE].length > 0;
   if (!hasPayload || !refs) {
     return undefined;
   }
   const received: string[] = Array.isArray(instance[SSTIX_OBJECT_REFS_ATTRIBUTE]) ? instance[SSTIX_OBJECT_REFS_ATTRIBUTE] : [];
-  const listed = [...new Set(received.filter((entry) => Object.prototype.hasOwnProperty.call(refs, entry)).map((entry) => refs[entry]))];
+  const notListed = new Set<string>(data?.notListed ?? []);
+  const listed = [...new Set(received.filter((entry) => Object.prototype.hasOwnProperty.call(refs, entry)).map((entry) => refs[entry]))]
+    .filter((id) => !notListed.has(id));
   const added = [...new Set(nativeRefs)].filter((id) => !listed.includes(id));
   return { listed, added };
 };

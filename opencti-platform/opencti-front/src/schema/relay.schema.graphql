@@ -9244,6 +9244,7 @@ type Query {
   customFieldStixFilterKeys(entityType: String): [String!]
   sstixExchangeBundle(ids: [String!]!): String
   sstixUnresolvedBindings(first: Int): [SstixUnresolvedBinding!]
+  sstixWaitingLinks: SstixWaitingLinks
 }
 
 type Subscription {
@@ -17838,4 +17839,11 @@ type SstixUnresolvedBinding {
   first_seen: DateTime
   last_seen: DateTime
   seen_count: Int
+}
+
+type SstixWaitingLinks {
+  built: Boolean!
+  waiting_ids: Int!
+  pending_objects: Int!
+  pending_links: Int!
 }

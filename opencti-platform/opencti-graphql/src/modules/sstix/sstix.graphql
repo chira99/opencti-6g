@@ -313,3 +313,24 @@ extend type Query {
 extend type Mutation {
   sstixUnresolvedBindingDelete(id: ID!): ID @auth(for: [KNOWLEDGE_KNUPDATE_KNDELETE]) @ff(flags: ["SSTIX"])
 }
+
+# The links of SSTIX Notes that are still to be written. A Note is linked to every stored
+# object that the list of its producer names; an object that is stored after the Note is
+# linked when it arrives.
+# built: false while the platform builds its cache again from the stored Notes; until then
+# every write searches the stored Notes itself, and the two counts of the cache are partial.
+# waiting_ids: IDs that stored Notes list and no stored object has.
+# pending_objects: stored objects with Notes still to link (more Notes than one write
+# links, or a link that failed). They are completed in batches.
+# pending_links: the links still to write for those objects, counted in the stored Notes
+# (for the first 100 objects).
+type SstixWaitingLinks {
+  built: Boolean!
+  waiting_ids: Int!
+  pending_objects: Int!
+  pending_links: Int!
+}
+
+extend type Query {
+  sstixWaitingLinks: SstixWaitingLinks @auth(for: [KNOWLEDGE]) @ff(flags: ["SSTIX"])
+}

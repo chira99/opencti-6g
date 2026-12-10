@@ -25295,6 +25295,7 @@ export type Query = {
   smtpConfiguration?: Maybe<SmtpConfiguration>;
   sstixExchangeBundle?: Maybe<Scalars['String']['output']>;
   sstixUnresolvedBindings?: Maybe<Array<SstixUnresolvedBinding>>;
+  sstixWaitingLinks?: Maybe<SstixWaitingLinks>;
   status?: Maybe<Status>;
   statusTemplate?: Maybe<StatusTemplate>;
   statusTemplates?: Maybe<StatusTemplateConnection>;
@@ -32142,6 +32143,14 @@ export type SstixUnresolvedBindingMatch = {
   internal_id: Scalars['String']['output'];
   matched_by: Scalars['String']['output'];
   standard_id: Scalars['String']['output'];
+};
+
+export type SstixWaitingLinks = {
+  __typename?: 'SstixWaitingLinks';
+  built: Scalars['Boolean']['output'];
+  pending_links: Scalars['Int']['output'];
+  pending_objects: Scalars['Int']['output'];
+  waiting_ids: Scalars['Int']['output'];
 };
 
 export enum SsvcAutomatable {
@@ -42044,6 +42053,7 @@ export type ResolversTypes = ResolversObject<{
   SstixObservationAddInput: SstixObservationAddInput;
   SstixUnresolvedBinding: ResolverTypeWrapper<SstixUnresolvedBinding>;
   SstixUnresolvedBindingMatch: ResolverTypeWrapper<SstixUnresolvedBindingMatch>;
+  SstixWaitingLinks: ResolverTypeWrapper<SstixWaitingLinks>;
   SsvcAutomatable: SsvcAutomatable;
   SsvcExploitation: SsvcExploitation;
   SsvcTechnicalImpact: SsvcTechnicalImpact;
@@ -43123,6 +43133,7 @@ export type ResolversParentTypes = ResolversObject<{
   SstixObservationAddInput: SstixObservationAddInput;
   SstixUnresolvedBinding: SstixUnresolvedBinding;
   SstixUnresolvedBindingMatch: SstixUnresolvedBindingMatch;
+  SstixWaitingLinks: SstixWaitingLinks;
   Status: Omit<Status, 'template'> & { template?: Maybe<ResolversParentTypes['StatusTemplate']> };
   StatusAddInput: StatusAddInput;
   StatusConnection: Omit<StatusConnection, 'edges'> & { edges: Array<ResolversParentTypes['StatusEdge']> };
@@ -51659,6 +51670,7 @@ export type QueryResolvers<ContextType = any, ParentType extends ResolversParent
   smtpConfiguration?: Resolver<Maybe<ResolversTypes['SmtpConfiguration']>, ParentType, ContextType>;
   sstixExchangeBundle?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QuerySstixExchangeBundleArgs, 'ids'>>;
   sstixUnresolvedBindings?: Resolver<Maybe<Array<ResolversTypes['SstixUnresolvedBinding']>>, ParentType, ContextType, Partial<QuerySstixUnresolvedBindingsArgs>>;
+  sstixWaitingLinks?: Resolver<Maybe<ResolversTypes['SstixWaitingLinks']>, ParentType, ContextType>;
   status?: Resolver<Maybe<ResolversTypes['Status']>, ParentType, ContextType, RequireFields<QueryStatusArgs, 'id'>>;
   statusTemplate?: Resolver<Maybe<ResolversTypes['StatusTemplate']>, ParentType, ContextType, RequireFields<QueryStatusTemplateArgs, 'id'>>;
   statusTemplates?: Resolver<Maybe<ResolversTypes['StatusTemplateConnection']>, ParentType, ContextType, Partial<QueryStatusTemplatesArgs>>;
@@ -52985,6 +52997,13 @@ export type SstixUnresolvedBindingMatchResolvers<ContextType = any, ParentType e
   internal_id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   matched_by?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   standard_id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+}>;
+
+export type SstixWaitingLinksResolvers<ContextType = any, ParentType extends ResolversParentTypes['SstixWaitingLinks'] = ResolversParentTypes['SstixWaitingLinks']> = ResolversObject<{
+  built?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  pending_links?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  pending_objects?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  waiting_ids?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
 }>;
 
 export type StatusResolvers<ContextType = any, ParentType extends ResolversParentTypes['Status'] = ResolversParentTypes['Status']> = ResolversObject<{
@@ -56302,6 +56321,7 @@ export type Resolvers<ContextType = any> = ResolversObject<{
   SstixObservation?: SstixObservationResolvers<ContextType>;
   SstixUnresolvedBinding?: SstixUnresolvedBindingResolvers<ContextType>;
   SstixUnresolvedBindingMatch?: SstixUnresolvedBindingMatchResolvers<ContextType>;
+  SstixWaitingLinks?: SstixWaitingLinksResolvers<ContextType>;
   Status?: StatusResolvers<ContextType>;
   StatusConnection?: StatusConnectionResolvers<ContextType>;
   StatusEdge?: StatusEdgeResolvers<ContextType>;
