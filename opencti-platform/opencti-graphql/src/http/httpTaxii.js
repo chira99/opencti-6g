@@ -9,7 +9,14 @@ import { findById as findWorkById } from '../domain/work';
 import { basePath, getBaseUrl, logApp } from '../config/conf';
 import { AuthRequired, error, ForbiddenAccess, UNSUPPORTED_ERROR, UnsupportedError } from '../config/errors';
 import { STIX_EXT_OCTI } from '../types/stix-2-1-extensions';
-import { findById, restAllCollections, restBuildCollection, restCollectionManifest, restCollectionStix } from '../modules/dataSharing/taxiiCollection-domain';
+import {
+  findById,
+  restAllCollections,
+  restBuildCollection,
+  restCollectionManifest,
+  restCollectionStix,
+  restCollectionStixPage,
+} from '../modules/dataSharing/taxiiCollection-domain';
 import { executionContext, isUserHasCapability, isUserInPlatformOrganization, SYSTEM_USER } from '../utils/access';
 import { resolvePublicUser } from '../modules/dataSharing/dataSharing-utils';
 import { getEntityFromCache } from '../database/cache';
@@ -186,10 +193,11 @@ const initTaxiiApi = (app) => {
       if (collection.entity_type === ENTITY_TYPE_INGESTION_TAXII_COLLECTION) {
         throw TaxiiError('The client does not have access to this objects resource', 403);
       }
-      const stix = await restCollectionStix(context, user, collection, req.query);
+      // The two dates are those of the selected objects: with SSTIX switched on a page can hold added objects after them
+      const { envelope: stix, first, last } = await restCollectionStixPage(context, user, collection, req.query);
       if (stix.objects.length > 0) {
-        res.set('X-TAXII-Date-Added-First', getUpdatedAt(R.head(stix.objects)));
-        res.set('X-TAXII-Date-Added-Last', getUpdatedAt(R.last(stix.objects)));
+        res.set('X-TAXII-Date-Added-First', getUpdatedAt(first));
+        res.set('X-TAXII-Date-Added-Last', getUpdatedAt(last));
       }
       sendJsonResponse(res, stix);
     } catch (e) {

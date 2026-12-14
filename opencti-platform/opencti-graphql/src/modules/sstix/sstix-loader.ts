@@ -94,6 +94,38 @@ const userMaySeeFile = (user: AuthUser, file: { file_markings?: string[] }): boo
   return markings.every((marking) => allowed.has(marking));
 };
 
+type ArtifactFile = { id: string; file_markings?: string[] };
+
+const artifactSha256 = (instance: LoadedInstance): string | undefined => {
+  return hasValue(instance.hashes?.[SHA_256]) ? String(instance.hashes[SHA_256]).toLowerCase() : undefined;
+};
+
+// The files of an Artifact that can become its payload_bin, in stored order; none when the
+// Artifact has a url or a stored payload_bin, or has no SHA-256 and not exactly one file
+const artifactPayloadFiles = (user: AuthUser, instance: LoadedInstance): ArtifactFile[] => {
+  if (instance.entity_type !== ENTITY_HASHED_OBSERVABLE_ARTIFACT || hasValue(instance.url) || hasValue(instance.payload_bin)) {
+    return [];
+  }
+  const files: ArtifactFile[] = (instance.x_opencti_files ?? []).filter((file: ArtifactFile) => userMaySeeFile(user, file));
+  return artifactSha256(instance) === undefined && files.length !== 1 ? [] : files;
+};
+
+// The size in bytes of the first file restoreSstixArtifactPayload would try, asked from the
+// file store without reading the file. Undefined when there is none or it cannot be asked.
+// A TAXII page uses it to stay within its budget of file bytes (sstix-taxii-page.ts).
+export const sstixArtifactFileSize = async (user: AuthUser, instance: LoadedInstance): Promise<number | undefined> => {
+  const [file] = artifactPayloadFiles(user, instance);
+  if (file === undefined) {
+    return undefined;
+  }
+  try {
+    return await getFileSize(user, file.id);
+  } catch (err) {
+    logApp.warn('[SSTIX] The size of the file of an Artifact could not be read', { id: instance.internal_id, file: file.id, cause: err });
+    return undefined;
+  }
+};
+
 // payload_bin of an Artifact from its stored file, when all of these hold:
 // - the Artifact has neither a url nor a stored payload_bin;
 // - the file is no larger than the cap (asked from the file store before any byte is read);
@@ -101,12 +133,9 @@ const userMaySeeFile = (user: AuthUser, file: { file_markings?: string[] }): boo
 //   has exactly one file.
 // Otherwise undefined, and the Artifact is exported as the platform exports it.
 export const restoreSstixArtifactPayload = async (user: AuthUser, instance: LoadedInstance, maxBytes: number): Promise<string | undefined> => {
-  if (instance.entity_type !== ENTITY_HASHED_OBSERVABLE_ARTIFACT || hasValue(instance.url) || hasValue(instance.payload_bin)) {
-    return undefined;
-  }
-  const files: { id: string; file_markings?: string[] }[] = (instance.x_opencti_files ?? []).filter((file: { file_markings?: string[] }) => userMaySeeFile(user, file));
-  const expected: string | undefined = hasValue(instance.hashes?.[SHA_256]) ? String(instance.hashes[SHA_256]).toLowerCase() : undefined;
-  if (files.length === 0 || (expected === undefined && files.length !== 1)) {
+  const files = artifactPayloadFiles(user, instance);
+  const expected = artifactSha256(instance);
+  if (files.length === 0) {
     return undefined;
   }
   for (let index = 0; index < Math.min(files.length, SSTIX_ARTIFACT_MAX_FILES); index += 1) {

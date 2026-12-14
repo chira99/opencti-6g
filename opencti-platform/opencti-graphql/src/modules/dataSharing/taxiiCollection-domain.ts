@@ -7,7 +7,7 @@ import { createEntity, deleteElementById, stixLoadByIds, updateAttribute } from 
 import { fullEntitiesList, pageEntitiesConnection, storeLoadById } from '../../database/middleware-loader';
 import { FunctionalError } from '../../config/errors';
 import { delEditContext, notify, setEditContext } from '../../database/redis';
-import conf, { BUS_TOPICS } from '../../config/conf';
+import conf, { BUS_TOPICS, isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
 import { addFilter } from '../../utils/filtering/filtering-utils';
 import { convertFiltersToQueryOptions } from '../../utils/filtering/filtering-resolution';
 import { publishUserAction } from '../../listener/UserActionListener';
@@ -23,6 +23,7 @@ import { validatePublicUserId } from './dataSharing-utils';
 import type { AuthContext, AuthUser } from '../../types/user';
 import type { EditContext, EditInput, QueryTaxiiCollectionsArgs, TaxiiCollectionAddInput } from '../../generated/graphql';
 import type { BasicConnection, BasicStoreBase, BasicStoreEntity } from '../../types/store.d';
+import { composeSstixTaxiiPage, sstixTaxiiCursorAfter, sstixTaxiiCursorHasDefinitions, sstixTaxiiCursorWithDefinitions, sstixTaxiiPagePlan } from '../sstix/sstix-taxii-page';
 
 const MAX_TAXII_PAGINATION = conf.get('app:data_sharing:taxii:max_pagination_result') || 500;
 const STIX_MEDIA_TYPE = 'application/stix+json;version=2.1';
@@ -139,6 +140,16 @@ const prepareManifestElement = async (data: BasicStoreEntity) => {
   };
 };
 
+// The most objects one response holds: the limit of the request, and never more than the platform's own
+const taxiiPageSize = (limit: string | undefined): number => {
+  let maxSize = MAX_TAXII_PAGINATION;
+  if (limit) {
+    const paramLimit = parseInt(limit, 10);
+    maxSize = paramLimit > MAX_TAXII_PAGINATION ? MAX_TAXII_PAGINATION : paramLimit;
+  }
+  return maxSize;
+};
+
 export const collectionQuery = async (context: AuthContext, user: AuthUser, collection: BasicStoreEntity & Record<string, any>, args: Record<string, any>) => {
   const { added_after, limit, next, match = {} } = args;
   const { id, spec_version, type, version } = match;
@@ -154,23 +165,36 @@ export const collectionQuery = async (context: AuthContext, user: AuthUser, coll
     after: added_after,
     after_exclude: true,
   }) as PaginateOpts;
-  options.after = next;
+  // With SSTIX switched on "next" can carry a mark behind the platform's cursor; it is taken off here
+  options.after = sstixTaxiiCursorAfter(next);
   options.bypassSizeLimit = true;
-  let maxSize = MAX_TAXII_PAGINATION;
-  if (limit) {
-    const paramLimit = parseInt(limit, 10);
-    maxSize = paramLimit > MAX_TAXII_PAGINATION ? MAX_TAXII_PAGINATION : paramLimit;
-  }
-  options.first = maxSize;
+  options.first = taxiiPageSize(limit);
   if (type) options.types = type.split(',');
   if (id) options.ids = id.split(',');
   const currentIndex = collection.include_inferences ? READ_STIX_DATA_WITH_INFERRED : READ_STIX_INDICES;
   return elPaginate(context, user, currentIndex, options) as Promise<BasicConnection<BasicStoreBase>>;
 };
-export const restCollectionStix = async (context: AuthContext, user: AuthUser, collection: BasicStoreEntity & Record<string, any>, args: Record<string, any>) => {
+// One page of a collection, with the first and the last of its selected objects. With SSTIX
+// switched on the page also carries what its objects need (modules/sstix/sstix-taxii-page.ts):
+// it can then hold added objects after the selected ones, and fewer selected objects than
+// the query returned, so "more" and "next" follow the last selected object that is served.
+// A collection the platform reads as an internal user (a public one without a user) keeps
+// the platform's own page.
+export const restCollectionStixPage = async (context: AuthContext, user: AuthUser, collection: BasicStoreEntity & Record<string, any>, args: Record<string, any>) => {
   const { edges, pageInfo } = await collectionQuery(context, user, collection, args);
   const edgeIds = edges.map((e: any) => e.node.internal_id);
-  let instances = await stixLoadByIds(context, user, edgeIds);
+  const plan = isFeatureEnabled(SSTIX_FEATURE_FLAG) ? sstixTaxiiPagePlan(user, collection) : undefined;
+  const definitionsSent = sstixTaxiiCursorHasDefinitions(args.next);
+  const page = plan?.compose
+    ? await composeSstixTaxiiPage(context, user, edgeIds, {
+        limit: taxiiPageSize(args.limit),
+        additions: !args.match?.id && !args.match?.type,
+        references: plan.references,
+        definitions: !definitionsSent,
+      })
+    : undefined;
+  const served = page ? page.served : edges.length;
+  let instances: any[] = page ? page.objects : await stixLoadByIds(context, user, edgeIds);
   if (collection.score_to_confidence === true) {
     instances = instances.map((i: any) => {
       if (i.type === 'indicator') {
@@ -183,10 +207,17 @@ export const restCollectionStix = async (context: AuthContext, user: AuthUser, c
     });
   }
   return {
-    more: pageInfo.hasNextPage,
-    next: R.last(edges)?.cursor || '',
-    objects: instances,
+    envelope: {
+      more: pageInfo.hasNextPage || served < edges.length,
+      next: page ? sstixTaxiiCursorWithDefinitions(edges[served - 1]?.cursor || '', definitionsSent || page.definitionsSent) : edges[served - 1]?.cursor || '',
+      objects: instances,
+    },
+    first: page ? page.first : R.head(instances),
+    last: page ? page.last : R.last(instances),
   };
+};
+export const restCollectionStix = async (context: AuthContext, user: AuthUser, collection: BasicStoreEntity & Record<string, any>, args: Record<string, any>) => {
+  return (await restCollectionStixPage(context, user, collection, args)).envelope;
 };
 export const restCollectionManifest = async (context: AuthContext, user: AuthUser, collection: BasicStoreEntity & Record<string, any>, args: Record<string, any>) => {
   const { edges, pageInfo } = await collectionQuery(context, user, collection, args);

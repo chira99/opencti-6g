@@ -50,6 +50,7 @@ unresolved binding record and the check on the ends of `sstix-same-alarm-episode
 | `sstix-event.ts` | The object of a create or update event: an object with SSTIX content gets the loader's reference map (or, by a setting, is read back after the write), so a live event has the form of an export |
 | `sstix-links.ts` | The links of a Note whose objects are stored after it: the cache of waiting entries in Redis, the search of the Notes that list an object, the link by the platform's own function, the batches, and the query `sstixWaitingLinks` |
 | `sstix-bundle-domain.ts` | The function behind the query `sstixExchangeBundle` |
+| `sstix-taxii-page.ts` | One page of a TAXII collection: the bytes of an Artifact, the marking definitions, creators and relationship ends its objects need, the Extension Definitions once per read, the limit of the request, the budget of file bytes, and what a public collection gets |
 | `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events; the internal type `SstixUnresolvedBinding` and its attributes |
 | `sstix.graphql`, `sstix-graphql.ts` | GraphQL input fields and read-only fields, added with `extend`; the type `SstixObservation` and its mutation; the query `sstixExchangeBundle`; the type `SstixUnresolvedBinding`, its list query and its delete mutation |
 
@@ -344,8 +345,9 @@ unless a line says otherwise. An export never changes what is stored.
   are tried. The cap is `sstix:artifact_payload_max_bytes` (environment
   `SSTIX__ARTIFACT_PAYLOAD_MAX_BYTES`), 5 MiB by default. An Artifact above the cap, or
   one that fails a condition, is exported as the platform exports it: without
-  `payload_bin` and without `url`, which a STIX validator rejects. No other output
-  (`stix`, `toStix`, events, streams) carries the bytes.
+  `payload_bin` and without `url`, which a STIX validator rejects. A TAXII page carries
+  the bytes as well (see A TAXII page). No other output (`stix`, `toStix`, events,
+  streams) carries them.
 - **Exchange bundle.** `sstixExchangeBundle(ids: [String!]!): String`, with the capability
   `KNOWLEDGE` and the flag `SSTIX`, in `sstix-bundle-domain.ts`. It returns a STIX 2.1
   bundle as JSON text: the objects the user may see, in the order asked for. An ID may be
@@ -495,6 +497,121 @@ depend on who imported the Note or the object. What a user sees of the link foll
 platform's rules. The update event of the Note is built with the rights of the system user:
 next to an event built with the rights of its writer and one built with the rights of its
 reader, this is a third case that the withholding of content has to hold for.
+
+## A TAXII page
+
+Stage 1b, step 3. With the flag on, a page of a TAXII collection is composed in
+`sstix-taxii-page.ts`, called from `restCollectionStixPage` in
+`modules/dataSharing/taxiiCollection-domain.ts`. With the flag off the page is the
+platform's own.
+
+The platform puts on a page the objects the collection selects and nothing else. Measured
+between two instances before this step: every Artifact arrived without its bytes, a
+marking definition named only inside SSTIX content did not arrive, and after a reversed
+arrival a relationship whose ends came a page later was refused for good and a Note lost
+its creator. A page now also carries what its objects need:
+
+| Added | When |
+| --- | --- |
+| `payload_bin` of an Artifact | The conditions of the exchange bundle hold (see Export); the bytes are inside the object, so this is no extra object |
+| A marking definition | An object on the page names it, in `object_marking_refs` or, for an object with SSTIX content, anywhere inside it. Only a marking definition the requesting user may see |
+| The creator of an object; the two ends of a relationship; `sighting_of_ref` and `where_sighted_refs` of a sighting | On a collection that needs a login, unless `sstix:taxii_page_references` is `false`. On a public collection only when `sstix:taxii_page_public_references` is `true` as well |
+| The Identity of the SSTIX definitions and the three Extension Definitions | Once per read, on the first page of the read that carries SSTIX content. As the package ships them, unless an object with the same ID is on the page |
+
+The second and third rows apply to an added object as well (at most four rounds). The
+objects a Note lists are not added: a receiver with this module links them when they
+arrive (Links second).
+
+**Whose rights.** Every stored object that is added is loaded with the rights of the
+requesting user, and a marking definition is added only when it is among that user's
+allowed markings. Which user that is depends on the collection (`sstixTaxiiPagePlan`):
+
+| Collection | Requesting user | What is added |
+| --- | --- | --- |
+| Needs a login | The user of the request | Everything in the table above |
+| Public, with a user configured | That user, for every request | The bytes, marking definitions and the SSTIX definitions. Creators and relationship ends only with `sstix:taxii_page_public_references` (environment `SSTIX__TAXII_PAGE_PUBLIC_REFERENCES`), off by default |
+| Public, without a user | The platform's system user, who may see everything | Nothing. The page is the platform's own: no added object and no bytes. The platform logs `[SSTIX] A TAXII collection without a user is read as an internal user` |
+
+**Order.** The selected objects come first, in the order of the collection. The added
+objects follow: the definitions, then marking definitions, then the others with what they
+need ahead of them. A receiver that takes a page strictly in order meets an object before
+the marking definition or creator it names; this module's own receiver does not depend
+on the order of a page.
+
+**The limit.** A response never holds more objects than the request allows (`limit`, and
+the platform's own maximum of 500). As many selected objects are served as fit together
+with what they need; `more` is then true and `next` names the last selected object that
+was served, so the next request goes on after it. An object can therefore be sent on more
+than one page: as an added object, and later as a selected one.
+
+**The definitions, once per read.** A read is a chain of requests, each made with the
+`next` of the answer before it; a request without `next` starts a new read. When the
+definitions have been sent, the `next` of that page and of every later page of the read
+carries a mark behind the platform's cursor (`~sstix-definitions`), and
+`collectionQuery` takes it off before the cursor is used. `next` is an opaque value to a
+TAXII client, which returns it unchanged. A page that carries SSTIX content ends before
+the object that would bring the definitions past the limit, so the next page starts with
+that object. When the definitions do not fit together with the first object of a page,
+the limit of the request wins: the page is filled without them, the platform logs
+`[SSTIX] A TAXII page cannot hold the SSTIX definitions; they wait for a later page of
+the read`, and the next page tries again. With a limit below 5 they are never sent.
+
+**The budget of file bytes.** `sstix:taxii_page_file_bytes` (environment
+`SSTIX__TAXII_PAGE_FILE_BYTES`), 16 MiB by default, counts the files that become
+`payload_bin` on one page. The size is asked from the file store before any byte is read,
+and the page is cut before the object that would pass the budget. A file above
+`sstix:artifact_payload_max_bytes` is not read and counts nothing; its Artifact is served
+without bytes, as in an exchange bundle.
+
+**The first selected object is always served**, so paging advances. When it does not fit
+together with what it needs (a limit below what one object needs, or one file above the
+budget), it is served with what fits: marking definitions first, then the other added
+objects. The platform logs `[SSTIX] A TAXII page cannot hold an object with all it
+needs` with the ID and the number left out.
+
+**The two date headers.** `X-TAXII-Date-Added-First` and `X-TAXII-Date-Added-Last` are
+those of the first and the last selected object (`http/httpTaxii.js`). A receiver
+continues from the second one, so an added object, which can be much older, must not
+set it.
+
+**A request that names what it wants** (`match[id]`, `match[type]`, and the two routes
+for one object) gets the selected objects and nothing added. An Artifact still gets its
+bytes. The manifest is unchanged: it lists the selected objects.
+
+**Known changes to the platform's behaviour.**
+
+- With the flag on, a TAXII page of any collection, with or without SSTIX data, can hold
+  objects the collection does not select. On a collection that needs a login these are
+  marking definitions, creators and relationship ends, within the rights of the user and
+  outside the collection's filter. On a public collection they are marking definitions
+  and the SSTIX definitions only.
+- `next` can carry the mark described above.
+- Not changed, and stock behaviour: a public collection without a user is read with the
+  system's rights, so its selected objects include relationships and sightings that name
+  objects by ID which a restricted user could not see. An administrator can remove the
+  user of a public collection through the API. This is worth reporting upstream.
+
+**Known limits.**
+
+- A page is larger and an object can be sent more than once. A page of relationships
+  whose ends are elsewhere serves about a third of the relationships the limit names.
+- With a limit below what one object needs, the object is served without part of it.
+- A receiver of a public collection gets no creators and no relationship ends with the
+  objects that name them. When those arrive on a later page, or never, it loses the
+  relationship or the creator as on the stock platform.
+- The receiver is unchanged. A receiver that cannot store a marking definition (its
+  importing user may not create one) still stores the object without the marking after
+  the worker's retries.
+- A marking definition the requesting user may not see is not sent, and nothing on the
+  page says so. Withholding the object that names it is the work of the restricted-reader
+  step.
+- **Named exception: the order of `object_marking_refs`.** A receiver can hold the same
+  marking definitions of an object in another order than the sender, over TAXII and over
+  the synchronizer; this is the stock platform's behaviour. The order carries no meaning:
+  STIX 2.1 defines no significance for the position of an entry in this list, every
+  listed marking applies, and the list is in no computed ID (not in an SSTIX ID, not in
+  the platform's standard ID, not in the ID contributing properties of a STIX observable).
+  A comparison of two exports has to treat the list as a set.
 
 ## Edits and merges
 
