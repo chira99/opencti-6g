@@ -21,9 +21,10 @@ import { e02PayloadOf, loadSstixFixture, noteInputOf, type StixLikeObject } from
 // Stage 1b, step 2: one form on the wire. The SSTIX content of the object of a create or
 // update event has the form of an export: references as the current ID of their target,
 // and the links of a Note split into the producer's list and the links added on the
-// platform. By default the object held in memory gets the loader's reference map; with the
-// setting "loaded" the object is read back after the write. Most tests below use "loaded",
-// the last group covers the default.
+// platform. The object held in memory gets the loader's reference map, or the object is read
+// back after the write. By default a create event uses the map and an update event is read
+// back; the setting names one way for both ("attached", "loaded"). Most tests below use
+// "loaded", the last two groups cover "attached" and the default.
 
 // The flag and the setting are read from the configuration. The tests switch them here.
 const flag = vi.hoisted(() => ({ enabled: true }));
@@ -326,7 +327,7 @@ describe('SSTIX event: a changed object', () => {
   });
 });
 
-describe('SSTIX event: the default, the reference map without the load', () => {
+describe('SSTIX event: the reference map without the load (the setting "attached", and the default for a create event)', () => {
   it('should give the same references and the same split with one lookup and no load', async () => {
     const note = noteInMemory([ADDED, ...[...listed].reverse()]);
     storeTargetsOf(note);
@@ -346,7 +347,7 @@ describe('SSTIX event: the default, the reference map without the load', () => {
   });
 
   it('should build the event of a link to a listed object from the map, although both forms resolve the same list', async () => {
-    settings.form = undefined;
+    settings.form = 'attached';
     const before = noteInMemory(listed.slice(0, -1));
     const after = noteInMemory(listed);
     storeTargetsOf(before);
@@ -364,18 +365,20 @@ describe('SSTIX event: the default, the reference map without the load', () => {
     expect(await exported(after)).toEqual(await exported(before));
   });
 
-  it('should treat any value other than "loaded" as the default', async () => {
+  it('should not read a created object back with "attached", with no value and with an unknown value', async () => {
     const note = noteInMemory(listed);
     storeTargetsOf(note);
     write(note);
     settings.form = 'attached';
+    await createEventOf(note);
+    settings.form = undefined;
     await createEventOf(note);
     settings.form = 'something else';
     await createEventOf(note);
     expect(database.loads).toEqual([]);
   });
 
-  it('should carry the time held in memory when a link is added, and not name it in the patch', async () => {
+  it('should carry the time held in memory when a link is added with "attached", and not name it in the patch', async () => {
     // The write path holds the object of a label or link change with the updated_at it had
     // before; the stored time is set by the search engine. Stock events do the same.
     const before = noteInMemory(listed);
@@ -383,7 +386,7 @@ describe('SSTIX event: the default, the reference map without the load', () => {
     const stored = noteInMemory([...listed, ADDED], { updated_at: LATER });
     storeTargetsOf(before);
     write(stored);
-    settings.form = undefined;
+    settings.form = 'attached';
     const event = await updateEventOf(before, after);
     expect(database.loads).toEqual([]);
     expect(event.data.object_refs).toEqual([...listed, ADDED]);
@@ -393,5 +396,59 @@ describe('SSTIX event: the default, the reference map without the load', () => {
     settings.form = 'loaded';
     const loaded = await updateEventOf(before, after);
     expect(pathsOf(loaded)).toContain(`/extensions/${STIX_EXT_OCTI}/updated_at`);
+  });
+});
+
+// Stage 1b, step 4: the default reads an update event back, so that it carries the stored time
+describe('SSTIX event: the default, the map for a create event and the stored object for an update event', () => {
+  it('should read the object of an update event back once, and carry the stored time in the event and its patch', async () => {
+    const before = noteInMemory(listed);
+    const after = noteInMemory([...listed, ADDED]);
+    const stored = noteInMemory([...listed, ADDED], { updated_at: LATER });
+    storeTargetsOf(before);
+    write(stored);
+    settings.form = undefined;
+    const event = await updateEventOf(before, after);
+    expect(database.loads).toEqual([after.internal_id]);
+    expect(event.data.object_refs).toEqual([...listed, ADDED]);
+    expect(event.data.extensions[STIX_EXT_OCTI][SSTIX_PLATFORM_REFS_KEY]).toEqual([ADDED]);
+    expect(event.data.extensions[STIX_EXT_OCTI].updated_at).toEqual(exportOf(stored).extensions[STIX_EXT_OCTI].updated_at);
+    expect(event.data.extensions[STIX_EXT_OCTI].updated_at).not.toEqual(exportOf(before).extensions[STIX_EXT_OCTI].updated_at);
+    expect(pathsOf(event)).toContain(`/extensions/${STIX_EXT_OCTI}/updated_at`);
+  });
+
+  it('should give a create event and an update event the same form of the SSTIX content', async () => {
+    const note = noteInMemory([ADDED, ...[...listed].reverse()]);
+    storeTargetsOf(note);
+    write(note);
+    settings.form = undefined;
+    const created = await createEventOf(note);
+    expect(database.loads).toEqual([]);
+    const updated = await updateEventOf(noteInMemory(listed), note);
+    expect(database.loads).toEqual([note.internal_id]);
+    expect(updated.data.object_refs).toEqual(created.data.object_refs);
+    expect(updated.data.extensions[STIX_EXT_SSTIX_E01]).toEqual(created.data.extensions[STIX_EXT_SSTIX_E01]);
+    expect(updated.data.extensions[STIX_EXT_OCTI][SSTIX_PLATFORM_REFS_KEY]).toEqual(created.data.extensions[STIX_EXT_OCTI][SSTIX_PLATFORM_REFS_KEY]);
+  });
+
+  it('should treat an unknown value as the default', async () => {
+    const before = noteInMemory(listed);
+    const after = noteInMemory([...listed, ADDED]);
+    storeTargetsOf(before);
+    write(after);
+    settings.form = 'something else';
+    await updateEventOf(before, after);
+    expect(database.loads).toEqual([after.internal_id]);
+  });
+
+  it('should send the update event in the form held in memory when the load fails, and not fail the write', async () => {
+    const before = noteInMemory(listed);
+    const after = noteInMemory([...listed, ADDED]);
+    storeTargetsOf(before);
+    write(after);
+    database.fail = true;
+    settings.form = undefined;
+    const event = await updateEventOf(before, after);
+    expect(event.data.object_refs).toContain(ADDED);
   });
 });

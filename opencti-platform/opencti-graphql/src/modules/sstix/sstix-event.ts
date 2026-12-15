@@ -29,16 +29,28 @@ import { getSstixExportData, setSstixExportData } from './sstix-references';
 
 const PAYLOAD_ATTRIBUTES = [SSTIX_E01_ATTRIBUTE, SSTIX_E02_ATTRIBUTE, SSTIX_E03_ATTRIBUTE];
 
-// "attached" (default): the instance in memory is kept and gets the loader's reference map
-// only, one lookup and no load. The rest of the object is what the write held in memory, as
-// in every other event of the platform. For a label or a link that is added or removed the
-// write holds the object with the updated_at it had before, so the event carries that time
-// and its patch does not name it; the stored time is set by the search engine.
-// "loaded": the object is read back after the write, one load more for each such event. The
-// same references and the same split of a Note's links, and the stored updated_at.
+// Two ways to give the object of an event the form of an export.
+// With the map: the instance in memory is kept and gets the loader's reference map only, one
+// lookup and no load. The rest of the object is what the write held in memory, as in every
+// other event of the platform. For a label or a link that is added or removed the write
+// holds the object with the updated_at it had before, so such an event would carry that
+// time, and a platform that follows drops an update that looks older than its own last
+// change of the field.
+// Read back: the object is read after the write, one load more for the event. The same
+// references and the same split of a Note's links, and the stored updated_at.
+// The default uses the map for a create event, where the object in memory is the stored one,
+// and reads back for an update event, so that every update event carries the stored time.
+// The setting names one way for both kinds of event: "attached" or "loaded".
 const SSTIX_LIVE_EVENT_FORM_CONF = 'sstix:live_event_form';
 const FORM_LOADED = 'loaded';
-const liveEventFormIsLoaded = (): boolean => nconf.get(SSTIX_LIVE_EVENT_FORM_CONF) === FORM_LOADED;
+const FORM_ATTACHED = 'attached';
+const readsBack = (update: boolean): boolean => {
+  const form = nconf.get(SSTIX_LIVE_EVENT_FORM_CONF);
+  if (form === FORM_LOADED) {
+    return true;
+  }
+  return form === FORM_ATTACHED ? false : update;
+};
 
 const carriesSstixContent = (instance: StoreObject): boolean => {
   return PAYLOAD_ATTRIBUTES.some((attribute) => hasValue((instance as unknown as Record<string, unknown>)[attribute]));
@@ -60,8 +72,8 @@ const withReferenceMap = async <T extends StoreObject>(context: AuthContext, use
 };
 
 // The instance of the event: with the reference map, or read back after the write
-const writtenForm = async <T extends StoreObject>(context: AuthContext, user: AuthUser, instance: T): Promise<T> => {
-  if (liveEventFormIsLoaded()) {
+const writtenForm = async <T extends StoreObject>(context: AuthContext, user: AuthUser, instance: T, update: boolean): Promise<T> => {
+  if (readsBack(update)) {
     // Imported here: the write path imports the event functions, which import this file
     const { storeLoadByIdWithRefs } = await import('../../database/middleware');
     const loaded = await storeLoadByIdWithRefs<T>(context, user, instance.internal_id, { type: instance.entity_type });
@@ -113,7 +125,7 @@ export const buildSstixCreateEvent = async <E>(
   }
   let written: StoreObject;
   try {
-    written = await writtenForm(context, user, instance);
+    written = await writtenForm(context, user, instance, false);
   } catch (err) {
     // The write has happened: the event is sent in the form it had before, not lost
     fallback('[SSTIX] The created object could not be prepared for its event; the event carries the form held in memory', instance, err);
@@ -140,7 +152,7 @@ export const buildSstixUpdateEvent = async <E>(
   let before: StoreObject;
   let after: StoreObject;
   try {
-    [before, after] = await Promise.all([withReferenceMap(context, user, previous), writtenForm(context, user, instance)]);
+    [before, after] = await Promise.all([withReferenceMap(context, user, previous), writtenForm(context, user, instance, true)]);
     before = beforeAddedLinks(before, previous, instance);
   } catch (err) {
     fallback('[SSTIX] The changed object could not be prepared for its event; the event carries the form held in memory', instance, err);

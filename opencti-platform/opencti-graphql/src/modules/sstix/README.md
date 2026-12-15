@@ -47,7 +47,7 @@ unresolved binding record and the check on the ends of `sstix-same-alarm-episode
 | `sstix-export.ts` | What the STIX converter emits for SSTIX: the entries for `extensions`, the exported form of an observation, `object_refs` of a note and the list of the links added on the platform, the producer's time, the form of a marking definition, and the exchange bundle. No database access |
 | `sstix-references.ts` | References inside a payload: how one is recognised, collected and replaced, and the data the loader attaches to a loaded object for the converter |
 | `sstix-loader.ts` | The one function the platform's loader calls: looks up the targets of the references and, when asked, reads the bytes of an Artifact |
-| `sstix-event.ts` | The object of a create or update event: an object with SSTIX content gets the loader's reference map (or, by a setting, is read back after the write), so a live event has the form of an export |
+| `sstix-event.ts` | The object of a create or update event: a created object with SSTIX content gets the loader's reference map and a changed one is read back after the write (a setting names one way for both), so a live event has the form of an export and an update event carries the stored time |
 | `sstix-links.ts` | The links of a Note whose objects are stored after it: the cache of waiting entries in Redis, the search of the Notes that list an object, the link by the platform's own function, the batches, and the query `sstixWaitingLinks`. Also the removal of the link of an entry that a newer version of a Note drops |
 | `sstix-bundle-domain.ts` | The function behind the query `sstixExchangeBundle` |
 | `sstix-taxii-page.ts` | One page of a TAXII collection: the bytes of an Artifact, the marking definitions, creators and relationship ends its objects need, the Extension Definitions once per read, the limit of the request, the budget of file bytes, and what a public collection gets |
@@ -299,14 +299,20 @@ unless a line says otherwise. An export never changes what is stored.
   create or update of an object with SSTIX content, and nothing for any other event.
   When the lookup fails, or the two forms show no difference for an update, the event is
   sent in the form held in memory and a warning is logged: the write is never failed by
-  this. The setting `sstix:live_event_form` with the value `loaded` reads the object back
-  after the write instead (one load more for each such event); any other value, and no
-  value, is the default. **Named exception of the default:** when a label or a link is
-  added or removed, the write holds the object with the `updated_at` it had before, so
-  the event carries that time and its patch does not name `updated_at`; the stored time
-  is set by the search engine and is not returned to the write. Stock OpenCTI sends the
-  same, and the content a receiver ends with is equal either way (measured). With
-  `loaded` the event carries the stored time.
+  this.
+  **An update event is read back.** For an update the object is read after the write
+  instead of taking the one held in memory: one load more, measured as about 19 ms on a
+  label update of 115 ms (15 December 2026), and nothing on an import of new objects,
+  which writes create events. The reason: when a label or a link is added or removed,
+  the write holds the object with the `updated_at` it had before; the stored time is set
+  by the search engine and is not returned to the write. An event built from the object
+  in memory carries the old time, and a platform that follows drops an update that looks
+  older than its own last change of the field (see Receiving from another platform).
+  Read back, every update event of an object with SSTIX content carries the stored time.
+  The setting `sstix:live_event_form` names one way for both kinds of event: `attached`
+  (the map only, also for an update: the form before 15 December 2026, with the old time
+  on a label or link change, as stock OpenCTI sends it) or `loaded` (read back, also for
+  a create). Any other value, and no value, is the default.
   Limits: the map is resolved with the rights of the user who wrote, and an event that is
   read again later is built with the rights of its reader; a reference inside the payload whose
   target is not stored yet is sent as it is stored, with the ID its producer gave, and a
@@ -770,23 +776,25 @@ on the platform. The line carries `object_id`, and `work_id` or `code` where the
   and has no prefix. Between two platforms of the same version it does not occur, because
   the sender's export is valid.
 
-### Known limit of the platform: the first change after an edit on the receiver
+### An edit on the receiver and the next change from the sender
 
-After an analyst on B changed the labels or the links of a shared object, the next label
-or link that is added on A to the same object does not arrive on B; the change after it
-brings it along. Measured in both modes of a synchronizer, with the default form of a
-live event.
+Measured on 15 December 2026 on two instances, the synchronizer in its default mode.
 
-- **Why (by reading).** The platform drops an incoming update of a field when the
-  receiver's own last change of that field is later than the time of the event
-  (`isOutdatedUpdate` in `upsert-utils.js`). The time of a live event is the object's
-  `updated_at`, and for a label or link change that is the time before the change. So
-  A's event looks older than B's edit although it happened after it. B logs `Discarding
-  outdated attribute update mutation`.
-- **With `sstix:live_event_form` set to `loaded` on A** the object is read back after the
-  write, its event carries the new time, and the label arrives at once (measured). The
-  cost of that form is under "Events" in Export.
-- A change of a description is not affected: its event carries the new time.
+- **A label or a link added on B survives.** After an analyst on B added a label and a
+  link to a shared Note, later labels from A arrive and B's own label and link stay.
+- **The first change after an edit on the receiver arrives.** The platform drops an
+  incoming update of a field when the receiver's own last change of that field is later
+  than the time of the event (`isOutdatedUpdate` in `upsert-utils.js`). An update event
+  of an object with SSTIX content carries the stored time (see "Events" in Export), so
+  A's change is not older than B's edit. With `sstix:live_event_form` set to `attached`
+  on A the event of a label or link change carries the time before the change: the first
+  label from A after B's edit is then dropped on B (`Discarding outdated attribute update
+  mutation` in B's log) and arrives with the change after it. By reading, the same holds
+  for an object without SSTIX content, whose events are the stock ones.
+- **Known limit: a field with one value.** For a field that holds one value, such as a
+  description, A's value replaces B's own at A's next event of that object, also when
+  A did not change that field: every event carries the whole object, and the platform
+  takes the value of the newer event. B's own text is not kept anywhere.
 
 ## Edits and merges
 
