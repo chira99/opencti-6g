@@ -1,5 +1,5 @@
-import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
-import { error } from '../../config/errors';
+import nconf, { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { error, MissingReferenceError } from '../../config/errors';
 import { INPUT_CREATED_BY, INPUT_OBJECTS } from '../../schema/general';
 import { schemaRelationsRefDefinition } from '../../schema/schema-relationsRef';
 import { ENTITY_TYPE_CONTAINER_NOTE } from '../../schema/stixDomainObject';
@@ -19,7 +19,8 @@ import {
 //   assertSstixEditAllowed         - an update of an object (updateAttributeMetaResolved)
 //   assertSstixLinkDeletionAllowed - a link deleted by its own ID (internalDeleteElementById)
 //   assertSstixMergeAllowed        - a merge of objects (mergeEntities)
-// All three do nothing with the SSTIX flag off.
+//   assertSstixMarkingsResolved    - the references of an input, once they are looked up (inputResolveRefs)
+// All four do nothing with the SSTIX flag off.
 //
 // Why. A Note with an E01 payload is a record of what its producer said: its text, the
 // objects it lists and its producer go into its SSTIX ID, and an export gives the
@@ -161,4 +162,31 @@ export const assertSstixMergeAllowed = (targetId: string, instances: StoredObjec
     + 'into another object: the payload, the SSTIX ID and the list of the producer would be taken apart. '
     + 'Merging an object without SSTIX content into the SSTIX object is allowed. Nothing was merged.';
   throw error(SSTIX_MERGE_NOT_ALLOWED, message, { http_status: 400, genre: 'BUSINESS', target: targetId, sources: refused });
+};
+
+// ---------------------------------------------------------------- unresolved marking definitions
+
+// What happens to an input that names a marking definition the platform cannot resolve for
+// the writing user: it is not stored, or the user may not see it.
+//   accept (not set)  the platform's own rule: the worker's first attempts are refused, a
+//                     later one is accepted and the object is stored WITHOUT the marking;
+//                     a write that is not the worker's is accepted at once.
+//   refuse            every attempt is refused with the platform's missing-reference error,
+//                     which names the marking definitions. The worker gives up after its
+//                     retries and writes the error into the importing work. The object is
+//                     not stored, so it is never less restricted here than at its source.
+const SSTIX_UNRESOLVED_MARKING_CONF = 'sstix:unresolved_marking';
+export const SSTIX_UNRESOLVED_MARKING_REFUSE = 'refuse';
+
+export const assertSstixMarkingsResolved = (unresolvedMarkingIds: string[], input: Record<string, unknown>): void => {
+  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG) || unresolvedMarkingIds.length === 0 || nconf.get(SSTIX_UNRESOLVED_MARKING_CONF) !== SSTIX_UNRESOLVED_MARKING_REFUSE) {
+    return;
+  }
+  throw MissingReferenceError({
+    reason: 'A marking definition of the object cannot be resolved; the object is not stored without it',
+    unresolvedIds: unresolvedMarkingIds,
+    doc_code: 'ELEMENT_NOT_FOUND',
+    standard_id: input.standard_id,
+    stix_id: input.stix_id,
+  });
 };

@@ -37,7 +37,7 @@ unresolved binding record and the check on the ends of `sstix-same-alarm-episode
 | `sstix-same-version.ts` | The comparison "the same version after references are resolved", used when an object arrives again |
 | `sstix-binding.ts` | The unresolved binding record: what it holds, its ID, how it is written |
 | `sstix-binding-domain.ts` | The functions behind the query `sstixUnresolvedBindings` and the mutation `sstixUnresolvedBindingDelete` |
-| `sstix-guard.ts` | What the platform's own operations may not do to a stored SSTIX object: an edit, the deletion of a link, a merge |
+| `sstix-guard.ts` | What the platform's own operations may not do to a stored SSTIX object: an edit, the deletion of a link, a merge. By a setting, the refusal of an input whose marking definition cannot be resolved |
 | `sstix-note.ts` | Write path of E01 notes: creation, check against a matching stored note, upsert |
 | `sstix-observation.ts` | Write path of observations: creation, check against the stored observation, upsert |
 | `sstix-observation-domain.ts` | The function behind the mutation `sstixObservationAdd` |
@@ -65,8 +65,9 @@ nothing without SSTIX content or with the flag off:
 | `updateAttributeMetaResolved` | `assertSstixEditAllowed` | the edit guard |
 | `internalDeleteElementById` | `assertSstixLinkDeletionAllowed` | the edit guard, for a link deleted by its own ID |
 | `mergeEntities` | `assertSstixMergeAllowed` | the merge refusal |
+| `inputResolveRefs` | `assertSstixMarkingsResolved` | by a setting, the refusal of an input whose marking definition cannot be resolved (does nothing unless the setting is `refuse`) |
 
-To re-check at an upgrade to a new upstream version: each of the six calls is still in
+To re-check at an upgrade to a new upstream version: each of the seven calls is still in
 place and still runs before anything is written; and only the import path sets the
 `upsert` option that the edit guard relies on (see Edits and merges).
 
@@ -599,9 +600,10 @@ bytes. The manifest is unchanged: it lists the selected objects.
 - A receiver of a public collection gets no creators and no relationship ends with the
   objects that name them. When those arrive on a later page, or never, it loses the
   relationship or the creator as on the stock platform.
-- The receiver is unchanged. A receiver that cannot store a marking definition (its
-  importing user may not create one) still stores the object without the marking after
-  the worker's retries.
+- A page carries the marking definitions; whether the receiver stores them is the
+  receiver's matter. A receiver whose importing user may not create marking definitions
+  still stores the object without the marking after the worker's retries, unless it sets
+  `sstix:unresolved_marking` (see A marking definition the receiver cannot resolve).
 - A marking definition the requesting user may not see is not sent, and nothing on the
   page says so. Withholding the object that names it is the work of the restricted-reader
   step.
@@ -612,6 +614,54 @@ bytes. The manifest is unchanged: it lists the selected objects.
   listed marking applies, and the list is in no computed ID (not in an SSTIX ID, not in
   the platform's standard ID, not in the ID contributing properties of a STIX observable).
   A comparison of two exports has to treat the list as a set.
+
+## A marking definition the receiver cannot resolve
+
+An incoming object can name a marking definition that the platform cannot resolve for the
+writing user: the marking definition is not stored, or the user may not see it. The stock
+platform refuses a worker's first attempts and then stores the object **without the
+marking**; a write that is not a worker's is accepted at once (`inputResolveRefs` in
+`middleware.ts`). The object is then less restricted here than at its source.
+
+**For no object to be less restricted on a receiver, the receiver's importing user needs
+the right to create marking definitions** (the capability `SETTINGS_SETMARKINGS`), and
+it has to be allowed the marking definitions that are already stored. The marking
+definitions arrive with the data (a TAXII page of this module carries them, see A TAXII
+page) and such a user stores them before the objects that name them. Measured on
+`rrc-storm` with three objects that carry a statement marking and TLP:GREEN, over TAXII
+and over the synchronizer: with an administrator as the importing user 0 objects are
+less restricted on the receiver; with a user that has every other capability but not
+this one, the three objects are stored with one of their two markings.
+
+**The setting `sstix:unresolved_marking`** (environment `SSTIX__UNRESOLVED_MARKING`) is
+for a receiver that cannot give its importing user that right. It is not set by default,
+and then nothing changes. With the value `refuse` and the SSTIX flag on, an input that
+names a marking definition which cannot be resolved is refused on every attempt, with the
+platform's missing-reference error that names the marking definitions
+(`assertSstixMarkingsResolved` in `sstix-guard.ts`, one call in `inputResolveRefs`). A
+worker gives up after its retries and writes the error into the importing work; the
+synchronizer has no work, so there the refusal is in the logs only. Measured on the same
+data: 0 objects less restricted, and the three objects are not stored.
+
+**What `refuse` costs.**
+
+- **The refused objects are absent** on the receiver (74 of 77 objects in the measured
+  case).
+- **Notes that list them point at nothing.** Refusing an object does not refuse what
+  refers to it: a Note keeps the entries of `object_refs` that name the absent objects
+  (5 Notes in the measured case), and so does any other reference by ID. A relationship
+  with a refused end is refused in turn by the platform's own rule.
+- **The receiver's export is invalid until the data is ingested again**, by a user who
+  may create the marking definitions or after the marking definitions are stored (23
+  validator errors in the measured case, all references to the three absent objects).
+- **`refuse` acts on every object type and every caller.** It is not limited to objects
+  with SSTIX content or to imports: an API call that names an unknown marking is refused
+  too, where the stock platform stores the object without the marking. One integration
+  test of the platform relies on that stock behaviour and fails in its set-up with
+  `refuse` (`taxii-filtering-test.js` creates a City with a marking that does not exist).
+- By reading, not measured: a default marking of an entity setting that cannot be
+  resolved is refused as well. The stock rule leaves default values out of its own
+  refusal; this setting does not.
 
 ## Edits and merges
 

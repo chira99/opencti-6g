@@ -217,7 +217,7 @@ import { telemetry } from '../config/tracing';
 import { cleanMarkings, handleMarkingOperations } from '../utils/markingDefinition-utils';
 import { buildUpdatePatchForUpsert, generateInputsForUpsert } from '../utils/upsert-utils';
 import { prepareSstixCreateInput, resolveSstixMatches } from '../modules/sstix/sstix-carrier';
-import { assertSstixEditAllowed, assertSstixLinkDeletionAllowed, assertSstixMergeAllowed } from '../modules/sstix/sstix-guard';
+import { assertSstixEditAllowed, assertSstixLinkDeletionAllowed, assertSstixMarkingsResolved, assertSstixMergeAllowed } from '../modules/sstix/sstix-guard';
 import { attachSstixExportData } from '../modules/sstix/sstix-loader';
 import { buildChanges, generateCreateMessage, generateRestoreMessage } from './data-changes';
 import { authorizedMembers, authorizedMembersActivationDate, confidence, iAliasedIds, iAttributes, modified, type RefAttribute, updatedAt } from '../schema/attribute-definition';
@@ -1204,6 +1204,8 @@ export const inputResolveRefs = async (
     if (expectedUnresolvedIds.length > 0) {
       throw MissingReferenceError({ unresolvedIds: expectedUnresolvedIds, doc_code: 'ELEMENT_NOT_FOUND', ...extendedErrors({ input }) });
     }
+    // SSTIX: by a setting, an object whose marking definition cannot be resolved is refused on every attempt (no-op otherwise)
+    assertSstixMarkingsResolved(unresolvedIds.filter((id) => (fetchingIdsMap.get(id) ?? []).some((config) => config.destKey === INPUT_MARKINGS)), input);
     // In case of missing reference NOT from or to, we reject twice before accepting
     // TODO this retry must be removed in favor of reworking the workers synchronization
     const retryNumber = user.origin?.call_retry_number;
