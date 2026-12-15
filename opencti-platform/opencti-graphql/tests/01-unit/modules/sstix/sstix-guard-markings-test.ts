@@ -1,9 +1,11 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import '../../../../src/modules/index';
-import { assertSstixMarkingsResolved } from '../../../../src/modules/sstix/sstix-guard';
+import { logApp } from '../../../../src/config/conf';
+import { assertSstixMarkingsResolved, warnSstixMarkingsNotStored } from '../../../../src/modules/sstix/sstix-guard';
 
-// Stage 1b, step 3, the receiver side (a trial): by a setting, an input whose marking
-// definition cannot be resolved is refused, and not stored without it.
+// Stage 1b, step 3, the receiver side: by a setting, an input whose marking definition
+// cannot be resolved is refused, and not stored without it. Without the setting the object
+// is stored without the marking, and one warning says so.
 
 const state = vi.hoisted(() => ({ enabled: true, values: {} as Record<string, unknown> }));
 vi.mock('../../../../src/config/conf', async (importOriginal) => {
@@ -54,5 +56,89 @@ describe('SSTIX guard: a marking definition that cannot be resolved', () => {
     state.enabled = false;
     state.values['sstix:unresolved_marking'] = 'refuse';
     expect(() => assertSstixMarkingsResolved([MARKING], input)).not.toThrow();
+  });
+});
+
+describe('SSTIX guard: the warning for an object stored without a marking definition it named', () => {
+  const OTHER = 'marking-definition--00000000-0000-4000-8000-000000000009';
+  let count = 0;
+  let warn: ReturnType<typeof vi.spyOn>;
+  const fresh = () => {
+    count += 1;
+    const id = `infrastructure--00000000-0000-4000-8000-${String(count).padStart(12, '0')}`;
+    return { incoming: { stix_id: id, name: 'an input' }, stored: { stix_id: id, standard_id: id, entity_type: 'Infrastructure', objectMarking: [] as any[] } };
+  };
+  const warnings = () => warn.mock.calls.filter(([message]: any[]) => String(message).includes('stored without a marking definition'));
+
+  beforeEach(() => {
+    warn = vi.spyOn(logApp, 'warn').mockImplementation(() => undefined as any);
+  });
+  afterEach(() => {
+    warn.mockRestore();
+  });
+
+  it('one warning names the object and the marking definition, once', () => {
+    const { incoming, stored } = fresh();
+    assertSstixMarkingsResolved([MARKING], incoming);
+    expect(warnings()).toHaveLength(0);
+    warnSstixMarkingsNotStored(stored);
+    warnSstixMarkingsNotStored(stored);
+    expect(warnings()).toHaveLength(1);
+    expect(warnings()[0][1]).toEqual({ id: stored.standard_id, stix_id: incoming.stix_id, entity_type: 'Infrastructure', marking_definitions: [MARKING] });
+  });
+  it('a worker\'s refused attempts and the second look-up of the same write give one warning', () => {
+    const { incoming, stored } = fresh();
+    assertSstixMarkingsResolved([MARKING], incoming);
+    assertSstixMarkingsResolved([MARKING], incoming);
+    assertSstixMarkingsResolved([MARKING], incoming);
+    // The second look-up of a new object carries its resolved form, which names no unresolved marking any more
+    assertSstixMarkingsResolved([], { ...incoming, _index: 'opencti_stix_domain_objects', objectMarking: [] });
+    warnSstixMarkingsNotStored(stored);
+    expect(warnings()).toHaveLength(1);
+  });
+  it('no warning when a later attempt resolves the marking definition', () => {
+    const { incoming, stored } = fresh();
+    assertSstixMarkingsResolved([MARKING], incoming);
+    assertSstixMarkingsResolved([], incoming);
+    warnSstixMarkingsNotStored({ ...stored, objectMarking: [{ internal_id: 'internal', standard_id: MARKING }] });
+    expect(warnings()).toHaveLength(0);
+  });
+  it('only the marking definitions the stored object lacks are named', () => {
+    const { incoming, stored } = fresh();
+    assertSstixMarkingsResolved([MARKING, OTHER], incoming);
+    warnSstixMarkingsNotStored({ ...stored, objectMarking: [{ internal_id: 'internal', standard_id: 'marking-definition--x', x_opencti_stix_ids: [OTHER] }] });
+    expect(warnings()).toHaveLength(1);
+    expect(warnings()[0][1].marking_definitions).toEqual([MARKING]);
+  });
+  it('the stored object is found by another of its IDs', () => {
+    const { incoming, stored } = fresh();
+    assertSstixMarkingsResolved([MARKING], incoming);
+    warnSstixMarkingsNotStored({ standard_id: 'infrastructure--other', x_opencti_stix_ids: [incoming.stix_id], entity_type: stored.entity_type });
+    expect(warnings()).toHaveLength(1);
+  });
+  it('no warning for an object whose input named no unresolved marking, or without a STIX ID', () => {
+    const { incoming, stored } = fresh();
+    assertSstixMarkingsResolved([], incoming);
+    warnSstixMarkingsNotStored(stored);
+    assertSstixMarkingsResolved([MARKING], { name: 'a write without a STIX ID' });
+    warnSstixMarkingsNotStored({ standard_id: 'city--x', entity_type: 'City' });
+    expect(warnings()).toHaveLength(0);
+  });
+  it('with "refuse" nothing is stored and nothing is remembered', () => {
+    const { incoming, stored } = fresh();
+    state.values['sstix:unresolved_marking'] = 'refuse';
+    expect(() => assertSstixMarkingsResolved([MARKING], incoming)).toThrow();
+    state.values = {};
+    warnSstixMarkingsNotStored(stored);
+    expect(warnings()).toHaveLength(0);
+  });
+  it('with the SSTIX flag off nothing is remembered and nothing is written', () => {
+    const { incoming, stored } = fresh();
+    state.enabled = false;
+    assertSstixMarkingsResolved([MARKING], incoming);
+    warnSstixMarkingsNotStored(stored);
+    state.enabled = true;
+    warnSstixMarkingsNotStored(stored);
+    expect(warnings()).toHaveLength(0);
   });
 });

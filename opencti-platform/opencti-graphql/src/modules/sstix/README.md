@@ -78,6 +78,7 @@ builder, and each a no-op without SSTIX content or with the flag off:
 | --- | --- | --- |
 | `storeCreateEntityEvent` | `buildSstixCreateEvent` | the object of a create event |
 | `storeUpdateEvent` | `buildSstixUpdateEvent` | the object of an update event and the patch against the form before the change |
+| `storeCreateEntityEvent`, `storeCreateRelationEvent` | `warnSstixMarkingsNotStored` | the warning for an object stored without a marking definition it named (see A marking definition the receiver cannot resolve) |
 
 To re-check at an upgrade: both calls are still in place, and both functions are still
 called after the write is finished and visible to a search.
@@ -642,6 +643,19 @@ platform's missing-reference error that names the marking definitions
 worker gives up after its retries and writes the error into the importing work; the
 synchronizer has no work, so there the refusal is in the logs only. Measured on the same
 data: 0 objects less restricted, and the three objects are not stored.
+
+**With the setting not set, the loss is written to the log.** When an object or
+relationship is stored without a marking definition its input named, the platform writes
+one warning, `[SSTIX] An object is stored without a marking definition it named`, with
+the ID and type of the object and the marking definitions it lost
+(`warnSstixMarkingsNotStored` in `sstix-guard.ts`). The look-up of the references
+remembers what it could not resolve, by the STIX ID of the input, and the warning is
+written when the object is stored, because the look-up cannot tell whether its attempt
+will be the one that stores the object. Limits: a write without a STIX ID gives no
+warning (an API call that is not an import); an incoming version of an object that is
+already stored gives none either, because an upsert sends no create event; what is
+remembered is held in the memory of one platform process, at most 5,000 inputs for a
+quarter of an hour.
 
 **What `refuse` costs.**
 

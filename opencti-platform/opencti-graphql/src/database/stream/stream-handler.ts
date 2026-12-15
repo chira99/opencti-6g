@@ -26,6 +26,7 @@ import { logApp } from '../../config/conf';
 import { getEntitiesMapFromCache } from '../cache';
 import { ENTITY_TYPE_STATUS } from '../../schema/internalObject';
 import { buildSstixCreateEvent, buildSstixUpdateEvent } from '../../modules/sstix/sstix-event';
+import { warnSstixMarkingsNotStored } from '../../modules/sstix/sstix-guard';
 import { completeSstixLinks } from '../../modules/sstix/sstix-links';
 
 const streamClient: RawStreamClient = rawRedisStreamClient;
@@ -127,6 +128,8 @@ export const storeCreateRelationEvent = async (context: AuthContext, user: AuthU
       const workflowStatus = await resolveWorkflowStatusName(context, user, instance);
       const event = buildCreateEvent(user, instance, message, workflowStatus);
       await pushToStream(context, user, event, opts);
+      // A relationship stored without a marking definition it named is reported in the log (no-op otherwise)
+      warnSstixMarkingsNotStored(instance);
       // A stored relationship is linked to the SSTIX Notes that list it (no-op otherwise)
       await completeSstixLinks(context, user, instance);
       return event;
@@ -146,6 +149,8 @@ export const storeCreateEntityEvent = async (context: AuthContext, user: AuthUse
         return buildCreateEvent(user, written, message, workflowStatus);
       });
       await pushToStream(context, user, event, opts);
+      // An object stored without a marking definition it named is reported in the log (no-op otherwise)
+      warnSstixMarkingsNotStored(instance);
       // A stored object is linked to the SSTIX Notes that list it (no-op otherwise)
       await completeSstixLinks(context, user, instance);
       return event;

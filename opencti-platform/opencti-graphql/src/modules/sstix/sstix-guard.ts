@@ -1,6 +1,7 @@
-import nconf, { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { LRUCache } from 'lru-cache';
+import nconf, { isFeatureEnabled, logApp, SSTIX_FEATURE_FLAG } from '../../config/conf';
 import { error, MissingReferenceError } from '../../config/errors';
-import { INPUT_CREATED_BY, INPUT_OBJECTS } from '../../schema/general';
+import { INPUT_CREATED_BY, INPUT_MARKINGS, INPUT_OBJECTS } from '../../schema/general';
 import { schemaRelationsRefDefinition } from '../../schema/schema-relationsRef';
 import { ENTITY_TYPE_CONTAINER_NOTE } from '../../schema/stixDomainObject';
 import { RELATION_CREATED_BY, RELATION_OBJECT } from '../../schema/stixRefRelationship';
@@ -20,7 +21,8 @@ import {
 //   assertSstixLinkDeletionAllowed - a link deleted by its own ID (internalDeleteElementById)
 //   assertSstixMergeAllowed        - a merge of objects (mergeEntities)
 //   assertSstixMarkingsResolved    - the references of an input, once they are looked up (inputResolveRefs)
-// All four do nothing with the SSTIX flag off.
+// All four do nothing with the SSTIX flag off. A fifth, warnSstixMarkingsNotStored, refuses
+// nothing: it is called after an object is stored (stream-handler.ts) and writes a warning.
 //
 // Why. A Note with an E01 payload is a record of what its producer said: its text, the
 // objects it lists and its producer go into its SSTIX ID, and an export gives the
@@ -170,7 +172,8 @@ export const assertSstixMergeAllowed = (targetId: string, instances: StoredObjec
 // the writing user: it is not stored, or the user may not see it.
 //   accept (not set)  the platform's own rule: the worker's first attempts are refused, a
 //                     later one is accepted and the object is stored WITHOUT the marking;
-//                     a write that is not the worker's is accepted at once.
+//                     a write that is not the worker's is accepted at once. When the object
+//                     is stored, one warning names it and the marking definitions it lost.
 //   refuse            every attempt is refused with the platform's missing-reference error,
 //                     which names the marking definitions. The worker gives up after its
 //                     retries and writes the error into the importing work. The object is
@@ -178,8 +181,38 @@ export const assertSstixMergeAllowed = (targetId: string, instances: StoredObjec
 const SSTIX_UNRESOLVED_MARKING_CONF = 'sstix:unresolved_marking';
 export const SSTIX_UNRESOLVED_MARKING_REFUSE = 'refuse';
 
+// The marking definitions an input named and the platform could not resolve, by the STIX ID
+// of the input, from the look-up of its references until the object is stored. The look-up
+// cannot tell whether this attempt will store the object (the platform's own rule refuses a
+// worker's first attempts after it), so the warning is written where the object is stored.
+// An entry that no stored object takes is dropped after a quarter of an hour.
+const SSTIX_UNRESOLVED_MARKINGS_KEPT = 5000;
+const SSTIX_UNRESOLVED_MARKINGS_TTL = 15 * 60 * 1000;
+const unresolvedMarkingsOfInputs = new LRUCache<string, string[]>({ max: SSTIX_UNRESOLVED_MARKINGS_KEPT, ttl: SSTIX_UNRESOLVED_MARKINGS_TTL });
+
+const rememberUnresolvedMarkings = (unresolvedMarkingIds: string[], input: Record<string, unknown>): void => {
+  // A new object is looked up a second time, after its default values, in its resolved form:
+  // that form has an index and no longer names what the first look-up could not resolve.
+  // An input without a STIX ID (a write that is not an import) cannot be followed.
+  if (input._index !== undefined || typeof input.stix_id !== 'string') {
+    return;
+  }
+  if (unresolvedMarkingIds.length > 0) {
+    unresolvedMarkingsOfInputs.set(input.stix_id, [...unresolvedMarkingIds]);
+  } else {
+    unresolvedMarkingsOfInputs.delete(input.stix_id);
+  }
+};
+
 export const assertSstixMarkingsResolved = (unresolvedMarkingIds: string[], input: Record<string, unknown>): void => {
-  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG) || unresolvedMarkingIds.length === 0 || nconf.get(SSTIX_UNRESOLVED_MARKING_CONF) !== SSTIX_UNRESOLVED_MARKING_REFUSE) {
+  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG)) {
+    return;
+  }
+  if (nconf.get(SSTIX_UNRESOLVED_MARKING_CONF) !== SSTIX_UNRESOLVED_MARKING_REFUSE) {
+    rememberUnresolvedMarkings(unresolvedMarkingIds, input);
+    return;
+  }
+  if (unresolvedMarkingIds.length === 0) {
     return;
   }
   throw MissingReferenceError({
@@ -189,4 +222,34 @@ export const assertSstixMarkingsResolved = (unresolvedMarkingIds: string[], inpu
     standard_id: input.standard_id,
     stix_id: input.stix_id,
   });
+};
+
+// Called when an object or relationship has been stored (the create events of
+// stream-handler.ts). If its input named marking definitions that could not be resolved, and
+// the stored object does not have them, one warning names the object and those marking
+// definitions. Without it the loss is silent: the object is simply less restricted here than
+// at its source. Not covered: a write without a STIX ID, and an incoming version of an
+// object that is already stored (an upsert sends no create event).
+export const warnSstixMarkingsNotStored = (instance: Record<string, any>): void => {
+  if (!isFeatureEnabled(SSTIX_FEATURE_FLAG) || unresolvedMarkingsOfInputs.size === 0) {
+    return;
+  }
+  const keys: string[] = [instance.stix_id, instance.standard_id, ...(instance.x_opencti_stix_ids ?? [])].filter((id) => typeof id === 'string');
+  const key = keys.find((id) => unresolvedMarkingsOfInputs.has(id));
+  if (key === undefined) {
+    return;
+  }
+  const named = unresolvedMarkingsOfInputs.get(key) ?? [];
+  unresolvedMarkingsOfInputs.delete(key);
+  const markings: Record<string, any>[] = Array.isArray(instance[INPUT_MARKINGS]) ? instance[INPUT_MARKINGS] : [];
+  const stored = new Set<string>(markings.flatMap((marking) => [marking.internal_id, marking.standard_id, ...(marking.x_opencti_stix_ids ?? [])]));
+  const missing = named.filter((id) => !stored.has(id));
+  if (missing.length > 0) {
+    logApp.warn('[SSTIX] An object is stored without a marking definition it named', {
+      id: instance.standard_id,
+      stix_id: key,
+      entity_type: instance.entity_type,
+      marking_definitions: missing,
+    });
+  }
 };
