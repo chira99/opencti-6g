@@ -1,6 +1,6 @@
 import { LRUCache } from 'lru-cache';
 import nconf, { isFeatureEnabled, logApp, SSTIX_FEATURE_FLAG } from '../../config/conf';
-import { error, MissingReferenceError } from '../../config/errors';
+import { MissingReferenceError } from '../../config/errors';
 import { INPUT_CREATED_BY, INPUT_MARKINGS, INPUT_OBJECTS } from '../../schema/general';
 import { schemaRelationsRefDefinition } from '../../schema/schema-relationsRef';
 import { ENTITY_TYPE_CONTAINER_NOTE } from '../../schema/stixDomainObject';
@@ -14,6 +14,7 @@ import {
   SSTIX_MERGE_NOT_ALLOWED,
   SSTIX_OBJECT_REFS_ATTRIBUTE,
 } from './sstix-names';
+import { logSstixRefusal, sstixRefusal } from './sstix-work';
 
 // What the platform's own operations may not do to a stored SSTIX object.
 // Three entry points are called from the platform's code, each before anything is written:
@@ -66,7 +67,7 @@ const isProducerListed = (note: StoredObject, target: StoredObject | undefined |
 
 const refuse = (note: StoredObject, property: string, reason: string, data: Record<string, unknown> = {}): never => {
   const message = `${SSTIX_EDIT_NOT_ALLOWED}: note ${note.standard_id} carries an SSTIX payload; ${reason} Nothing was changed.`;
-  throw error(SSTIX_EDIT_NOT_ALLOWED, message, { http_status: 400, genre: 'BUSINESS', id: note.standard_id, property, ...data });
+  throw sstixRefusal(SSTIX_EDIT_NOT_ALLOWED, note.standard_id, message, { http_status: 400, genre: 'BUSINESS', id: note.standard_id, property, ...data });
 };
 
 const refuseProducer = (note: StoredObject): never => {
@@ -163,7 +164,7 @@ export const assertSstixMergeAllowed = (targetId: string, instances: StoredObjec
   const message = `${SSTIX_MERGE_NOT_ALLOWED}: ${refused.join(', ')} ${refused.length === 1 ? 'carries' : 'carry'} SSTIX content and cannot be merged `
     + 'into another object: the payload, the SSTIX ID and the list of the producer would be taken apart. '
     + 'Merging an object without SSTIX content into the SSTIX object is allowed. Nothing was merged.';
-  throw error(SSTIX_MERGE_NOT_ALLOWED, message, { http_status: 400, genre: 'BUSINESS', target: targetId, sources: refused });
+  throw sstixRefusal(SSTIX_MERGE_NOT_ALLOWED, refused[0], message, { http_status: 400, genre: 'BUSINESS', target: targetId, sources: refused });
 };
 
 // ---------------------------------------------------------------- unresolved marking definitions
@@ -215,8 +216,10 @@ export const assertSstixMarkingsResolved = (unresolvedMarkingIds: string[], inpu
   if (unresolvedMarkingIds.length === 0) {
     return;
   }
+  const reason = 'A marking definition of the object cannot be resolved; the object is not stored without it';
+  logSstixRefusal(typeof input.stix_id === 'string' ? input.stix_id : undefined, `${reason}: ${unresolvedMarkingIds.join(', ')}`, { code: 'MISSING_REFERENCE_ERROR' });
   throw MissingReferenceError({
-    reason: 'A marking definition of the object cannot be resolved; the object is not stored without it',
+    reason,
     unresolvedIds: unresolvedMarkingIds,
     doc_code: 'ELEMENT_NOT_FOUND',
     standard_id: input.standard_id,

@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
-import { error, FunctionalError, UnsupportedError } from '../../config/errors';
+import { FunctionalError, UnsupportedError } from '../../config/errors';
 import { generateStandardId, normalizeName } from '../../schema/identifier';
 import { schemaAttributesDefinition } from '../../schema/schema-attributes';
 import { schemaRelationsRefDefinition } from '../../schema/schema-relationsRef';
@@ -38,7 +38,7 @@ import { assertNoteMatch, prepareNoteCreateInput, prepareNoteUpsertPatch } from 
 import { assertObservationMatch, prepareObservationCreateInput, prepareObservationUpsertPatch } from './sstix-observation';
 import { isSameAfterResolution, resolveSstixVersionReferences } from './sstix-same-version';
 import { assertSstixPayload } from './sstix-validation';
-import { reportSstixWorkMessage } from './sstix-work';
+import { reportSstixWorkMessage, sstixRefusal } from './sstix-work';
 
 // Write path of SSTIX carriers: how an incoming payload becomes stored attributes and
 // identifiers. E02 (infrastructure, identity) is handled here, E01 (note) in sstix-note.ts
@@ -258,14 +258,14 @@ export const resolveSstixMatches = async <T extends Record<string, any>>(
         + `(${matchingIds.join(', ')}). It was applied to ${target.standard_id}, which its ID names and which carries SSTIX content, `
         + `as a plain copy with additive properties only; ${others.map((other) => other.standard_id).join(', ')} was not touched. `
         + `Nothing was merged. Unresolved binding record: ${recordId ?? 'not stored'}.`;
-      await reportSstixWorkMessage(context, user, message);
+      await reportSstixWorkMessage(context, user, message, incomingId);
       return [target];
     }
   }
   const recordId = await recordSstixBinding(context, user, { ...binding, outcome: name });
   const message = `${name}: incoming ${kind} ${incomingId} matches ${matches.length} stored objects (${matchingIds.join(', ')}). `
     + `Nothing was merged and no stored object was changed. Unresolved binding record: ${recordId ?? 'not stored'}.`;
-  throw error(name, message, {
+  throw sstixRefusal(name, incomingId, message, {
     http_status: 400,
     genre: 'BUSINESS',
     incoming_id: incomingId,
@@ -333,7 +333,8 @@ export const prepareSstixUpsertPatch = async (
       assertSstixPayload('E02', merged);
     }
     for (let index = 0; index < result.conflicts.length; index += 1) {
-      await reportSstixWorkMessage(context, user, describeConflict(resolvedElement.standard_id, updatePatch.stix_id, result.conflicts[index]));
+      const message = describeConflict(resolvedElement.standard_id, updatePatch.stix_id, result.conflicts[index]);
+      await reportSstixWorkMessage(context, user, message, updatePatch.stix_id ?? resolvedElement.standard_id);
     }
   }
   // The producer's time only moves forward, and not for the stored payload arriving again

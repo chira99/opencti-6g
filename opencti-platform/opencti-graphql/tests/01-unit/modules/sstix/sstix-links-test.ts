@@ -32,6 +32,7 @@ const world = vi.hoisted(() => ({
   searches: [] as string[][],
   scans: 0,
   links: [] as { from: string; to: string; type: string; user: string; locks: string[] }[],
+  removals: [] as { from: string; to: string; type: string; scope: string; user: string }[],
   failing: new Set<string>(),
   sets: new Map<string, Set<string>>(),
   commands: [] as string[],
@@ -87,6 +88,15 @@ vi.mock('../../../../src/database/middleware', async (importOriginal) => {
       world.links.push({ from: input.fromId, to: input.toId, type: input.relationship_type, user: user.id, locks: opts.locks });
       const note = world.objects.find((object) => object.internal_id === input.fromId) as Record<string, any>;
       note.object = [...(note.object ?? []), input.toId];
+      return {};
+    },
+    deleteRelationsByFromAndTo: async (_context: unknown, user: AuthUser, fromId: string, toId: string, type: string, scope: string) => {
+      if (world.failing.has(fromId)) {
+        throw new Error('SSTIX_EDIT_NOT_ALLOWED');
+      }
+      world.removals.push({ from: fromId, to: toId, type, scope, user: user.id });
+      const note = world.objects.find((object) => object.internal_id === fromId) as Record<string, any>;
+      note.object = (note.object ?? []).filter((id: string) => id !== toId);
       return {};
     },
   };
@@ -176,6 +186,7 @@ beforeEach(() => {
   world.searches = [];
   world.scans = 0;
   world.links = [];
+  world.removals = [];
   world.failing = new Set();
   world.sets = new Map();
   world.commands = [];
@@ -461,5 +472,95 @@ describe('SSTIX links: a Note with entries it is not linked to', () => {
     await completeSstixLinks(context, user, first);
     await settled(() => expect(world.links.map((link) => [link.from, link.to])).toEqual([[uuid(2), uuid(1)], [uuid(3), uuid(5)]]));
     await settled(() => expect(pendingIds()).toEqual([]));
+  });
+});
+
+// Stage 1b, step 4: a newer version of a Note whose producer's list lost an entry
+describe('SSTIX links: an entry that a newer version of a Note drops', () => {
+  // The Note lists two objects of its producer; an analyst linked it to a third one
+  const listed = () => resourceOf(1, [PRODUCER_ID]);
+  const stillListed = () => resourceOf(3, [OTHER_ID]);
+  const addedHere = () => resourceOf(7, []);
+  const before = () => noteOf(2, [PRODUCER_ID, OTHER_ID], [uuid(1), uuid(3), uuid(7)]);
+
+  it('should remove the link of the dropped entry as the system user, by the platform function, and keep the others', async () => {
+    built();
+    const after = noteOf(2, [OTHER_ID], [uuid(1), uuid(3), uuid(7)]);
+    world.objects = [after, listed(), stillListed(), addedHere()];
+    await completeSstixLinks(context, user, after, before());
+    expect(world.removals).toEqual([{ from: uuid(2), to: uuid(1), type: 'object', scope: 'stix-ref-relationship', user: SYSTEM_USER.id }]);
+    // Only the dropped entry is looked up; the link added on the platform is never asked about
+    expect(world.lookups).toEqual([[PRODUCER_ID]]);
+    expect(after.object).toEqual([uuid(3), uuid(7)]);
+  });
+
+  it('should change nothing, and ask nothing, when the list is the same: the same version, an older one, a refused one', async () => {
+    built();
+    const after = before();
+    world.objects = [after, listed(), stillListed(), addedHere()];
+    await completeSstixLinks(context, user, after, before());
+    expect(world.removals).toEqual([]);
+    expect(world.lookups).toEqual([]);
+    // The same entries in another order
+    const reordered = noteOf(2, [OTHER_ID, PRODUCER_ID], [uuid(1), uuid(3), uuid(7)]);
+    await completeSstixLinks(context, user, reordered, before());
+    expect(world.removals).toEqual([]);
+  });
+
+  it('should remove nothing when the new list is longer', async () => {
+    built();
+    const after = noteOf(2, [PRODUCER_ID, OTHER_ID, `infrastructure--${uuid(902)}`], [uuid(1), uuid(3), uuid(7)]);
+    world.objects = [after, listed(), stillListed(), addedHere()];
+    await completeSstixLinks(context, user, after, before());
+    expect(world.removals).toEqual([]);
+  });
+
+  it('should keep the link of an object that the new list still names under another of its IDs', async () => {
+    built();
+    const underTwoIds = resourceOf(1, [PRODUCER_ID, OTHER_ID]);
+    const after = noteOf(2, [OTHER_ID], [uuid(1), uuid(7)]);
+    world.objects = [after, underTwoIds, addedHere()];
+    await completeSstixLinks(context, user, after, noteOf(2, [PRODUCER_ID, OTHER_ID], [uuid(1), uuid(7)]));
+    expect(world.removals).toEqual([]);
+  });
+
+  it('should remove the link when the applied version has no list at all', async () => {
+    built();
+    const after = { ...noteOf(2, [], [uuid(1), uuid(7)]) };
+    world.objects = [after, listed(), addedHere()];
+    await completeSstixLinks(context, user, after, noteOf(2, [PRODUCER_ID], [uuid(1), uuid(7)]));
+    expect(world.removals.map((removal) => removal.to)).toEqual([uuid(1)]);
+    expect(after.object).toEqual([uuid(7)]);
+  });
+
+  it('should ask for no removal when the Note is not linked to the object of the dropped entry, or no stored object knows it', async () => {
+    built();
+    const after = noteOf(2, [OTHER_ID], [uuid(3)]);
+    world.objects = [after, listed(), stillListed()];
+    await completeSstixLinks(context, user, after, noteOf(2, [PRODUCER_ID, OTHER_ID, `infrastructure--${uuid(903)}`], [uuid(3)]));
+    expect(world.removals).toEqual([]);
+  });
+
+  it('should not fail the write when a removal fails, and leave the link where it is', async () => {
+    built();
+    const after = noteOf(2, [], [uuid(1), uuid(3)]);
+    world.objects = [after, listed(), stillListed()];
+    world.failing.add(uuid(2));
+    await expect(completeSstixLinks(context, user, after, noteOf(2, [PRODUCER_ID, OTHER_ID], [uuid(1), uuid(3)]))).resolves.toBeUndefined();
+    expect(world.removals).toEqual([]);
+    expect(after.object).toEqual([uuid(1), uuid(3)]);
+  });
+
+  it('should do nothing with SSTIX switched off, inside a draft, without the state before, and for an object that is not a Note', async () => {
+    built();
+    const after = noteOf(2, [OTHER_ID], [uuid(1), uuid(3)]);
+    world.objects = [after, listed(), stillListed()];
+    flag.enabled = false;
+    await completeSstixLinks(context, user, after, before());
+    flag.enabled = true;
+    await completeSstixLinks({ draft_context: 'draft' } as unknown as AuthContext, user, after, before());
+    await completeSstixLinks(context, user, after);
+    await completeSstixLinks(context, user, { ...after, entity_type: ENTITY_TYPE_INFRASTRUCTURE }, { ...before(), entity_type: ENTITY_TYPE_INFRASTRUCTURE });
+    expect(world.removals).toEqual([]);
   });
 });

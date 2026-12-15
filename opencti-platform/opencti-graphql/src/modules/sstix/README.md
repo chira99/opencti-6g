@@ -43,12 +43,12 @@ unresolved binding record and the check on the ends of `sstix-same-alarm-episode
 | `sstix-observation-domain.ts` | The function behind the mutation `sstixObservationAdd` |
 | `sstix-relationships.ts` | The four SSTIX relationship types, the pairs of types they join, the added `targets` pair, the check that refuses their creation when the flag is off, and the check on the ends of `sstix-same-alarm-episode` |
 | `sstix-received.ts` | What the bundle splitter does for SSTIX: the copy of a note's `created_by_ref` and `object_refs` as received (without the links another platform marked as its own), and the rule that leaves the body of an observation alone |
-| `sstix-work.ts` | Messages written into the importing work |
+| `sstix-work.ts` | Messages written into the importing work, and the line in the platform's log for everything the module refuses or does not apply (`[SSTIX-REFUSAL]`) |
 | `sstix-export.ts` | What the STIX converter emits for SSTIX: the entries for `extensions`, the exported form of an observation, `object_refs` of a note and the list of the links added on the platform, the producer's time, the form of a marking definition, and the exchange bundle. No database access |
 | `sstix-references.ts` | References inside a payload: how one is recognised, collected and replaced, and the data the loader attaches to a loaded object for the converter |
 | `sstix-loader.ts` | The one function the platform's loader calls: looks up the targets of the references and, when asked, reads the bytes of an Artifact |
 | `sstix-event.ts` | The object of a create or update event: an object with SSTIX content gets the loader's reference map (or, by a setting, is read back after the write), so a live event has the form of an export |
-| `sstix-links.ts` | The links of a Note whose objects are stored after it: the cache of waiting entries in Redis, the search of the Notes that list an object, the link by the platform's own function, the batches, and the query `sstixWaitingLinks` |
+| `sstix-links.ts` | The links of a Note whose objects are stored after it: the cache of waiting entries in Redis, the search of the Notes that list an object, the link by the platform's own function, the batches, and the query `sstixWaitingLinks`. Also the removal of the link of an entry that a newer version of a Note drops |
 | `sstix-bundle-domain.ts` | The function behind the query `sstixExchangeBundle` |
 | `sstix-taxii-page.ts` | One page of a TAXII collection: the bytes of an Artifact, the marking definitions, creators and relationship ends its objects need, the Extension Definitions once per read, the limit of the request, the budget of file bytes, and what a public collection gets |
 | `sstix.ts` | Storage attributes (`x_sstix_*`), registered on Infrastructure, four Identity types and Note; the type `Sstix-Observation`, its identity, its attributes and its name in events; the internal type `SstixUnresolvedBinding` and its attributes |
@@ -132,7 +132,8 @@ A note with the E01 extension is a source record (`record`) or an assessment (`a
   payload and received `object_refs` are one version: they are replaced together, and only
   by a version whose `modified` is not older, from a source the platform would let update
   the note. The hash of every version that arrives becomes an alias. A version that is
-  not applied is reported as `SSTIX_VERSION_NOT_APPLIED` in the messages of the work. A
+  not applied is reported as `SSTIX_VERSION_NOT_APPLIED` in the messages of the work and
+  in the platform's log (see Receiving from another platform). A
   note whose content, payload and list equal the stored ones after references are resolved
   is the same version, and nothing of it is applied (see Re-import).
 - **A note without E01 arrives for a stored SSTIX note.** Its content, `object_refs` and
@@ -676,6 +677,116 @@ quarter of an hour.
 - By reading, not measured: a default marking of an entity setting that cannot be
   resolved is refused as well. The stock rule leaves default values out of its own
   refusal; this setting does not.
+
+## Receiving from another platform
+
+What a platform that follows another one (B follows A) takes over, keeps and refuses.
+Measured on 15 December 2026 on two instances of this fork with the bundle `rrc-storm`;
+what was only read in the code is marked.
+
+### The two modes of a synchronizer
+
+A synchronizer on B has the platform's own option `synchronized`. The module adds no
+rule of its own here; it documents what each mode does to SSTIX data.
+
+| | Default (`synchronized` off) | `synchronized` on |
+| --- | --- | --- |
+| What B is | B takes what A adds and keeps its own additions | B is a copy of A for every object A shares |
+| A label, a link, a description added on A | arrive | arrive |
+| A link added on A and removed again on A | **stays on B** | removed on B |
+| A newer version of a Note, its list unchanged, longer or shorter | arrives; B equals A | arrives; B equals A |
+| A Note or a resource deleted on A, a merge on A | arrive | arrive |
+| A label or a link that an analyst added **on B** to a shared Note | kept | **removed** when the next update of that Note from A is applied |
+| A description that an analyst set on B | replaced by the next description that arrives from A | the same |
+
+- **Choosing.** Use the default when analysts on B add to shared objects. Use
+  `synchronized` when B is to mirror A; the user of the synchronizer then needs the
+  platform's right to bypass, as for any synchronized synchronizer.
+- **Known limit of the default.** A link that was added on A and removed there again
+  stays on B. The module builds no removal for it: B does not record which of its links
+  came from A, so a removal could not tell them from links added on B.
+- **By reading, not measured.** With `synchronized` the platform replaces lists of links
+  and attributes by the incoming ones where it otherwise only adds (`upsert-utils.js`),
+  and the update is not marked as an import, so the edit guard judges it. The guard does
+  not judge the links of an update that carries the producer's list, and it refused
+  nothing in the runs. A TAXII ingestion has no such option and behaves as the default.
+- **Not measured with `synchronized`.** A second read, a restart, a B connected after
+  the import, a reader with restricted rights.
+
+### A newer version of a Note that drops an entry
+
+When a newer version of a Note is applied and the list of its producer no longer names
+an entry, the link to the object of that entry is removed (`sstix-links.ts`).
+
+- **When.** After the Note is stored with the new list, in the same write, on every path
+  an import takes: a connector, a synchronizer in either mode, a TAXII ingestion. So it
+  holds on the platform that imports the version and on every platform that follows it.
+- **How.** By the platform's own function for deleting a link, as the system user. The
+  edit guard judges this deletion like any other and lets it pass, because the stored
+  list no longer names the object.
+- **What stays.** A link to an object the new list still names under any of its IDs, and
+  every link that was added on the platform: its object is in neither list. The same
+  version arriving again, an older version and a refused version change no list, so
+  nothing is removed.
+- **Afterwards** the dropped entry is in neither `object_refs` nor
+  `platform_object_refs` of an export. Before this rule it stayed linked and an export
+  showed it in `platform_object_refs`: a link that nobody had added on the platform.
+- **Events.** The removal sends its own update event of the Note, after the event of the
+  new version. The event of the new version still shows the entry in
+  `platform_object_refs`; a platform that follows applies the same rule to itself when it
+  stores the new list, so it ends without the link whichever event it reads.
+- **Limits.** A removal that fails leaves the link in place and is logged as `[SSTIX] The
+  link of an entry that a newer version of a Note no longer lists could not be removed`;
+  the import itself does not fail. Nothing is removed inside a draft. Not covered: a Note
+  whose list was shortened before this rule existed (its link stays, as a link added on
+  the platform).
+
+### Where a refusal is read
+
+Everything the rules of this module refuse, or accept without applying a part, is one
+warning in the platform's log:
+
+    [SSTIX-REFUSAL] <ID of the object>: <reason>
+
+The reason starts with the name of the rule (`SSTIX_VERSION_NOT_APPLIED`,
+`SSTIX_FIELD_CONFLICT`, `SSTIX_PLAIN_UPDATE_NOT_APPLIED`, `SSTIX_UNRESOLVED_BINDING`,
+the conflicts of IDs, `SSTIX_EDIT_NOT_ALLOWED`, `SSTIX_MERGE_NOT_ALLOWED`,
+`SSTIX_ALARM_EPISODE_END_NOT_ALLOWED`) or says that a marking definition cannot be
+resolved (the setting `refuse`). The ID is the one of the incoming object for something
+that arrives, and the one of the stored object for an edit, a deletion or a merge made
+on the platform. The line carries `object_id`, and `work_id` or `code` where there is one.
+
+| Path | Where to read |
+| --- | --- |
+| A synchronizer | The platform's log of the receiver, by the prefix `[SSTIX-REFUSAL]`. A synchronizer has no work, so this is the only place |
+| A connector, a TAXII ingestion | The messages and errors of the importing work, and the same line in the log |
+| An edit on the platform | The error the caller gets, and the same line in the log |
+
+- A refusal that fails the write is also in the log as the platform's own line for a
+  failed call, with the same text. A worker tries a failed import several times, and each
+  try writes its line.
+- **Not covered.** An input that is not valid SSTIX (a payload that fails its schema, an
+  attribute on a type that does not take it) is an error of the platform's ordinary kind
+  and has no prefix. Between two platforms of the same version it does not occur, because
+  the sender's export is valid.
+
+### Known limit of the platform: the first change after an edit on the receiver
+
+After an analyst on B changed the labels or the links of a shared object, the next label
+or link that is added on A to the same object does not arrive on B; the change after it
+brings it along. Measured in both modes of a synchronizer, with the default form of a
+live event.
+
+- **Why (by reading).** The platform drops an incoming update of a field when the
+  receiver's own last change of that field is later than the time of the event
+  (`isOutdatedUpdate` in `upsert-utils.js`). The time of a live event is the object's
+  `updated_at`, and for a label or link change that is the time before the change. So
+  A's event looks older than B's edit although it happened after it. B logs `Discarding
+  outdated attribute update mutation`.
+- **With `sstix:live_event_form` set to `loaded` on A** the object is read back after the
+  write, its event carries the new time, and the label arrives at once (measured). The
+  cost of that form is under "Events" in Export.
+- A change of a description is not affected: its event carries the new time.
 
 ## Edits and merges
 

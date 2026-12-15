@@ -1,5 +1,5 @@
 import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
-import { error, FunctionalError, UnsupportedError } from '../../config/errors';
+import { FunctionalError, UnsupportedError } from '../../config/errors';
 import { internalLoadById } from '../../database/middleware-loader';
 import { REL_EXTENDED, REL_NEW, type RelationDefinition, stixCoreRelationshipsMapping } from '../../database/stix';
 import { ABSTRACT_STIX_CORE_RELATIONSHIP } from '../../schema/general';
@@ -10,6 +10,7 @@ import { ENTITY_TYPE_ATTACK_PATTERN, ENTITY_TYPE_CONTAINER_NOTE, ENTITY_TYPE_INF
 import type { AuthContext, AuthUser } from '../../types/user';
 import { stixCoreRelationshipsAttributes } from '../attributes/stixCoreRelationship-registrationAttributes';
 import { ENTITY_TYPE_SSTIX_OBSERVATION, SSTIX_ALARM_EPISODE_END_NOT_ALLOWED, SSTIX_E01_ATTRIBUTE, SSTIX_E03_ATTRIBUTE } from './sstix-names';
+import { sstixRefusal } from './sstix-work';
 
 // The relationship types of SSTIX, and the one pair of object types this fork adds to a
 // relationship type of STIX.
@@ -124,7 +125,7 @@ const assertAlarmEpisodeEnds = async (context: AuthContext, user: AuthUser, inpu
     const message = `${SSTIX_ALARM_EPISODE_END_NOT_ALLOWED}: ${RELATION_SSTIX_SAME_ALARM_EPISODE} links two alarm occurrences, and `
       + `${named.join(' and ')} ${refused.length === 1 ? 'is' : 'are'} not one: an end must be an observation whose occurrence is an `
       + `${ALARM_EVENT}, or a note whose assessment reports one. The relationship was not created.`;
-    throw error(SSTIX_ALARM_EPISODE_END_NOT_ALLOWED, message, { http_status: 400, genre: 'BUSINESS', ends: refused.map((end) => end.standard_id) });
+    throw sstixRefusal(SSTIX_ALARM_EPISODE_END_NOT_ALLOWED, (input as { stix_id?: string }).stix_id ?? refused[0].standard_id, message, { http_status: 400, genre: 'BUSINESS', ends: refused.map((end) => end.standard_id) });
   }
 };
 

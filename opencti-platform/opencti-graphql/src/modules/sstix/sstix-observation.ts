@@ -1,10 +1,11 @@
-import { error, FunctionalError } from '../../config/errors';
+import { FunctionalError } from '../../config/errors';
 import type { AuthContext, AuthUser } from '../../types/user';
 import { canonicalJson } from './sstix-canonical';
 import { computeObservationId, deriveE03Attributes, observationBodyOf, observationObjectOf, type SstixObservationObject } from './sstix-e03';
 import { hasValue, SSTIX_E03_ATTRIBUTE, SSTIX_E03_DERIVED_ATTRIBUTES, SSTIX_ID_ATTRIBUTE, SSTIX_OBSERVATION_CONFLICT, SSTIX_OBSERVATION_ID_MISMATCH } from './sstix-names';
 import { isSameAfterResolution, resolveSstixVersionReferences } from './sstix-same-version';
 import { assertSstixPayload } from './sstix-validation';
+import { sstixRefusal } from './sstix-work';
 
 // Write path of an sstix-observation (E03).
 //
@@ -38,7 +39,7 @@ const readObservation = (raw: unknown): SstixObservationObject => {
 const idMismatch = (givenId: unknown, computedId: string) => {
   const message = `${SSTIX_OBSERVATION_ID_MISMATCH}: observation ${givenId} does not have the ID that its source_key, projection_key and `
     + `interpretation_version give (${computedId}). Nothing was stored.`;
-  return error(SSTIX_OBSERVATION_ID_MISMATCH, message, { http_status: 400, genre: 'BUSINESS', incoming_id: givenId, computed_id: computedId });
+  return sstixRefusal(SSTIX_OBSERVATION_ID_MISMATCH, typeof givenId === 'string' ? givenId : undefined, message, { http_status: 400, genre: 'BUSINESS', incoming_id: givenId, computed_id: computedId });
 };
 
 // Creation. x_sstix_e03 holds either the observation as received (a whole STIX object) or,
@@ -93,7 +94,7 @@ export const assertObservationMatch = async (context: AuthContext, user: AuthUse
   }
   const message = `${SSTIX_OBSERVATION_CONFLICT}: incoming observation ${input.stix_id} has the ID of a stored observation and other content `
     + `(${differing.join(', ')}). A stored observation is never changed. Nothing was changed.`;
-  throw error(SSTIX_OBSERVATION_CONFLICT, message, {
+  throw sstixRefusal(SSTIX_OBSERVATION_CONFLICT, input.stix_id, message, {
     http_status: 400,
     genre: 'BUSINESS',
     incoming_id: input.stix_id,

@@ -1,4 +1,4 @@
-import { error, FunctionalError } from '../../config/errors';
+import { FunctionalError } from '../../config/errors';
 import { INPUT_CREATED_BY, INPUT_OBJECTS } from '../../schema/general';
 import { RELATION_CREATED_BY } from '../../schema/stixRefRelationship';
 import type { AuthContext, AuthUser } from '../../types/user';
@@ -21,7 +21,7 @@ import {
 } from './sstix-names';
 import { isSameSstixVersion } from './sstix-same-version';
 import { assertSstixPayload } from './sstix-validation';
-import { reportSstixWorkMessage } from './sstix-work';
+import { reportSstixWorkMessage, sstixRefusal } from './sstix-work';
 
 // Write path of a note that carries E01 (a source record or an assessment).
 //
@@ -143,12 +143,12 @@ export const assertNoteMatch = (input: Record<string, any>, stored: Record<strin
   if (incomingKind !== storedKind) {
     const message = `${SSTIX_E01_KIND_CONFLICT}: incoming note ${incomingId} is of kind ${KIND_LABELS[incomingKind]}, `
       + `and its ID is known for the ${KIND_LABELS[storedKind]} ${stored.standard_id}. Nothing was changed.`;
-    throw error(SSTIX_E01_KIND_CONFLICT, message, { ...data, incoming_kind: incomingKind, stored_kind: storedKind });
+    throw sstixRefusal(SSTIX_E01_KIND_CONFLICT, incomingId, message, { ...data, incoming_kind: incomingKind, stored_kind: storedKind });
   }
   if (incomingKind === 'record' && !sameRecordKey(incomingPayload, storedPayload)) {
     const message = `${SSTIX_RECORD_KEY_CONFLICT}: incoming source record ${incomingId} has another record key than `
       + `the stored source record ${stored.standard_id} that its ID belongs to. Nothing was changed.`;
-    throw error(SSTIX_RECORD_KEY_CONFLICT, message, {
+    throw sstixRefusal(SSTIX_RECORD_KEY_CONFLICT, incomingId, message, {
       ...data,
       incoming_record_key: incomingPayload.record?.record_key,
       stored_record_key: storedPayload.record?.record_key,
@@ -176,7 +176,7 @@ const preparePlainUpdateOfSstixNote = async (
   const message = `${SSTIX_PLAIN_UPDATE_NOT_APPLIED}: note ${resolvedElement.standard_id} is an SSTIX ${kind}; `
     + `incoming note ${updatePatch.stix_id ?? '(no ID)'} has no SSTIX content, so its content, object_refs and created_by_ref were not applied. `
     + 'Labels, markings and external references follow the rules of the platform.';
-  await reportSstixWorkMessage(context, user, message);
+  await reportSstixWorkMessage(context, user, message, updatePatch.stix_id ?? resolvedElement.standard_id);
   return patch;
 };
 
@@ -213,7 +213,7 @@ export const prepareNoteUpsertPatch = async (
       }
       const message = `${SSTIX_VERSION_NOT_APPLIED}: note ${resolvedElement.standard_id} stays a note without SSTIX content; `
         + `incoming object ${incomingId} was not applied: its confidence is lower than the stored one.`;
-      await reportSstixWorkMessage(context, user, message);
+      await reportSstixWorkMessage(context, user, message, incomingId);
       return patch;
     }
     // x_sstix_id goes from empty to the main ID; the previous standard ID becomes an alias
@@ -230,7 +230,7 @@ export const prepareNoteUpsertPatch = async (
     const message = `${SSTIX_FIELD_CONFLICT}: note ${resolvedElement.standard_id} keeps its stored created_by_ref `
       + `${JSON.stringify(resolvedElement[SSTIX_CREATED_BY_REF_ATTRIBUTE] ?? null)}; incoming object ${incomingId} has `
       + `${JSON.stringify(patch[SSTIX_CREATED_BY_REF_ATTRIBUTE] ?? null)}, which was not applied.`;
-    await reportSstixWorkMessage(context, user, message);
+    await reportSstixWorkMessage(context, user, message, incomingId);
   }
   // The same producer under another ID: an export names the producer by the platform's ID
   const isCreatorRewritten = hasValue(storedCreator) && storedCreator === incomingCreator
@@ -257,7 +257,7 @@ export const prepareNoteUpsertPatch = async (
       : `its modified time ${isoTime(incomingTime)} is older than the stored ${isoTime(storedTime)}`;
     const message = `${SSTIX_VERSION_NOT_APPLIED}: note ${resolvedElement.standard_id} keeps its stored version; `
       + `incoming object ${incomingId} was not applied: ${reason}.`;
-    await reportSstixWorkMessage(context, user, message);
+    await reportSstixWorkMessage(context, user, message, incomingId);
   } else {
     const storedRefs = resolvedElement[SSTIX_OBJECT_REFS_ATTRIBUTE];
     if (!Array.isArray(patch[SSTIX_OBJECT_REFS_ATTRIBUTE]) && Array.isArray(storedRefs) && storedRefs.length > 0) {

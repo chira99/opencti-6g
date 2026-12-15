@@ -4,7 +4,7 @@ import { elFindByIds } from '../../database/engine';
 import { getClientBase } from '../../database/redis';
 import { FilterMode, FilterOperator } from '../../generated/graphql';
 import { lockResources } from '../../lock/master-lock';
-import { buildRefRelationKey, INPUT_OBJECTS } from '../../schema/general';
+import { ABSTRACT_STIX_REF_RELATIONSHIP, buildRefRelationKey, INPUT_OBJECTS } from '../../schema/general';
 import { isStixCoreObject } from '../../schema/stixCoreObject';
 import { isStixCoreRelationship } from '../../schema/stixCoreRelationship';
 import { ENTITY_TYPE_CONTAINER_NOTE } from '../../schema/stixDomainObject';
@@ -56,6 +56,18 @@ import { getSstixExportData, isSstixReference } from './sstix-references';
 // ask for the object while the writer of the object, holding the object, asks for the Note.
 // When both see each other, the platform's function finds the link that exists and writes
 // nothing.
+//
+// An entry that a newer version drops. When a newer version of a Note is applied and the
+// list of its producer no longer names an entry, the link to the object of that entry is
+// removed, after the Note is stored with the new list, by the platform's own function for
+// deleting a link and as the system user. The guard of this module judges that deletion
+// like any other and lets it pass, because the stored list no longer names the object.
+// Without this the link stayed, and an export showed it in platform_object_refs: a link
+// that nobody added on the platform. What stays linked: an object the new list still names
+// under any of its IDs, and every link added on the platform (its object is in neither
+// list). The same version arriving again changes no list, so nothing is removed. The
+// removal sends its own update event of the Note, after the event of the new version; the
+// event of the new version still shows the entry in platform_object_refs.
 //
 // Rights. The search and the link are made as the system user, so the result does not
 // depend on who imported the Note. What a user sees of a link follows the platform's rules.
@@ -121,6 +133,7 @@ const loadPlatform = async () => {
   const [middleware, loader] = await Promise.all([import('../../database/middleware'), import('../../database/middleware-loader')]);
   return {
     createRelation: middleware.createRelation,
+    deleteRelationsByFromAndTo: middleware.deleteRelationsByFromAndTo,
     topEntitiesList: loader.topEntitiesList,
     fullEntitiesList: loader.fullEntitiesList,
     countAllThings: loader.countAllThings,
@@ -282,6 +295,48 @@ const completeFor = async (target: StoredObject, givenIds: string[], held: strin
     await forget(givenIds, target);
   }
   return { linked, left };
+};
+
+// ---------------------------------------------------------------- the entries a newer version dropped
+
+const listOf = (note: StoredObject | undefined): string[] => {
+  const list = note?.[SSTIX_OBJECT_REFS_ATTRIBUTE];
+  return Array.isArray(list) ? list.filter((entry) => hasValue(entry)) : [];
+};
+
+// "previous" and "note" are one Note before and after a write. Only the write of a newer
+// version changes the list: a version that is the same, older or refused leaves it alone.
+const removeDropped = async (note: StoredObject, previous: StoredObject): Promise<void> => {
+  const named = new Set(listOf(note));
+  const dropped = listOf(previous).filter((entry) => !named.has(entry));
+  if (dropped.length === 0) {
+    return;
+  }
+  const owners = await ownersOf(linkContext(), dropped);
+  const linked = Array.isArray(note[RELATION_OBJECT]) ? new Set<string>(note[RELATION_OBJECT]) : undefined;
+  const targets = new Map<string, StoredObject>();
+  owners.forEach((known) => known
+    .filter((object) => object.internal_id !== note.internal_id && (linked === undefined || linked.has(object.internal_id)))
+    // The same object under another ID that the new list names: the producer still lists it
+    .filter((object) => !idsOf(object).some((id) => named.has(id)))
+    .forEach((object) => targets.set(object.internal_id, object)));
+  if (targets.size === 0) {
+    return;
+  }
+  const { deleteRelationsByFromAndTo } = await platform();
+  const objects = [...targets.values()];
+  for (let index = 0; index < objects.length; index += 1) {
+    const object = objects[index];
+    try {
+      await deleteRelationsByFromAndTo(linkContext(), SYSTEM_USER, note.internal_id, object.internal_id, RELATION_OBJECT, ABSTRACT_STIX_REF_RELATIONSHIP);
+    } catch (err) {
+      warn('The link of an entry that a newer version of a Note no longer lists could not be removed; it stays as a link added on the platform', {
+        note: note.standard_id,
+        object: object.standard_id,
+        cause: err,
+      });
+    }
+  }
 };
 
 // ---------------------------------------------------------------- the background runs
@@ -494,6 +549,9 @@ export const completeSstixLinks = async (context: AuthContext, user: AuthUser, i
     openEntries.delete(instance);
     if (open) {
       await waits(instance, open);
+    }
+    if (previous && instance.entity_type === ENTITY_TYPE_CONTAINER_NOTE) {
+      await removeDropped(instance, previous);
     }
   } catch (err) {
     warn('The links of Notes could not be completed after a write; they stay waiting', { id: instance.internal_id, type: instance.entity_type, cause: err });
