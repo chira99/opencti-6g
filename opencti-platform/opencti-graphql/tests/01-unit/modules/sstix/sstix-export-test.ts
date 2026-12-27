@@ -26,10 +26,20 @@ import {
   SSTIX_IDENTITY_PROPERTIES,
 } from '../../../../src/modules/sstix/sstix-references';
 import { INPUT_OBJECTS } from '../../../../src/schema/general';
+import {
+  ENTITY_TYPE_CAPABILITY,
+  ENTITY_TYPE_CONNECTOR,
+  ENTITY_TYPE_GROUP,
+  ENTITY_TYPE_ROLE,
+  ENTITY_TYPE_SETTINGS,
+  ENTITY_TYPE_USER,
+  isInternalObject,
+} from '../../../../src/schema/internalObject';
+import { isInternalRelationship, RELATION_MEMBER_OF } from '../../../../src/schema/internalRelationship';
 import { getParentTypes } from '../../../../src/schema/schemaUtils';
 import { ENTITY_HASHED_OBSERVABLE_ARTIFACT } from '../../../../src/schema/stixCyberObservable';
 import { ENTITY_TYPE_CONTAINER_NOTE, ENTITY_TYPE_INFRASTRUCTURE } from '../../../../src/schema/stixDomainObject';
-import { ENTITY_TYPE_MARKING_DEFINITION } from '../../../../src/schema/stixMetaObject';
+import { ENTITY_TYPE_LABEL, ENTITY_TYPE_MARKING_DEFINITION } from '../../../../src/schema/stixMetaObject';
 import { STIX_EXT_OCTI, STIX_EXT_OCTI_SCO } from '../../../../src/types/stix-2-1-extensions';
 import type { AuthContext, AuthUser } from '../../../../src/types/user';
 import { loadSstixFixture, noteInputOf, readJsonFile, SSTIX_FIXTURE_NAMES, SSTIX_FIXTURES_DIR, SSTIX_SCHEMAS_DIR, type StixLikeObject } from './sstix-test-utils';
@@ -643,6 +653,75 @@ describe('SSTIX export: the unresolved binding record is not for exchange', () =
   it('should keep an object of another type whose own entry names a type', () => {
     const other = { ...plain, extensions: { [STIX_EXT_OCTI]: { extension_type: 'property-extension', type: 'Infrastructure' } } };
     expect(sstixExchangeBundle([other]).objects).toEqual([other]);
+  });
+});
+
+describe('SSTIX export: no internal object is for exchange', () => {
+  // What the platform's converter gives for an internal object: its ID, type and name
+  const internal = (type: string, n: number, more: Record<string, unknown> = {}) => ({
+    id: `${type.toLowerCase()}--${uuid(n)}`,
+    spec_version: '2.1',
+    type: type.toLowerCase(),
+    name: `an internal ${type}`,
+    extensions: { [STIX_EXT_OCTI]: { extension_type: 'property-extension', id: uuid(n + 100), type } },
+    ...more,
+  });
+  const internalObjects = [ENTITY_TYPE_USER, ENTITY_TYPE_GROUP, ENTITY_TYPE_ROLE, ENTITY_TYPE_SETTINGS, ENTITY_TYPE_CONNECTOR, ENTITY_TYPE_CAPABILITY]
+    .map((type, index) => internal(type, 70 + index));
+  // An internal relationship, as the converter gives it: a membership of a user in a group
+  const membership = {
+    ...internal(RELATION_MEMBER_OF, 80),
+    id: `relationship--${uuid(80)}`,
+    type: 'internal-relationship',
+    relationship_type: RELATION_MEMBER_OF,
+    source_ref: internalObjects[0].id,
+    target_ref: internalObjects[1].id,
+  };
+
+  it('should know the types of the cases as internal, and the types that are exchanged as not internal', () => {
+    internalObjects.forEach((object) => expect(isInternalObject(object.extensions[STIX_EXT_OCTI].type)).toBe(true));
+    expect(isInternalObject(ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING)).toBe(true);
+    expect(isInternalRelationship(RELATION_MEMBER_OF)).toBe(true);
+    [ENTITY_TYPE_INFRASTRUCTURE, ENTITY_TYPE_CONTAINER_NOTE, ENTITY_TYPE_SSTIX_OBSERVATION, ENTITY_HASHED_OBSERVABLE_ARTIFACT, ENTITY_TYPE_MARKING_DEFINITION, ENTITY_TYPE_LABEL]
+      .forEach((type) => expect(isInternalObject(type) || isInternalRelationship(type)).toBe(false));
+  });
+
+  it('should leave out every internal object and internal relationship, and keep every other object in its order', () => {
+    expect(sstixExchangeBundle(internalObjects).objects).toEqual([]);
+    expect(sstixExchangeBundle([membership]).objects).toEqual([]);
+    const note = e01Notes[0];
+    const bundle = sstixExchangeBundle([internalObjects[0], note, membership, plain, ...internalObjects.slice(1)]);
+    expect(bundle.objects.slice(0, 2)).toEqual([note, plain]);
+    expect(bundle.objects).toHaveLength(2 + SSTIX_DEFINITION_OBJECTS.length);
+    const ids = bundle.objects.map((object) => object.id);
+    [...internalObjects, membership].forEach((object) => expect(ids).not.toContain(object.id));
+  });
+
+  it('should not append the definitions when only internal objects are asked for, also when one carries an SSTIX entry by mistake', () => {
+    const odd = internal(ENTITY_TYPE_USER, 90, {});
+    (odd.extensions as Record<string, unknown>)[STIX_EXT_SSTIX_E02] = { extension_type: 'property-extension' };
+    expect(sstixExchangeBundle([odd, ...internalObjects]).objects).toEqual([]);
+  });
+
+  it('should keep a relationship of a STIX type and a marking definition', () => {
+    const relationship = {
+      id: `relationship--${uuid(91)}`,
+      type: 'relationship',
+      relationship_type: 'related-to',
+      extensions: { [STIX_EXT_OCTI]: { extension_type: 'property-extension', id: uuid(191), type: 'related-to' } },
+    };
+    const marking = {
+      id: `marking-definition--${uuid(92)}`,
+      type: 'marking-definition',
+      extensions: { [STIX_EXT_OCTI]: { extension_type: 'property-extension', id: uuid(192), type: ENTITY_TYPE_MARKING_DEFINITION } },
+    };
+    expect(sstixExchangeBundle([relationship, marking]).objects).toEqual([relationship, marking]);
+  });
+
+  it('should keep an object without an own entry, or whose entry names no type', () => {
+    const bare = { id: `infrastructure--${uuid(93)}`, type: 'infrastructure' };
+    const untyped = { id: `infrastructure--${uuid(94)}`, type: 'infrastructure', extensions: { [STIX_EXT_OCTI]: { extension_type: 'property-extension' } } };
+    expect(sstixExchangeBundle([bare, untyped]).objects).toEqual([bare, untyped]);
   });
 });
 

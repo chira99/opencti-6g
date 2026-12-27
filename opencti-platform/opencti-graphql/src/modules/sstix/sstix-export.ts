@@ -1,17 +1,12 @@
 import { v4 as uuidv4 } from 'uuid';
 import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../config/conf';
+import { isInternalObject } from '../../schema/internalObject';
+import { isInternalRelationship } from '../../schema/internalRelationship';
 import { STIX_EXT_OCTI } from '../../types/stix-2-1-extensions';
 import { STIX_EXT_SSTIX_E01, STIX_EXT_SSTIX_E02, STIX_EXT_SSTIX_E03 } from './sstix-constants';
 import { SSTIX_DEFINITION_OBJECTS, type SstixDefinitionObject } from './sstix-definitions';
 import { observationExtensionEntry } from './sstix-e03';
-import {
-  ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING,
-  SSTIX_E01_ATTRIBUTE,
-  SSTIX_E02_ATTRIBUTE,
-  SSTIX_E03_ATTRIBUTE,
-  SSTIX_OBJECT_REFS_ATTRIBUTE,
-  SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
-} from './sstix-names';
+import { SSTIX_E01_ATTRIBUTE, SSTIX_E02_ATTRIBUTE, SSTIX_E03_ATTRIBUTE, SSTIX_OBJECT_REFS_ATTRIBUTE, SSTIX_PRODUCER_MODIFIED_ATTRIBUTE } from './sstix-names';
 import { SSTIX_PLATFORM_REFS_KEY } from './sstix-received';
 import { applySstixReferences, getSstixExportData } from './sstix-references';
 
@@ -170,21 +165,24 @@ export interface SstixExchangeBundle {
   objects: (ExchangeObject | SstixDefinitionObject)[];
 }
 
-// The unresolved binding record is an internal object of this module. The platform
-// converts any internal object to an object with its ID and type and nothing else; that is
-// not a STIX object, and the record is not for exchange.
-const isBindingRecord = (object: ExchangeObject): boolean => {
+// An internal object of the platform (a user, a group, the settings, a connector, the
+// unresolved binding record of this module) and an internal relationship (a membership, a
+// role of a group) are not for exchange. The platform converts an internal object to an
+// object with its ID, type and name and nothing else; that is not a STIX object. The type
+// is read from OpenCTI's own extension entry, where the converter puts the stored type.
+const isInternal = (object: ExchangeObject): boolean => {
   const entry = object.extensions?.[STIX_EXT_OCTI] as { type?: unknown } | undefined;
-  return entry?.type === ENTITY_TYPE_SSTIX_UNRESOLVED_BINDING;
+  const type = entry?.type;
+  return typeof type === 'string' && (isInternalObject(type) || isInternalRelationship(type));
 };
 
 // A STIX 2.1 bundle for exchange. When at least one object carries SSTIX content, the
 // Identity of the definitions' producer and the three Extension Definitions are appended,
 // as the package ships them; an object already present under the same ID is not added
-// again. An unresolved binding record is left out. Nothing else is added, removed or
-// changed. A STIX 2.1 bundle has no spec_version.
+// again. Every internal object and internal relationship is left out. Nothing else is
+// added, removed or changed. A STIX 2.1 bundle has no spec_version.
 export const sstixExchangeBundle = (given: ExchangeObject[]): SstixExchangeBundle => {
-  const objects = given.filter((object) => !isBindingRecord(object));
+  const objects = given.filter((object) => !isInternal(object));
   const result: (ExchangeObject | SstixDefinitionObject)[] = [...objects];
   if (objects.some((object) => hasSstixContent(object))) {
     const present = new Set(objects.map((object) => object.id));

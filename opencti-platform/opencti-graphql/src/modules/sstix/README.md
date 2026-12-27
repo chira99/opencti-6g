@@ -365,7 +365,13 @@ unless a line says otherwise. An export never changes what is stored.
   named twice is exported once. At most 5,000 IDs. When an object carries SSTIX content,
   the three Extension Definitions and the Identity of their producer are appended as the
   package ships them, unless an object with the same ID is already there. Only the objects
-  asked for are exported: nothing they refer to is added. The query is not wired to
+  asked for are exported: nothing they refer to is added. **No internal object is
+  exported.** An ID that names an internal object of the platform (a user, a group, a
+  role, the settings, a connector, a stream or TAXII collection, a synchronizer, the
+  unresolved binding record) or an internal relationship (a membership, a role of a
+  group) is left out without an error, as an ID that names nothing is. The stock
+  converter turns such an object into its ID, type and name, which is not a STIX object;
+  the type is read from OpenCTI's own extension entry (`isInternal` in `sstix-export.ts`). The query is not wired to
   streams, TAXII, the export connectors or the user interface.
 - **Not covered.** OpenCTI adds its own extension entries to every exported object. The
   SSTIX profile is closed, so the package validator rejects them, and the platform does
