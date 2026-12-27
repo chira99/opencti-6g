@@ -690,6 +690,56 @@ What a platform that follows another one (B follows A) takes over, keeps and ref
 Measured on 15 December 2026 on two instances of this fork with the bundle `rrc-storm`;
 what was only read in the code is marked.
 
+### Sharing is shown in one direction
+
+Stage 1b shows sharing one way: A sends and B receives, over a synchronizer or over a
+TAXII collection with an ingestion. **Two platforms must not follow each other.** The
+platform keeps no record of where an object or an event started, so each of the two
+applies what comes back from the other as if it were new. Sharing in both directions is
+designed in a later stage and is not built.
+
+Measured on 15 and 16 December 2026 on two instances of this fork that followed each
+other, with the bundle `rrc-storm`, one run of each case:
+
+- **The counter of an Observed-Data grows without end.** After one-way sharing
+  `number_seen` of the bundle's one Observed-Data is 1 on A and on B. With two
+  synchronizers it reached 1,134,903,170 on A and 1,836,311,903 on B after 22 updates
+  each way in 8 seconds, until the search index refused the next value. Over TAXII it
+  reached the same values, one update per polling round.
+- **Notes imported before the objects they list stay incomplete.** One way, A keeps 147
+  of 147 list entries and completes 105 links. With the two following each other, both
+  end with 42 of 147 entries, 4 Notes have an empty list, and the export fails the
+  validator with 8 errors. Example: a Note sent with 4 entries of which B could resolve
+  1. A's own event came back from B with that 1 entry and replaced A's 4.
+- **An entry that a newer version of a Note drops comes back** on both sides, as a link
+  added on the platform, over two synchronizers. Over TAXII it stays removed.
+- **One single-value field edited on both sides** ends with one of the two texts on
+  both, and the other text is kept nowhere.
+- A label or a link added on B does reach A, and nothing bounces.
+
+The stock origin filter of a live stream (`origin_filters`, one user per peer) is not an
+answer. Measured on 16 December 2026: it ends the failures above over a synchronizer,
+but recovery from history is off on such a stream. A peer that connected after the
+import received 0 of 70 objects, and a label added while the other side's synchronizer
+was stopped never arrived. A reader with the usual rights receives nothing at all from
+such a stream.
+
+### A reader that may not see every object
+
+Not built in stage 1b. A Note or an observation whose content names an object the
+reading user may not see is shared as the stock platform shares it. The decided rule,
+to withhold such a Note or observation whole, is built in a later stage.
+
+Measured on 7 December 2026 with `rrc-storm` and a reader who lacks the marking of one
+Infrastructure: B stored 24 Notes with a list one entry shorter, under the same IDs as
+A's full Notes; 35 objects differed between A and B; B's export failed the validator
+with 60 errors; and the producer's ID of the hidden Infrastructure was readable at 27
+places in what the reader was sent.
+
+Until that stage, give the sharing user every marking the shared data carries.
+`sstix:unresolved_marking` stays unset by default (see A marking definition the receiver
+cannot resolve).
+
 ### The two modes of a synchronizer
 
 A synchronizer on B has the platform's own option `synchronized`. The module adds no
