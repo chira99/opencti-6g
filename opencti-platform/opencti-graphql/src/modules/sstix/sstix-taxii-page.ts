@@ -199,6 +199,8 @@ interface Entry {
   round: number;
   // Bytes of the file that becomes payload_bin; 0 when there is none or it is above the cap
   fileBytes: number;
+  // Bytes of a file that is above the cap and is therefore left out; 0 otherwise
+  fileAboveCap: number;
 }
 
 const userMayNameMarking = (user: AuthUser, instance: Instance): boolean => {
@@ -234,6 +236,7 @@ export const composeSstixTaxiiPage = async (
       marking: instance.entity_type === ENTITY_TYPE_MARKING_DEFINITION,
       round,
       fileBytes: 0,
+      fileAboveCap: 0,
     };
     entries.set(entry.id, entry);
     [stix.id, instance.standard_id, instance.internal_id, ...(instance.x_opencti_stix_ids ?? [])].filter((id) => hasValue(id)).forEach((id) => known.set(id, entry.id));
@@ -263,6 +266,7 @@ export const composeSstixTaxiiPage = async (
   for (let index = 0; index < artifacts.length; index += 1) {
     const size = await io.fileSize(artifacts[index].instance);
     artifacts[index].fileBytes = size !== undefined && size > 0 && size <= cap ? size : 0;
+    artifacts[index].fileAboveCap = size !== undefined && size > cap ? size : 0;
   }
   // 4. As many selected objects as fit together with what they need
   const withNeeds = (entry: Entry, onPage: Set<string>): Entry[] => {
@@ -362,6 +366,15 @@ export const composeSstixTaxiiPage = async (
       }
     }
   }
+  // 7. A file above the cap is left out: say so once for each such Artifact on the page.
+  // The receiver stores the Artifact without a file and nothing tells it that one exists.
+  [...selected, ...added].filter((entry) => entry.fileAboveCap > 0).forEach((entry) => {
+    logApp.warn('[SSTIX] An Artifact is served on a TAXII page without its file, which is above the cap', {
+      id: entry.id,
+      file_bytes: entry.fileAboveCap,
+      cap_bytes: cap,
+    });
+  });
   const objects: StixObject[] = [
     ...selected.map((entry) => entry.stix),
     ...definitions,

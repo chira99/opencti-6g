@@ -576,7 +576,10 @@ the read`, and the next page tries again. With a limit below 5 they are never se
 `payload_bin` on one page. The size is asked from the file store before any byte is read,
 and the page is cut before the object that would pass the budget. A file above
 `sstix:artifact_payload_max_bytes` is not read and counts nothing; its Artifact is served
-without bytes, as in an exchange bundle.
+without bytes, as in an exchange bundle. The receiver then holds the Artifact with its hash
+and no file. The sender logs one warning for each such Artifact on a page, with the ID of
+the Artifact, the size of the file and the cap (`[SSTIX] An Artifact is served on a TAXII
+page without its file, which is above the cap`); the receiver is told nothing.
 
 **The first selected object is always served**, so paging advances. When it does not fit
 together with what it needs (a limit below what one object needs, or one file above the

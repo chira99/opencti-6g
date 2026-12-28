@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { logApp } from '../../../../src/config/conf';
 import '../../../../src/modules/index';
 import { STIX_EXT_SSTIX_E01, STIX_EXT_SSTIX_E03 } from '../../../../src/modules/sstix/sstix-constants';
 import { SSTIX_DEFINITION_OBJECTS } from '../../../../src/modules/sstix/sstix-definitions';
@@ -454,6 +455,34 @@ describe('SSTIX TAXII page: the bytes of an Artifact', () => {
     expect(result.objects[0].payload_bin).toBeUndefined();
     expect(result.objects[1].payload_bin).toBeDefined();
     expect(world.reads).toEqual(['internal-artifact-2', 'internal-artifact-3']);
+  });
+  it('a file above the cap is reported once, with the ID of the Artifact and the size of the file', async () => {
+    settings.values['sstix:artifact_payload_max_bytes'] = 150;
+    const warn = vi.spyOn(logApp, 'warn').mockImplementation(() => undefined);
+    try {
+      const selected = [artifact(1, 200), artifact(2, 150), artifact(3, undefined), tool(1)];
+      world.objects = selected;
+      const result = await page(selected);
+      expect(ids(result.objects)).toEqual(selected.map((object) => object.stix.id));
+      const said = warn.mock.calls.filter(([message]) => String(message).includes('above the cap'));
+      expect(said).toHaveLength(1);
+      expect(said[0][1]).toEqual({ id: idOf('artifact', 1), file_bytes: 200, cap_bytes: 150 });
+    } finally {
+      warn.mockRestore();
+    }
+  });
+  it('an Artifact above the cap that the page does not serve is not reported on that page', async () => {
+    settings.values['sstix:artifact_payload_max_bytes'] = 150;
+    const warn = vi.spyOn(logApp, 'warn').mockImplementation(() => undefined);
+    try {
+      const selected = [tool(1), tool(2), artifact(1, 200)];
+      world.objects = selected;
+      const result = await page(selected, 2);
+      expect(ids(result.objects)).toEqual([idOf('tool', 1), idOf('tool', 2)]);
+      expect(warn.mock.calls.filter(([message]) => String(message).includes('above the cap'))).toHaveLength(0);
+    } finally {
+      warn.mockRestore();
+    }
   });
   it('an Artifact without a file is served as it is', async () => {
     const selected = [artifact(1, undefined)];
