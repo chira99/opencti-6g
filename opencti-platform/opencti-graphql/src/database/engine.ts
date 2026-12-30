@@ -162,6 +162,7 @@ import { connections as connectionsAttribute } from '../modules/attributes/basic
 import { isInternalRelationship, RELATION_IN_PIR, RELATION_PARTICIPATE_TO } from '../schema/internalRelationship';
 import { isStixSightingRelationship } from '../schema/stixSightingRelationship';
 import { buildElasticSortingForAttributeCriteria } from '../utils/sorting';
+import { SSTIX_SEARCH_ATTRIBUTES } from '../modules/sstix/sstix-names';
 import { ENTITY_TYPE_DELETE_OPERATION } from '../modules/deleteOperation/deleteOperation-types';
 import { buildEntityData } from './data-builder';
 import { buildDraftFilter, type BuildDraftFilterOpts, isDraftSupportedEntity } from './draft-utils';
@@ -1919,6 +1920,8 @@ const BASE_SEARCH_ATTRIBUTES = [
   'definition_type',
   'user_email',
   'main_entity_name', // deletedOperation
+  // SSTIX: the text attributes derived from a payload (modules/sstix/sstix-names.ts)
+  ...SSTIX_SEARCH_ATTRIBUTES,
 ];
 
 type ProcessSearchArgs = {

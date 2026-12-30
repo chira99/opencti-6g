@@ -51,6 +51,18 @@ export const SSTIX_E03_DERIVED_ATTRIBUTES = [
   SSTIX_DISPLAY_ATTRIBUTE,
 ];
 
+// Reading. The attributes derived from a payload are offered as filters (sstix.ts), and those
+// of them that hold text are fields of the platform's free-text search (BASE_SEARCH_ATTRIBUTES
+// in database/engine.ts). A date or a number cannot be searched as text. The payloads, the
+// ID and the received references are in neither list.
+const SSTIX_DERIVED_ATTRIBUTES_NOT_TEXT = ['x_sstix_metric_value', 'x_sstix_time_start', 'x_sstix_time_end'];
+export const SSTIX_DERIVED_ATTRIBUTES = [...new Set([
+  ...SSTIX_E01_DERIVED_ATTRIBUTES,
+  ...SSTIX_E02_DERIVED_ATTRIBUTES,
+  ...SSTIX_E03_DERIVED_ATTRIBUTES,
+])];
+export const SSTIX_SEARCH_ATTRIBUTES = SSTIX_DERIVED_ATTRIBUTES.filter((name) => !SSTIX_DERIVED_ATTRIBUTES_NOT_TEXT.includes(name));
+
 // Errors: the incoming object is rejected and nothing is stored or changed
 export const SSTIX_RESOURCE_BINDING_CONFLICT = 'SSTIX_RESOURCE_BINDING_CONFLICT';
 export const SSTIX_NOTE_ID_CONFLICT = 'SSTIX_NOTE_ID_CONFLICT';

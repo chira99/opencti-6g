@@ -198,7 +198,7 @@ observable type of its own (`Sstix-Observation`), not an extension on an existin
   (`update: false`); score, description, labels and markings can be edited as on any
   observable.
 
-## Reading: filters
+## Reading: filters and search
 
 What a list query can do with SSTIX content. None of this changes what is stored or
 exported; it uses fields that the index already holds.
@@ -218,6 +218,10 @@ exported; it uses fields that the index already holds.
   operator matches its value as a phrase anywhere in the stored JSON, whose keys are in
   alphabetical order. The `search` operator matches any part of a hyphenated value, so an
   ID given to it matches every payload that holds an ID of the same type.
+- **Search.** The `search` argument looks in the derived attributes that hold text
+  (`SSTIX_SEARCH_ATTRIBUTES`, added to `BASE_SEARCH_ATTRIBUTES` in `database/engine.ts`):
+  the 20 derived attributes without the two times and the metric value. A payload is not
+  searched, so a word that occurs only inside one is not found.
 - **Not there.** Participants, observed identifiers and evidence links have no attribute of
   their own, and a reference inside a payload is not a relationship. A list query that
   takes relationship ends (`fromOrToId`, `fromId`, `toId`) needs the platform's ID of an
