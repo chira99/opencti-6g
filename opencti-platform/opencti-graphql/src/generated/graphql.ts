@@ -33242,7 +33242,8 @@ export enum StixCyberObservablesOrdering {
   EntityType = 'entity_type',
   ObjectMarking = 'objectMarking',
   ObservableValue = 'observable_value',
-  UpdatedAt = 'updated_at'
+  UpdatedAt = 'updated_at',
+  XSstixTimeStart = 'x_sstix_time_start'
 }
 
 export type StixDomainObject = {

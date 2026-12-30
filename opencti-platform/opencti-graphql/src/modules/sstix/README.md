@@ -198,7 +198,7 @@ observable type of its own (`Sstix-Observation`), not an extension on an existin
   (`update: false`); score, description, labels and markings can be edited as on any
   observable.
 
-## Reading: filters and search
+## Reading: filters, search and ordering
 
 What a list query can do with SSTIX content. None of this changes what is stored or
 exported; it uses fields that the index already holds.
@@ -222,6 +222,12 @@ exported; it uses fields that the index already holds.
   (`SSTIX_SEARCH_ATTRIBUTES`, added to `BASE_SEARCH_ATTRIBUTES` in `database/engine.ts`):
   the 20 derived attributes without the two times and the metric value. A payload is not
   searched, so a word that occurs only inside one is not found.
+- **Ordering.** `stixCyberObservables` can be ordered by `x_sstix_time_start`
+  (`extend enum StixCyberObservablesOrdering` in `sstix.graphql`). An observation without a
+  UTC start time, and any other observable, is ordered as the year 1970: first in ascending
+  order. With the SSTIX flag off the value stays in the schema, as the type does, but the
+  index then has no such field: a query that asks for this ordering fails with a database
+  error (measured on 30 December 2026).
 - **Not there.** Participants, observed identifiers and evidence links have no attribute of
   their own, and a reference inside a payload is not a relationship. A list query that
   takes relationship ends (`fromOrToId`, `fromId`, `toId`) needs the platform's ID of an

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import type { GraphQLEnumType } from 'graphql';
 import '../../../../src/modules/index';
 import { isFeatureEnabled, SSTIX_FEATURE_FLAG } from '../../../../src/config/conf';
 import { elGenerateFullTextSearchShould } from '../../../../src/database/engine';
+import createSchema from '../../../../src/graphql/schema';
 import { schemaAttributesDefinition } from '../../../../src/schema/schema-attributes';
 import { ENTITY_TYPE_CONTAINER_NOTE, ENTITY_TYPE_INFRASTRUCTURE } from '../../../../src/schema/stixDomainObject';
 import {
@@ -18,11 +20,15 @@ import {
   SSTIX_OBJECT_REFS_ATTRIBUTE,
   SSTIX_PRODUCER_MODIFIED_ATTRIBUTE,
   SSTIX_SEARCH_ATTRIBUTES,
+  SSTIX_TIME_START_ATTRIBUTE,
 } from '../../../../src/modules/sstix/sstix-names';
+import { buildElasticSortingForAttributeCriteria } from '../../../../src/utils/sorting';
+import { ADMIN_USER, testContext } from '../../../utils/testQuery';
 
 // How SSTIX content is read through the platform's own list queries: which attributes are
-// offered as filters and which are fields of the free-text search. The SSTIX flag is on in
-// the test configuration. Nothing here changes what is stored or exported.
+// offered as filters, which are fields of the free-text search, and the ordering of the
+// list of observables by the time of an observation. The SSTIX flag is on in the test
+// configuration. Nothing here changes what is stored or exported.
 
 const NOT_TEXT = ['x_sstix_metric_value', 'x_sstix_time_start', 'x_sstix_time_end'];
 
@@ -104,5 +110,32 @@ describe('SSTIX read interface: free-text search', () => {
       SSTIX_CREATED_BY_REF_ATTRIBUTE, SSTIX_PRODUCER_MODIFIED_ATTRIBUTE].forEach((name) => {
       expect(clause, name).not.toContain(`"${name}"`);
     });
+  });
+});
+
+describe('SSTIX read interface: ordering by the time of an observation', () => {
+  const schema = createSchema();
+
+  it('should be an ordering of the list of observables, next to the stock ones', () => {
+    const ordering = schema.getType('StixCyberObservablesOrdering') as GraphQLEnumType;
+    const values = ordering.getValues().map((value) => value.name);
+    expect(values).toContain(SSTIX_TIME_START_ATTRIBUTE);
+    ['entity_type', 'created_at', 'updated_at', 'observable_value', '_score'].forEach((name) => {
+      expect(values, name).toContain(name);
+    });
+    expect(values.filter((name) => name.startsWith('x_sstix'))).toEqual([SSTIX_TIME_START_ATTRIBUTE]);
+  });
+
+  it('should not be an ordering of another list', () => {
+    const ordering = schema.getType('StixCoreObjectsOrdering') as GraphQLEnumType;
+    expect(ordering.getValues().map((value) => value.name).filter((name) => name.startsWith('x_sstix'))).toEqual([]);
+  });
+
+  it('should sort on the date itself, an object without the date first in ascending order', async () => {
+    expect(schemaAttributesDefinition.getAttribute(ENTITY_TYPE_SSTIX_OBSERVATION, SSTIX_TIME_START_ATTRIBUTE)?.type).toEqual('date');
+    const ascending = await buildElasticSortingForAttributeCriteria(testContext, ADMIN_USER, SSTIX_TIME_START_ATTRIBUTE, 'asc');
+    expect(ascending).toEqual({ [SSTIX_TIME_START_ATTRIBUTE]: { order: 'asc', missing: 0 } });
+    const descending = await buildElasticSortingForAttributeCriteria(testContext, ADMIN_USER, SSTIX_TIME_START_ATTRIBUTE, 'desc');
+    expect(descending).toEqual({ [SSTIX_TIME_START_ATTRIBUTE]: { order: 'desc', missing: 0 } });
   });
 });

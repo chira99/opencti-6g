@@ -62,6 +62,8 @@ export const SSTIX_DERIVED_ATTRIBUTES = [...new Set([
   ...SSTIX_E03_DERIVED_ATTRIBUTES,
 ])];
 export const SSTIX_SEARCH_ATTRIBUTES = SSTIX_DERIVED_ATTRIBUTES.filter((name) => !SSTIX_DERIVED_ATTRIBUTES_NOT_TEXT.includes(name));
+// The time an observation is placed at: an ordering of the list of observables (sstix.graphql)
+export const SSTIX_TIME_START_ATTRIBUTE = 'x_sstix_time_start';
 
 // Errors: the incoming object is rejected and nothing is stored or changed
 export const SSTIX_RESOURCE_BINDING_CONFLICT = 'SSTIX_RESOURCE_BINDING_CONFLICT';

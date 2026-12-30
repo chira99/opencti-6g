@@ -5631,6 +5631,7 @@ input IncidentAddInput {
 }
 
 enum StixCyberObservablesOrdering {
+  x_sstix_time_start
   entity_type
   created_at
   updated_at

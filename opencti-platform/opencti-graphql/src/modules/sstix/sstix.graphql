@@ -246,6 +246,13 @@ type SstixObservation implements BasicObject & StixObject & StixCoreObject & Sti
   jobs(first: Int): [Work]
 }
 
+# The list of observables can be ordered by the time an observation is placed at, the start
+# of its first source time. An observation without a UTC start, and any other observable,
+# is ordered as the year 1970: first in ascending order.
+extend enum StixCyberObservablesOrdering {
+  x_sstix_time_start
+}
+
 extend union StixObjectOrStixRelationshipOrCreator = SstixObservation
 extend union StixObjectOrStixRelationship = SstixObservation
 extend union StixCoreObjectOrStixCoreRelationship = SstixObservation
