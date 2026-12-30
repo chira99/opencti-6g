@@ -9,6 +9,12 @@ export const SSTIX_PRODUCER_MODIFIED_ATTRIBUTE = 'x_sstix_producer_modified';
 
 // E02, on Infrastructure and Identity
 export const SSTIX_E02_ATTRIBUTE = 'x_sstix_e02';
+// Derived from the E02 payload
+export const SSTIX_E02_DERIVED_ATTRIBUTES = [
+  'x_sstix_asset_kind',
+  'x_sstix_identifier_values',
+  'x_sstix_identifier_kinds',
+];
 
 // E01, on Note
 export const SSTIX_E01_ATTRIBUTE = 'x_sstix_e01';

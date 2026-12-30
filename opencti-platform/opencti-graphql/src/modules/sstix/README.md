@@ -198,6 +198,31 @@ observable type of its own (`Sstix-Observation`), not an extension on an existin
   (`update: false`); score, description, labels and markings can be edited as on any
   observable.
 
+## Reading: filters
+
+What a list query can do with SSTIX content. None of this changes what is stored or
+exported; it uses fields that the index already holds.
+
+- **Filters.** The attributes derived from a payload are filterable (`isFilterable` in
+  `sstix.ts`), so `filterKeysSchema` offers them: 5 on a Note, 3 on a resource, 12 on an
+  observation (`SSTIX_E01_DERIVED_ATTRIBUTES`, `SSTIX_E02_DERIVED_ATTRIBUTES` and
+  `SSTIX_E03_DERIVED_ATTRIBUTES` in `sstix-names.ts`). A text attribute has an exact form
+  that ignores upper and lower case, so `eq`, `not_eq`, `contains`, `starts_with` and
+  `ends_with` work on it; a date or a number takes the range operators and `within`.
+  Example: observations between two times are `x_sstix_time_start` with `gte` and `lt`.
+  The API's check of a filter key accepts the name of any registered attribute, so a filter
+  on `x_sstix_id`, `x_sstix_object_refs` or `x_sstix_created_by_ref` is accepted too; these
+  three are not offered.
+- **A payload is text without an exact form.** On `x_sstix_e01`, `x_sstix_e02` and
+  `x_sstix_e03`, `eq` and `contains` return nothing and give no error. The `wildcard`
+  operator matches its value as a phrase anywhere in the stored JSON, whose keys are in
+  alphabetical order. The `search` operator matches any part of a hyphenated value, so an
+  ID given to it matches every payload that holds an ID of the same type.
+- **Not there.** Participants, observed identifiers and evidence links have no attribute of
+  their own, and a reference inside a payload is not a relationship. A list query that
+  takes relationship ends (`fromOrToId`, `fromId`, `toId`) needs the platform's ID of an
+  object; a read by ID accepts the producer's ID as well.
+
 ## Relationship types
 
 The model has four relationship types of its own, and uses the stock type `targets`

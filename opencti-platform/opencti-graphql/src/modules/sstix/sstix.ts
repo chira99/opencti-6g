@@ -39,6 +39,10 @@ import { registerSstixRelationships } from './sstix-relationships';
 //
 // The x_sstix_* names are internal storage names. They are never exported.
 // None of them can be edited through an update; the write path alone sets them.
+//
+// Filters: the attributes derived from a payload are filterable, so the platform offers them
+// (domain/filterKeysSchema.ts). The payloads are stored as text without an exact form, and
+// the ID and the received references are not derived from a payload: these stay unoffered.
 
 // Identity of a carrier: set when the object is created (or when a plain object first
 // gains SSTIX content) and never changed afterwards.
@@ -85,7 +89,7 @@ const sstixE02Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -99,7 +103,7 @@ const sstixE02Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -113,7 +117,7 @@ const sstixE02Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -166,7 +170,7 @@ const sstixE01Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -180,7 +184,7 @@ const sstixE01Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -194,7 +198,7 @@ const sstixE01Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -208,7 +212,7 @@ const sstixE01Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -222,7 +226,7 @@ const sstixE01Attributes: AttributeDefinition[] = [
     update: false,
     upsert: true,
     upsert_force_replace: true,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   {
@@ -284,7 +288,7 @@ const observationAttribute = (name: string, label: string): AttributeDefinition 
   multiple: false,
   update: false,
   upsert: false,
-  isFilterable: false,
+  isFilterable: true,
   featureFlag: SSTIX_FEATURE_FLAG,
 });
 const observationDateAttribute = (name: string, label: string): AttributeDefinition => ({
@@ -296,7 +300,7 @@ const observationDateAttribute = (name: string, label: string): AttributeDefinit
   multiple: false,
   update: false,
   upsert: false,
-  isFilterable: false,
+  isFilterable: true,
   featureFlag: SSTIX_FEATURE_FLAG,
 });
 const sstixE03Attributes: AttributeDefinition[] = [
@@ -333,7 +337,7 @@ const sstixE03Attributes: AttributeDefinition[] = [
     multiple: false,
     update: false,
     upsert: false,
-    isFilterable: false,
+    isFilterable: true,
     featureFlag: SSTIX_FEATURE_FLAG,
   },
   observationDateAttribute('x_sstix_time_start', 'SSTIX time start'),
